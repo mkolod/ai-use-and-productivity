@@ -1757,3 +1757,56 @@ sources:
     licence: IPUMS CPS terms of use (https://www.ipums.org/about/terms); cite IPUMS CPS
     redistribute: "no"
     caveat: microdata stay local; analysis code and derived aggregates may be published with citation
+  # --- Paper 18b design simulation (plan v1.2 section 9; downloads approved by the author
+  # 2026-12-07). Files under data/raw/p18b/<source>/<date>/; ailabor.ingest.p18b.
+  p18b_bea_sagdp:
+    paper: p18b
+    component: combined state x industry panel (real value added, SAGDP9)
+    description: BEA regional bulk file SAGDP.zip (annual GDP by state and industry, 1997-2025)
+    urls: {SAGDP.zip: https://apps.bea.gov/regional/zip/SAGDP.zip}
+    version: file served 2026-12-07 (pinned by sha256 in data/provenance.jsonl)
+    licence: BEA, public domain (cite BEA)
+    redistribute: "yes"
+    caveat: 'BLIND RULE: years after 2022 are never parsed by ailabor.analysis.p18b_load'
+  p18b_bea_sqgdp:
+    paper: p18b
+    component: quarterly state panel (real private GDP, SQGDP9 line 2)
+    description: BEA regional bulk file SQGDP.zip (quarterly GDP by state, 2005-2026)
+    urls: {SQGDP.zip: https://apps.bea.gov/regional/zip/SQGDP.zip}
+    version: file served 2026-12-07 (pinned by sha256)
+    licence: BEA, public domain (cite BEA)
+    redistribute: "yes"
+    caveat: 'BLIND RULE: quarters after 2022Q4 are never parsed'
+  p18b_qcew_annual:
+    paper: p18b
+    component: combined panel denominators and 2019 weights
+    description: BLS QCEW annual-average single files 2010-2018 (2009 and 2019 reuse p7_qcew_annual and p7_v9_qcew2019)
+    urls_pattern: https://data.bls.gov/cew/data/files/{year}/csv/{year}_annual_singlefile.zip
+    version: files served 2026-12-07 (pinned by sha256)
+    licence: BLS, public domain (cite BLS)
+    redistribute: "yes"
+  p18b_btos_state:
+    paper: p18b
+    component: BTOS state and subsector files (current and earlier wording); the original-question AI series used is AI_Core_Questions.xlsx (btos_ai, in hand)
+    urls:
+      State.xlsx: https://www.census.gov/hfp/btos/downloads/State.xlsx
+      State_v1.xlsx: https://www.census.gov/hfp/btos/downloads/State_v1.xlsx
+      Subsector.xlsx: https://www.census.gov/hfp/btos/downloads/Subsector.xlsx
+      Subsector_v1.xlsx: https://www.census.gov/hfp/btos/downloads/Subsector_v1.xlsx
+    version: files served 2026-12-07 (pinned by sha256)
+    licence: US Census Bureau, public domain
+    redistribute: "yes"
+  p18b_ces_state:
+    paper: p18b
+    component: quarterly state panel hours (private employment SA, average weekly hours of all employees NSA)
+    description: BLS CES state series SMS<ff>00000050000000 01 and SMU<ff>00000050000000 02, 2014-2019 only, public API v2 (BLS_API_KEY; key not logged)
+    version: API responses of 2026-12-07 (pinned by sha256)
+    licence: BLS, public domain (cite BLS)
+    redistribute: "yes"
+  p18b_oews_2019_research:
+    paper: p18b
+    component: within-industry dose weights (OEWS May 2019 state-by-industry research estimates)
+    urls: {oes_research_2019_allsectors.xlsx: https://www.bls.gov/oes/special-requests/oes_research_2019_allsectors.xlsx}
+    status: 'NOT pulled: www.bls.gov returned 403 on 2026-12-07 even with the contact-email User-Agent; manual download by the author into data/raw/manual/p18b/. Until then the dose uses national industry weights (plan section 3 fallback)'
+    licence: BLS, public domain (cite BLS)
+    redistribute: "yes"

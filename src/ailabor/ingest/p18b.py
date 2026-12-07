@@ -76,9 +76,12 @@ def ces_state():
     if not key:
         raise SystemExit("BLS_API_KEY not set")
     http = io.http_session()
-    series, out = ces_series(), []
+    # files from the first pulls (ces_state_b0..b3) are kept; the SMU hours pull is named apart
+    # because the block layout of the first pull shifted when SMU ids were added
+    series = [x for x in ces_series() if x.startswith("SMU")]
+    out = []
     for b in range(0, len(series), 50):
-        fname = f"ces_state_b{b // 50}_{CES_YEARS[0]}-{CES_YEARS[1]}.json"
+        fname = f"ces_state_smu_hours_b{b // 50}_{CES_YEARS[0]}-{CES_YEARS[1]}.json"
         dest = RAW / "ces_state" / dt.date.today().isoformat() / fname
         if dest.exists():
             out.append(dest)
