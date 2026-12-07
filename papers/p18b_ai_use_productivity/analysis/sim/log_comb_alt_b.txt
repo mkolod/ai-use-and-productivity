@@ -1,0 +1,16 @@
+[combined] 0.4/SD rep 0/500 elapsed 0s
+[combined] 0.4/SD rep 100/500 elapsed 29s
+[combined] 0.4/SD rep 200/500 elapsed 54s
+[combined] 0.4/SD rep 300/500 elapsed 77s
+[combined] 0.4/SD rep 400/500 elapsed 101s
+[combined] 0.2/SD rho=0.5 rep 0/500 elapsed 124s
+[combined] 0.2/SD rho=0.5 rep 100/500 elapsed 147s
+[combined] 0.2/SD rho=0.5 rep 200/500 elapsed 170s
+[combined] 0.2/SD rho=0.5 rep 300/500 elapsed 194s
+[combined] 0.2/SD rho=0.5 rep 400/500 elapsed 216s
+[combined] 0.4/SD rho=0.5 rep 0/500 elapsed 239s
+[combined] 0.4/SD rho=0.5 rep 100/500 elapsed 263s
+[combined] 0.4/SD rho=0.5 rep 200/500 elapsed 283s
+[combined] 0.4/SD rho=0.5 rep 300/500 elapsed 303s
+[combined] 0.4/SD rho=0.5 rep 400/500 elapsed 324s
+{"seed": 20261207, "reps": 500, "boot": 499, "part": "combined", "inner": "sector", "cov": {"cells_possible": 2907, "cells_kept": 2508, "emp2019_share_lost": 0.011655943909129496, "lost_bea_suppressed": 2.070624685046596e-07, "lost_qcew_undisclosed": 0.011655943909129496}, "sd1": 0.44156227635314943, "sd2": 0.5165354938364644, "sdB": 5.8841201734974025, "n_cells": 2508, "n_users": 2306, "seconds": 370.75445532798767}

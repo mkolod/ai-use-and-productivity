@@ -1,0 +1,26 @@
+[quarterly] null rep 0/1000 elapsed 0s
+[quarterly] null rep 200/1000 elapsed 14s
+[quarterly] null rep 400/1000 elapsed 28s
+[quarterly] null rep 600/1000 elapsed 43s
+[quarterly] null rep 800/1000 elapsed 57s
+[quarterly] 0.18%/SD rep 0/1000 elapsed 72s
+[quarterly] 0.18%/SD rep 200/1000 elapsed 85s
+[quarterly] 0.18%/SD rep 400/1000 elapsed 98s
+[quarterly] 0.18%/SD rep 600/1000 elapsed 110s
+[quarterly] 0.18%/SD rep 800/1000 elapsed 123s
+[quarterly] 0.36%/SD rep 0/1000 elapsed 135s
+[quarterly] 0.36%/SD rep 200/1000 elapsed 148s
+[quarterly] 0.36%/SD rep 400/1000 elapsed 161s
+[quarterly] 0.36%/SD rep 600/1000 elapsed 174s
+[quarterly] 0.36%/SD rep 800/1000 elapsed 187s
+[quarterly] 0.18%/SD rho=0.5 rep 0/1000 elapsed 200s
+[quarterly] 0.18%/SD rho=0.5 rep 200/1000 elapsed 214s
+[quarterly] 0.18%/SD rho=0.5 rep 400/1000 elapsed 227s
+[quarterly] 0.18%/SD rho=0.5 rep 600/1000 elapsed 239s
+[quarterly] 0.18%/SD rho=0.5 rep 800/1000 elapsed 252s
+[quarterly] 0.36%/SD rho=0.5 rep 0/1000 elapsed 265s
+[quarterly] 0.36%/SD rho=0.5 rep 200/1000 elapsed 278s
+[quarterly] 0.36%/SD rho=0.5 rep 400/1000 elapsed 292s
+[quarterly] 0.36%/SD rho=0.5 rep 600/1000 elapsed 305s
+[quarterly] 0.36%/SD rho=0.5 rep 800/1000 elapsed 319s
+{"seed": 20261207, "reps": 1000, "boot": 999, "part": "quarterly", "inner": "sector", "sd_rise": 0.9900176496601729, "theta_018": 0.001818149404324111, "n_states": 51, "btos_missing_share": 0.1568627450980392, "quarters": ["2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3"], "tcrit": 1.675905025163097, "seconds": 334.1263339519501}

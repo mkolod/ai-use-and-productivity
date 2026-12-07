@@ -1,0 +1,5 @@
+[synthetic] balanced done
+[synthetic] sector_heavy done
+[synthetic] state_heavy done
+[synthetic] cell_only done
+{"seed": 20261207, "reps": 1000, "boot": 499, "part": "synthetic", "inner": "sector", "high_leverage_sector": "54", "lev_share": 0.3355115584358953, "seconds": 215.22553157806396}

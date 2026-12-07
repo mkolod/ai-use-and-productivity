@@ -1,0 +1,3 @@
+horizon,R,all_periods,any_period,min_qs,min_sw,pooled_qs,pooled_sw
+0,1000,0.017,1.0,10.0,15.0,119.0,165.0
+1,1000,0.0,1.0,4.0,18.0,64.0,178.0
