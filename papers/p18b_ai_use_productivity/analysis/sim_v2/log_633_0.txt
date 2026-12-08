@@ -1,0 +1,11 @@
+[combined] null rep 0/1000 elapsed 0s
+[combined] null rep 100/1000 elapsed 19s
+[combined] null rep 200/1000 elapsed 38s
+[combined] null rep 300/1000 elapsed 56s
+[combined] null rep 400/1000 elapsed 73s
+[combined] null rep 500/1000 elapsed 91s
+[combined] null rep 600/1000 elapsed 111s
+[combined] null rep 700/1000 elapsed 131s
+[combined] null rep 800/1000 elapsed 150s
+[combined] null rep 900/1000 elapsed 169s
+{"seed": 20261207, "reps": 1000, "boot": 499, "part": "combined", "inner": "sector", "panel": "633", "cov": {"cells_possible": 2805, "cells_kept": 2344, "emp2019_kept": 117325051.0, "emp2019_universe": 119076377.0, "emp2019_share_lost": 0.014707585535626455, "lost_bea_suppressed": 2.099492831808547e-07, "lost_qcew_undisclosed": 0.014707585535626455, "emp2019_share_lost_vs_primary_universe": 0.028255413145075847, "cells_possible_primary": 2907, "cells_kept_primary": 2508}, "sd1": 0.4333222527722129, "sd2": 0.508772736893569, "sdB": 5.617398211401053, "n_cells": 2344, "n_users": 2344, "leverage_rps": {"top": "54", "share": 0.3525954084620261, "shares": {"11": 0.0033, "22": 0.004, "23": 0.0019, "31-33": 0.0544, "42": 0.0037, "44-45": 0.0007, "48-49": 0.0543, "51": 0.0119, "52": 0.0509, "53": 0.0001, "54": 0.3526, "55": 0.0837, "56": 0.0527, "61": 0.08, "62": 0.0465, "71": 0.0143, "72": 0.1847, "81": 0.0003}}, "leverage_btos": {"top": "54", "share": 0.41630771874254424, "shares": {"11": 0.0008, "22": 0.0029, "23": 0.0432, "31-33": 0.0368, "42": 0.0105, "44-45": 0.0272, "48-49": 0.0379, "51": 0.0284, "52": 0.0494, "53": 0.0104, "54": 0.4163, "55": 0.0935, "56": 0.0025, "61": 0.0545, "62": 0.0309, "71": 0.0028, "72": 0.1296, "81": 0.0226}}, "seconds": 222.95441198349}
