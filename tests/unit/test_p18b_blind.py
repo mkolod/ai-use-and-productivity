@@ -138,3 +138,23 @@ def test_state_staffing_shares_sum_to_one():
     g = s.groupby(["state", "line"])
     assert np.allclose(g.w.sum(), 1.0)
     assert ((g.covered.first() >= 0) & (g.covered.first() <= 1)).all()
+
+
+def test_qcew_naics2022_codes_keep_line_code_counts():
+    """QCEW switched to NAICS 2022 in 2022 (511 -> 513, 515 -> 516); the extra codes keep each BEA
+    line's code count, so the all-codes-present rule in cells() still applies year by year."""
+    for line, codes in L.QCEW_NAICS2022_CODES.items():
+        assert len(codes) == len(L.LINES[line][1])
+    assert L.QCEW_NAICS2022_CODES[46] == ["513"] and L.QCEW_NAICS2022_CODES[48] == ["516", "517"]
+
+
+@pytest.mark.skipif(not (L.frozen() and (L.INTERIM / "qcew_state_private_post.parquet").exists()),
+                    reason="needs the post-freeze QCEW cache")
+def test_qcew_naics2022_codes_never_overlap_2017_codes_and_lines_survive():
+    q = L.qcew_state_private(2009)
+    yrs = lambda code: set(q.year[q.industry_code == code])
+    assert max(yrs("511")) <= 2021 and max(yrs("515")) <= 2021
+    assert min(yrs("513")) >= 2022 and min(yrs("516")) >= 2022
+    c, _ = L.cells(first_year=2009, last_year=2025, mask_last=2025)
+    n = c.line.value_counts()
+    assert n.get(46, 0) >= 45 and n.get(48, 0) >= 45

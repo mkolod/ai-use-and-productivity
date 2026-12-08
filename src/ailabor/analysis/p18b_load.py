@@ -81,6 +81,10 @@ LINES = {
     77: ("71", ["711", "712"]), 78: ("71", ["713"]), 80: ("72", ["721"]), 81: ("72", ["722"]),
     82: ("81", ["81"]),
 }
+# QCEW codes NAICS 2022 from reference year 2022: 511 became 513 and 515 became 516 (BEA SAGDP9
+# lines stay on NAICS 2017). Extra QCEW codes per BEA line, same count per line as the 2017 list;
+# these codes do not exist in QCEW files before 2022. Used only by cells() for QCEW employment.
+QCEW_NAICS2022_CODES = {46: ["513"], 48: ["516", "517"]}
 AI_PRODUCING = {19: "computer_electronic", 46: "publishing_software", 49: "data_processing",
                 62: "computer_systems_design"}
 # 22 RPS occupation groups in workbook order = SOC major groups 11..53.
@@ -529,6 +533,9 @@ def cells(first_year: int = 2009, last_year: int = 2019,
         .apply(lambda s: s.notna().all() and (s > 0).all())
     q = qcew_state_private(min(first_year, 2009))
     code_line = {c: line for line, (_, codes) in lines.items() for c in codes}
+    # NAICS 2022 codes (QCEW 2022+): 513 -> line 46, 516 -> line 48 (517 already mapped)
+    code_line.update({c: line for line, codes in QCEW_NAICS2022_CODES.items() if line in lines
+                      for c in codes if c not in code_line})
     q = q[q.industry_code.isin(code_line)]
     q["line"] = q.industry_code.map(code_line)
     e = q.groupby(["state", "line", "year"]).emp.apply(lambda s: s.sum(min_count=len(s))
