@@ -7,7 +7,10 @@ inversion (bias-aware at 0.5 Mbar), 90% intervals at M = 0, and the worst-case b
 reproduce every number to 1e-8 (absolute, log points) before the trigger release is downloaded. Nothing here is real
 2026 data.
 
-Usage: p18b_look2_fixture.py OUT.json
+v4.2: with --weights-v2 PATH SHA the fixture uses weights v2 and the 90% companion bar (90% intervals are then also
+stored for the companion at 0.5 Mbar). Without it the v4 (v1-weights) fixture is reproduced exactly.
+
+Usage: p18b_look2_fixture.py OUT.json [--weights-v2 PATH SHA]
 """
 from __future__ import annotations
 
@@ -26,11 +29,15 @@ SEED_FIX = 20261209
 
 
 def main(out: Path):
+    if "--weights-v2" in sys.argv:
+        i = sys.argv.index("--weights-v2")
+        W.use_v2(sys.argv[i + 1], sys.argv[i + 2])
     S = W.setup()
     ys, _ = W.noise_panels(S, 0, SEED_FIX, 10)
     cfg = W.configs(S)["pace"]
     y = ys[0] + W.path_panel(S, cfg)                       # archived persistence, shock x1, joint pace paths
-    res = dict(label="P18b look-2 reference fixture (synthetic panel; no 2026 data)", seed=SEED_FIX,
+    res = dict(label="P18b look-2 reference fixture (synthetic panel; no 2026 data)" + (", v4.2: weights v2, 90% companion bar" if W.COMP90 else ""),
+               seed=SEED_FIX, companion_bar_90=W.COMP90,
                weights_sha256=S["weights_sha"], industries=S["codes"], sectors=S["cats"],
                years=list(range(2015, 2027)), y_logpts=y.tolist(), wls_weights_2019=S["wi"].tolist(),
                exposures={e: S["expo"][e].tolist() for e in W.EXPOS}, producers_dropped=W.L.PRODUCERS,

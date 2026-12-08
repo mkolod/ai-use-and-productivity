@@ -86,6 +86,9 @@ def use_v2(path, sha):
         Wj = json.loads(raw)
         for c in Wj["cells"].values():
             c["targets"] = c["targets"]["primary_2015_19"]
+            for t in c["targets"].values():
+                for z in t["by_M"].values():                     # field names of v1 (informational only)
+                    z["sd_sector_logpts"] = z["sd_sector_bootstrap_logpts"]
         return Wj, h
     L.load_weights = load_v2
 
