@@ -1,0 +1,5 @@
+rps_wls kappa 0.36666179192464277
+rps_equal kappa 0.23751696714420817
+eloundou_wls kappa 0.32134524135595766
+eloundou_equal kappa 0.3132855350939694
+papers/p18b_ai_use_productivity/analysis/look2_weights_v2_2026-12-08/look2_weights_v2.json 84f8b3fbc3de0a37d6c90507b9eb9ae32fc59d896d93f931ed53f60633b76ed7

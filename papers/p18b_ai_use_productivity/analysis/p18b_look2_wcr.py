@@ -69,6 +69,25 @@ WEBB = L.WEBB
 FIELDS = ("est", "se1", "se3", "lo1", "hi1", "lo3", "hi3", "lo1_90", "hi1_90", "lo3_90", "hi3_90",
           "cgain1", "cgain3", "ncx1", "ncx3")
 NCOARSE, NBISECT = 16, 24
+# v4.2 switches (author decisions 2026-12-08, round-4 Review B): defaults reproduce the v4 (v1-weights) run exactly.
+COMP90 = False                     # companion passes on its 90% interval (at each step and M) instead of 97.5%
+WEIGHTS_V2 = None                  # (path, sha256) of look2_weights_v2.json; primary arrays = its primary_2015_19 cells
+
+
+def use_v2(path, sha):
+    """Switch to weights v2 and the 90% companion bar (must be called before setup())."""
+    global COMP90, WEIGHTS_V2
+    COMP90, WEIGHTS_V2 = True, (Path(path), sha)
+
+    def load_v2():
+        raw = Path(path).read_bytes()
+        h = hashlib.sha256(raw).hexdigest()
+        assert h == sha, f"weights v2 hash {h} != {sha}"
+        Wj = json.loads(raw)
+        for c in Wj["cells"].values():
+            c["targets"] = c["targets"]["primary_2015_19"]
+        return Wj, h
+    L.load_weights = load_v2
 
 
 def mstat(alpha, B):
@@ -280,7 +299,7 @@ def rep_stats(S, ys, V, with_gain=True):
                         pieces = (st["A"][:, it], st["Bc"], st["P0" + s][:, it], st["P1" + s][:, it], st["P2" + s],
                                   st["fac" + s], se, rr, st["est"][it])
                         jobs.append(((idd, ie, isp, i, j), s, ALPHA, pieces))
-                        if j == 0:
+                        if j == 0 or (COMP90 and sp == "companion"):
                             jobs.append(((idd, ie, isp, i, j), s, ALPHA90, pieces))
     for alpha in (ALPHA, ALPHA90):
         for s in ("1", "3"):
@@ -399,8 +418,9 @@ def evaluate_one(a, d, cfg, stud):
         s2, r2 = L.claims(L2, hi[:, ie, 0, 1, 1] < 0)
         f1 = L.false_claim(s1, r1, tr["step1"], cfg["curvature"])
         f2 = L.false_claim(s2, r2, tr["step2"], cfg["curvature"])
-        cp0 = {st: lo[:, ie, 1, i, 0] > 0 for i, st in enumerate(STEPS)}
-        cpR = {st: (lo[:, ie, 1, i, 0] > 0) & (lo[:, ie, 1, i, 1] > 0) for i, st in enumerate(STEPS)}
+        clo = lo90 if COMP90 else lo                         # v4.2: companion bar is its 90% interval
+        cp0 = {st: clo[:, ie, 1, i, 0] > 0 for i, st in enumerate(STEPS)}
+        cpR = {st: (clo[:, ie, 1, i, 0] > 0) & (clo[:, ie, 1, i, 1] > 0) for i, st in enumerate(STEPS)}
         pos2 = np.isin(L2, [L.PR, L.P_])
         V = np.full(R, 8)
         V[neg1[ex]] = 7
@@ -605,8 +625,66 @@ def checks(S, B):
                     bad += int((abs(D_) <= c[0]) != want)
                     ntest += 1
     out["inversion_endpoint_checks"] = dict(n=ntest, failures=bad)
+    out["inversion_endpoint_checks"]["selection"] = ("primary specification, first noise panel of the checks stream "
+                                                     "(rep 960, archived persistence x1), both exposures, both steps, both M, "
+                                                     "CRV1 and CRV3: 2 x 2 x 2 x 2 = 16 intervals x 4 probes (just inside and "
+                                                     "just outside each hull end, 1e-4 se)")
+    if COMP90 or WEIGHTS_V2 is not None:
+        out["outer_grid_dense"] = dense_grid_check(S, B)
     out["loso_max_cond_xs"] = {f"{ex}|{sp}": max(S["xs"][(ex, sp)].cond) for ex in EXPOS for sp in SPECS}
     return out
+
+
+def dense_grid_check(S, B, n_panels=40, ngrid=8001):
+    """Outer null-grid search (Review A round 4): the hull from 16 coarse points per side + bisection versus a dense
+    grid of candidate nulls, for every disconnected (non-convex) acceptance set and every near-zero interval
+    (an end within 0.25 se of zero) found on n_panels noise panels (all designs, exposures, specs, targets, CRV1/3,
+    97.5%). Reports endpoint differences (se units) and whether the hull's zero-exclusion label changes."""
+    rows = []
+    for r in range(n_panels):
+        ys, V = noise_panels(S, 970 + r, SEED_MAIN, B)
+        for idd, y in enumerate(ys):
+            for ie, ex in enumerate(EXPOS):
+                for sp in SPECS:
+                    X = S["xs"][(ex, sp)]
+                    yy = y if sp == "primary" else y[~S["prod"]]
+                    st = X.stats(yy @ S["G"][ex], V)
+                    for it in range(4):
+                        for s in ("1", "3"):
+                            se = np.array([st["se" + s][it]])
+                            rr = np.array([S["bias"][ex][it]]) / se
+                            args = (st["A"][:, it][None], st["Bc"][None], st["P0" + s][:, it][None], st["P1" + s][:, it][None],
+                                    st["P2" + s][None], np.array([[st["fac" + s]]]))
+                            Dp, Dn, ncx = invert(*args, se, rr, ALPHA)
+                            est = st["est"][it]
+                            lo, hi = est - se[0] * Dp[0], est - se[0] * Dn[0]
+                            near = min(abs(lo), abs(hi)) / se[0] < 0.25
+                            if not (ncx[0] or near):
+                                continue
+                            span = 1.5 * max(Dp[0], -Dn[0]) + 1.0
+                            Dg = np.linspace(-span, span, ngrid)
+                            d = (se[0] * Dg)[:, None]
+                            t = tstar(args[0], args[1], args[2], args[3], args[4], args[5], d)
+                            a_, b_ = tails(t, ALPHA)
+                            c, _ = envelope_max(a_, b_, np.full(ngrid, rr[0]))
+                            acc = np.abs(Dg) <= c
+                            Da = Dg[acc]
+                            glo, ghi = est - se[0] * Da.max(), est - se[0] * Da.min()
+                            # theta0 = 0 corresponds to D = est / se
+                            zero_acc_dense = bool(np.interp(est / se[0], Dg, acc.astype(float)) > 0.5)
+                            rows.append(dict(rep=970 + r, design=DNAME[idd], ex=ex, spec=sp, target=it, stud="CRV" + s,
+                                             nonconvex=bool(ncx[0]), near_zero=bool(near),
+                                             dlo_se=float((glo - lo) / se[0]), dhi_se=float((ghi - hi) / se[0]),
+                                             excl_hull=bool(lo > 0 or hi < 0), excl_dense_hull=bool(glo > 0 or ghi < 0),
+                                             zero_accepted_dense=zero_acc_dense,
+                                             dense_components=int(np.sum(np.diff(acc.astype(int)) == 1) + int(acc[0]))))
+    n = len(rows)
+    return dict(n_panels=n_panels, grid_points=ngrid, n_tests=n, n_nonconvex=sum(x["nonconvex"] for x in rows),
+                n_near_zero=sum(x["near_zero"] for x in rows),
+                max_abs_endpoint_diff_se=float(max([abs(x["dlo_se"]) for x in rows] + [abs(x["dhi_se"]) for x in rows] + [0.0])),
+                hull_label_changes=sum(x["excl_hull"] != x["excl_dense_hull"] for x in rows),
+                hull_includes_zero_but_zero_rejected=sum((not x["excl_hull"]) and (not x["zero_accepted_dense"]) for x in rows),
+                rows=rows)
 
 
 # ---------------------------------------------------------------- main
@@ -620,7 +698,8 @@ def run_main(a):
     meta = dict(label=LABEL, seed=a.seed, reps=a.reps, boot=a.boot, designs=DNAME, fields=FIELDS,
                 axes=["rep", "design", "exposure", "spec", "step", "M", "field"], exposures=EXPOS, specs=SPECS,
                 steps=STEPS, Ms=MS, weights_sha256=S["weights_sha"], sigma_sector_year_logpts=S["sigma"],
-                alpha=ALPHA, size_tol=SIZE_TOL, ncoarse=NCOARSE, nbisect=NBISECT,
+                alpha=ALPHA, size_tol=SIZE_TOL, ncoarse=NCOARSE, nbisect=NBISECT, companion_bar_90=COMP90,
+                weights_v2=None if WEIGHTS_V2 is None else str(WEIGHTS_V2[0]),
                 code_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 sim_code_sha256=hashlib.sha256((HERE / "p18b_look2_sim.py").read_bytes()).hexdigest())
     print(f"setup {time.time() - t0:.0f}s", flush=True)
@@ -714,6 +793,13 @@ def run_joint(a):
                 o = evaluate_one(arr[:, ic, idd], zero, C[cn], stud)
                 res[cn][f"{dn}|CRV{stud}"] = dict(fam_false_label=L.rate(o["fam_false_label"]),
                                                   fam_false_verdict=L.rate(o["fam_false_verdict"]))
+                for ex in EXPOS:
+                    x = o[ex]
+                    res[cn][f"{dn}|CRV{stud}"][ex] = dict(
+                        step2_opened=L.rate(x["opened"]), step2_positive_uncond=L.rate(x["pos2_open"] & x["opened"]),
+                        correct_verdict=None if x["correct_verdict"] is None else
+                        L.rate(x["correct_verdict"]),
+                        verdicts={L.VNAMES[k]: int((x["verdict"] == k).sum()) for k in np.unique(x["verdict"])})
     worst = {}
     for stud in (1, 3):
         w = max(((cn, dn, res[cn][f"{dn}|CRV{stud}"]["fam_false_label"]) for cn in names if C[cn]["prereg"] for dn in DNAME),
@@ -735,7 +821,11 @@ def main():
     ap.add_argument("--borderline", type=Path)
     ap.add_argument("--n", type=int, default=60)
     ap.add_argument("--joint", action="store_true")
+    ap.add_argument("--weights-v2", type=Path, help="look2_weights_v2.json: v4.2 run (weights v2 + 90%% companion bar)")
+    ap.add_argument("--weights-v2-sha")
     a = ap.parse_args()
+    if a.weights_v2:
+        use_v2(a.weights_v2, a.weights_v2_sha)
     a.out.mkdir(parents=True, exist_ok=True)
     if a.borderline:
         run_borderline(a)

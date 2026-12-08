@@ -1,0 +1,5 @@
+rps_wls primary reproduction max abs diff 0.0
+rps_equal primary reproduction max abs diff 0.0
+eloundou_wls primary reproduction max abs diff 0.0
+eloundou_equal primary reproduction max abs diff 0.0
+papers/p18b_ai_use_productivity/analysis/look2_allleads_weights_2026-12-08/look2_weights_allleads_v1.json ba0bee4351234e37f8b472b75dd579a5c7b7db3b8d05eb755ebfc24ff86b53a1
