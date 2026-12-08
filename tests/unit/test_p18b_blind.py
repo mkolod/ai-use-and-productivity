@@ -84,8 +84,15 @@ def test_marker_present_unblinds(tmp_path):
     assert L._blind(d, marker=m).year.max() == 2025
 
 
-def test_repo_has_no_freeze_marker_yet():
-    assert not L.frozen()
+def test_marker_with_timestamp_line_unblinds(tmp_path):
+    m = tmp_path / "FREEZE_COMMIT"
+    m.write_text("0123456789abcdef0123456789abcdef01234567\n2026-12-08T04:00:00Z\n")
+    assert L.frozen(m)
+
+
+def test_repo_marker_names_the_freeze_commit():
+    # written after commit 4c491d9 (plan v1.6 freeze), 2026-12-07 PT
+    assert L.FREEZE_MARKER.read_text().splitlines()[0] == "4c491d94e91fc44e472c479f03149aafcb24a32c"
 
 
 def test_bls_industry_drops_post_2022(tmp_path):

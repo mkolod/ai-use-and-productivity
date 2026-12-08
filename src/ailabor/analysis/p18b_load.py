@@ -36,8 +36,13 @@ OEWS_STATE_SHA256 = "0fb9a57e02b3f22570ac73725116ee961e92f9acdfc1f2d68e91036619a
 
 
 def frozen(marker: Path | None = None) -> bool:
+    """Marker format: first line the 40-hex freeze commit; an optional second line holds the UTC
+    time the marker was written."""
     m = marker or FREEZE_MARKER
-    return m.exists() and re.fullmatch(r"[0-9a-f]{40}", m.read_text().strip()) is not None
+    if not m.exists():
+        return False
+    lines = m.read_text().strip().splitlines()
+    return bool(lines) and re.fullmatch(r"[0-9a-f]{40}", lines[0].strip()) is not None
 
 
 def blind_max_year(marker: Path | None = None) -> int:
@@ -88,10 +93,25 @@ BTOS_CORE = RAW / "btos_ai/2026-11-05/AI_Core_Questions.xlsx"
 OEWS_IN4 = RAW / "p4_oews_2019_ind/2026-11-05/oesm19in4.zip"
 
 
+BLIND_LOG = INTERIM / "blind_load_log.jsonl"
+
+
 def _blind(df: pd.DataFrame, col: str = "year", marker: Path | None = None) -> pd.DataFrame:
     ymax = blind_max_year(marker)
     out = df[df[col] <= ymax].copy()
     assert out.empty or out[col].max() <= ymax
+    if marker is None:          # real loads only (tests pass their own marker): audit log
+        import datetime as _dt
+        import inspect as _insp
+        try:
+            BLIND_LOG.parent.mkdir(parents=True, exist_ok=True)
+            with open(BLIND_LOG, "a") as fh:
+                fh.write(json.dumps(dict(
+                    utc=_dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
+                    loader=_insp.stack()[1].function, marker_present=frozen(),
+                    max_year_returned=None if out.empty else int(out[col].max()))) + "\n")
+        except OSError:
+            pass
     return out
 
 
