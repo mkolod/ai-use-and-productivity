@@ -62,3 +62,53 @@ def test_ces_loader_returns_no_year_after_2022():
                     not _have("qcew_annual"), reason="QCEW files not present")
 def test_qcew_loader_returns_no_year_after_2022():
     assert L.qcew_state_private().year.max() <= 2022
+
+
+# ---- freeze-commit marker (2026-12-07): rows from 2023 on stay unread until it exists ----
+
+def test_marker_absent_or_invalid_keeps_blind(tmp_path):
+    m = tmp_path / "FREEZE_COMMIT"
+    assert L.blind_max_year(m) == 2022
+    m.write_text("not-a-commit\n")
+    assert L.blind_max_year(m) == 2022
+    d = pd.DataFrame({"year": [2022, 2023, 2025], "v": [1, 2, 3]})
+    assert L._blind(d, marker=m).year.max() == 2022
+
+
+def test_marker_present_unblinds(tmp_path):
+    m = tmp_path / "FREEZE_COMMIT"
+    m.write_text("0123456789abcdef0123456789abcdef01234567\n")
+    assert L.blind_max_year(m) > 2025
+    d = pd.DataFrame({"year": [2022, 2023, 2025], "v": [1, 2, 3]})
+    assert L._blind(d, marker=m).year.max() == 2025
+
+
+def test_repo_has_no_freeze_marker_yet():
+    assert not L.frozen()
+
+
+def test_bls_industry_drops_post_2022(tmp_path):
+    rows = [dict(Sector="x", NAICS="511", Industry="Publishing", Digit="3-Digit", Basis="All workers",
+                 Measure=m, Units="u", Year=y, Value=1.0)
+            for m in ("Hours worked", "Employment", "Capital input") for y in (2019, 2022, 2023, 2025)]
+    f = tmp_path / "lp.xlsx"
+    with pd.ExcelWriter(f) as w:
+        pd.DataFrame(rows).to_excel(w, sheet_name="MachineReadable", index=False)
+    d = L.bls_industry(path=f)
+    assert d.year.max() <= 2022
+    assert set(d.measure) == {"Hours worked", "Employment"}
+
+
+@pytest.mark.skipif(not L.BLS_HOURS_XLSX.exists(), reason="BLS hours file not present")
+def test_bls_hours_loader_returns_no_year_after_2022():
+    assert L.bls_industry().year.max() <= 2022
+
+
+def test_qcew_file_map_stops_at_blind_year():
+    try:
+        files = L._qcew_files(2009)
+    except FileNotFoundError:
+        pytest.skip("QCEW pulls not present")
+    assert max(files) <= 2022
+    # the held 2019 vintage stays the one read
+    assert "p7_v9_qcew2019" in str(files[2019])

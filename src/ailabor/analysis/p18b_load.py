@@ -26,6 +26,23 @@ BLIND_MAX_YEAR = 2022
 RAW = io.paths()["raw"]
 P18B = RAW / "p18b"
 INTERIM = io.paths()["interim"] / "p18b"
+# Freeze-commit marker: a file holding the 40-hex commit of the frozen plan. Until it exists,
+# every outcome loader drops rows from 2023 on at read time (blind_max_year() == BLIND_MAX_YEAR).
+FREEZE_MARKER = io.ROOT / "papers" / "p18b_ai_use_productivity" / "FREEZE_COMMIT"
+BLS_HOURS_XLSX = P18B / "bls_hours" / "labor-productivity-detailed-industries.xlsx"
+BLS_HOURS_SHA256 = "9c1213923977e6dcefd20b6185537434e9057428cb9a16b3329a8ccb4dd117dd"
+OEWS_STATE_XLSX = P18B / "oews" / "oes_research_2019_allsectors.xlsx"
+OEWS_STATE_SHA256 = "0fb9a57e02b3f22570ac73725116ee961e92f9acdfc1f2d68e91036619a30d10"
+
+
+def frozen(marker: Path | None = None) -> bool:
+    m = marker or FREEZE_MARKER
+    return m.exists() and re.fullmatch(r"[0-9a-f]{40}", m.read_text().strip()) is not None
+
+
+def blind_max_year(marker: Path | None = None) -> int:
+    """Last outcome year a loader may return: 2022 until the freeze-commit marker exists."""
+    return 9999 if frozen(marker) else BLIND_MAX_YEAR
 
 STATES = ["01", "02", "04", "05", "06", "08", "09", "10", "11", "12", "13", "15", "16", "17", "18",
           "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33",
@@ -71,9 +88,10 @@ BTOS_CORE = RAW / "btos_ai/2026-11-05/AI_Core_Questions.xlsx"
 OEWS_IN4 = RAW / "p4_oews_2019_ind/2026-11-05/oesm19in4.zip"
 
 
-def _blind(df: pd.DataFrame, col: str = "year") -> pd.DataFrame:
-    out = df[df[col] <= BLIND_MAX_YEAR].copy()
-    assert out.empty or out[col].max() <= BLIND_MAX_YEAR
+def _blind(df: pd.DataFrame, col: str = "year", marker: Path | None = None) -> pd.DataFrame:
+    ymax = blind_max_year(marker)
+    out = df[df[col] <= ymax].copy()
+    assert out.empty or out[col].max() <= ymax
     return out
 
 
@@ -81,7 +99,7 @@ def _year_ok(c: str) -> bool:
     """Column filter for BEA wide files: metadata columns and years <= BLIND_MAX_YEAR only."""
     c = str(c).strip()
     m = re.match(r"^(\d{4})(:Q\d)?$", c)
-    return (m is None) or int(m.group(1)) <= BLIND_MAX_YEAR
+    return (m is None) or int(m.group(1)) <= blind_max_year()
 
 
 def _bea_wide(zip_path: Path, member: str) -> pd.DataFrame:
@@ -130,7 +148,14 @@ def _qcew_files(first_year: int = 2009) -> dict[int, Path]:
         y = int(f.name[:4])
         if first_year <= y < 2009:
             out[y] = f
-    return {y: f for y, f in sorted(out.items()) if first_year <= y <= BLIND_MAX_YEAR}
+    # 2019-2025 pull (qcew_annual_post): only years not already held, and never past the blind
+    # year before the freeze marker exists
+    try:
+        for f in sorted(io.latest_pull("qcew_annual_post", P18B).glob("*_annual_singlefile.zip")):
+            out.setdefault(int(f.name[:4]), f)
+    except FileNotFoundError:
+        pass
+    return {y: f for y, f in sorted(out.items()) if first_year <= y <= blind_max_year()}
 
 
 def _qcew_read(files: dict[int, Path]) -> pd.DataFrame:
@@ -223,6 +248,23 @@ def quarterly_state_panel() -> pd.DataFrame:
 
 
 # ------------------------------- doses (not outcomes; read in full) --------------------------
+
+BLS_HOURS_MEASURES = ("Hours worked", "Employment", "Real sectoral output", "Labor productivity")
+
+
+def bls_industry(measures=BLS_HOURS_MEASURES, path: Path | None = None) -> pd.DataFrame:
+    """BLS labor productivity for detailed industries (manual download, released 2026-09-24),
+    sheet MachineReadable, Basis 'All workers'. Long: naics, industry, digit, measure, units,
+    year, value. Rows from 2023 on are dropped at read time until the freeze marker exists."""
+    cols = ["Sector", "NAICS", "Industry", "Digit", "Basis", "Measure", "Units", "Year", "Value"]
+    d = pd.read_excel(path or BLS_HOURS_XLSX, "MachineReadable", usecols=cols,
+                      dtype={"NAICS": str, "Year": int})
+    d = _blind(d.rename(columns={"Year": "year"}))
+    d = d[(d.Basis == "All workers") & d.Measure.isin(measures)]
+    d = d.rename(columns={"NAICS": "naics", "Industry": "industry", "Digit": "digit",
+                          "Measure": "measure", "Units": "units", "Value": "value"})
+    return d[["naics", "industry", "digit", "measure", "units", "year", "value"]].reset_index(drop=True)
+
 
 def rps_occupation() -> pd.DataFrame:
     """Hours saved (% of work hours, all workers) by SOC major group and wave, with SEs."""

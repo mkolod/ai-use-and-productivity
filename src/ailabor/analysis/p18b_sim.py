@@ -18,7 +18,8 @@ COMBINED STATE x INDUSTRY PANEL
     y*_k    = ytilde_k o (v_sector x w_state) + beta_k T*_k
   with v, w independent Webb six-point weights (two-way dependence kept). At reliability 1 the
   same T* is used for estimation; at reliability rho the estimated dose is
-  D = mean + sqrt(rho)(T* - mean) + sqrt(1 - rho) sd(T*) z_line (industry-level noise).
+  D = T* + c z_line (industry-level noise), c set so that the reliability is rho in the estimation
+  metric (emp-weighted, partialled; pre-freeze fix of the v2 scaling, realized 0.41/0.44).
   beta_1 = f x 0.263 per point (look 1), beta_2 = f x 0.198 per point (look 2), f in {0,1,2};
   per-SD scenarios set beta_1 = s / sd(D), s in {0.2, 0.4}, and beta_2 in the same ratio.
 
@@ -353,10 +354,25 @@ def run_combined(reps: int, B: int, seed: int, scenarios: list[dict], samples=("
             hs2 = h2.h.to_numpy() + h2.se.to_numpy() * rng.standard_normal(len(h2))
             T1, T2 = (A @ hs1)[cell_line], (A @ hs2)[cell_line]
             rho = sc["rho"]
+            rel1 = rel2 = 1.0
             if rho < 1:
+                # One line-level noise draw z, scaled so that the reliability of each dose is rho
+                # in the estimation metric (emp-weighted, partialled on state FE + AI dummies, all
+                # cells): D = T + c z, c^2 = (1 - rho)/rho SS(M T)/SS(M z). v2 shrank T by
+                # sqrt(rho) and scaled the noise by the unweighted cell SD of T, which gave a
+                # realized reliability of about 0.41 (look 1) / 0.44 (look 2), not 0.5.
                 z = rng.standard_normal(A.shape[0])[cell_line]
-                D1 = T1.mean() + np.sqrt(rho) * (T1 - T1.mean()) + np.sqrt(1 - rho) * T1.std() * z
-                D2 = T2.mean() + np.sqrt(rho) * (T2 - T2.mean()) + np.sqrt(1 - rho) * T2.std() * z
+                Mp0 = designs["all"]["Mp"]
+                mz = Mp0(z)
+                Ds, rels = [], []
+                for T in (T1, T2):
+                    mt = Mp0(T)
+                    D = T + np.sqrt((1 - rho) / rho * (mt @ mt) / (mz @ mz)) * z
+                    md_ = Mp0(D)
+                    Ds.append(D)
+                    rels.append(float((mt @ md_) ** 2 / ((mt @ mt) * (md_ @ md_))))
+                D1, D2 = Ds
+                rel1, rel2 = rels
             else:
                 D1, D2 = T1, T2
             # outer DGP: additive two-way decomposition of the restricted residuals of the full
@@ -364,7 +380,8 @@ def run_combined(reps: int, B: int, seed: int, scenarios: list[dict], samples=("
             # remainder), each component multiplied by its own Webb draw (sector-level for the
             # line component, so lines in a sector stay correlated; state-level; cell-level)
             row = dict(scenario=sc["name"], rep=r, block=bi, gap=blks[bi]["gap"],
-                       start=blks[bi]["start"], beta1=sc["beta1"], beta2=sc["beta2"], rho=rho)
+                       start=blks[bi]["start"], beta1=sc["beta1"], beta2=sc["beta2"], rho=rho,
+                       rel_real1=rel1, rel_real2=rel2)
             draws = [outer_draw(rng, d0) for _ in range(2)]      # main, placebo
             ystar_raw = {}
             for k in (1, 2):

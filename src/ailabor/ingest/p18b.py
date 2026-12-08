@@ -5,6 +5,11 @@ author 2026-12-07). Files go to data/raw/p18b/<source>/<date>/ and are never edi
 - bea_sqgdp:  BEA regional bulk file SQGDP.zip (quarterly GDP by state; SQGDP9 = real).
 - qcew_annual: BLS QCEW annual-average single files 2010-2018 (2009 and 2019 are already held as
   p7_qcew_annual and p7_v9_qcew2019). data.bls.gov/cew serves scripts with the project User-Agent.
+- qcew_annual_post: QCEW annual single files 2019-2025 (approved 2026-12-07; blind loader keeps
+  2023+ rows unread until the freeze-commit marker exists).
+- bls_hours (manual, author 2026-12-07): BLS labor productivity for detailed industries xlsx,
+  released 2026-09-24; never scripted.
+- oews (manual, author 2026-12-07): OEWS May 2019 state-by-industry research file.
 - btos_state: Census BTOS state and subsector files, current and earlier-wording (_v1).
   (Sector and size-class files are already held: btos_ai, p7_v9_btos_size.)
 - ces_state: BLS CES state series (private-sector all-employee employment and average weekly
@@ -36,6 +41,7 @@ from ailabor.utils import io
 RAW = io.paths()["raw"] / "p18b"
 CES_YEARS = (2014, 2019)
 QCEW_YEARS = range(2010, 2019)
+QCEW_YEARS_POST = range(2019, 2026)     # approved 2026-12-07 (blind: 2023+ unread until freeze)
 BLS_API_V2 = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
 
 
@@ -54,6 +60,14 @@ def bea_sqgdp():
 def qcew_annual():
     return [_fetch("qcew_annual", f"https://data.bls.gov/cew/data/files/{y}/csv/{y}_annual_singlefile.zip",
                    f"{y}_annual_singlefile.zip") for y in QCEW_YEARS]
+
+
+def qcew_annual_post():
+    """QCEW annual single files 2019-2025, same server and User-Agent as 2010-2018, in their own
+    source directory (qcew_annual_post) so the held 2019 vintage (p7_v9_qcew2019) stays the one
+    the simulation reads. Contents are not opened here."""
+    return [_fetch("qcew_annual_post", f"https://data.bls.gov/cew/data/files/{y}/csv/{y}_annual_singlefile.zip",
+                   f"{y}_annual_singlefile.zip") for y in QCEW_YEARS_POST]
 
 
 def btos_state():
@@ -103,7 +117,8 @@ def ces_state():
 
 
 FETCHERS = {"bea_sagdp": bea_sagdp, "bea_sqgdp": bea_sqgdp, "btos_state": btos_state,
-            "ces_state": ces_state, "qcew_annual": qcew_annual}
+            "ces_state": ces_state, "qcew_annual": qcew_annual,
+            "qcew_annual_post": qcew_annual_post}
 
 
 def main(names):
