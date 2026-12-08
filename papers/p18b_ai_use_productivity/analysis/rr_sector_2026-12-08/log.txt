@@ -1,0 +1,4 @@
+rps_wls 80s
+rps_equal 90s
+eloundou_wls 102s
+eloundou_equal 112s
