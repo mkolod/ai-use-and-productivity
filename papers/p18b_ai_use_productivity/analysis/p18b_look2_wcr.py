@@ -652,7 +652,7 @@ def run_borderline(a):
     # borderline: zero within 0.05 standard errors of a 97.5% endpoint (primary), at the noise panel (global null)
     cands = []
     for s in (1, 3):
-        se = arr[..., 0, :, :, s]
+        se = arr[..., 0, :, :, FIELDS.index(f"se{s}")]   # fixed: se3 is field 2 (first version used field s)
         for f in ("lo", "hi"):
             v = np.abs(arr[..., 0, :, :, FIELDS.index(f"{f}{s}")]) / se
             idx = np.argwhere(v < 0.05)
@@ -676,7 +676,7 @@ def run_borderline(a):
             rows.append(dict(rep=int(r), design=DNAME[idd], exposure=EXPOS[ie], step=STEPS[i_], M=MS[j], stud=f"CRV{s}",
                              lo999=float(o_small[FIELDS.index(f"lo{s}")]), hi999=float(o_small[FIELDS.index(f"hi{s}")]),
                              lo9999=float(o_big[FIELDS.index(f"lo{s}")]), hi9999=float(o_big[FIELDS.index(f"hi{s}")]),
-                             se=float(o_small[s]), excl999=ex0(o_small), excl9999=ex0(o_big)))
+                             se=float(o_small[FIELDS.index(f"se{s}")]), excl999=ex0(o_small), excl9999=ex0(o_big)))
         print(f"rep {r} done {time.time() - t0:.0f}s", flush=True)
     agree = np.mean([x["excl999"] == x["excl9999"] for x in rows]) if rows else float("nan")
     dl = [abs(x["lo9999"] - x["lo999"]) / x["se"] for x in rows] + [abs(x["hi9999"] - x["hi999"]) / x["se"] for x in rows]

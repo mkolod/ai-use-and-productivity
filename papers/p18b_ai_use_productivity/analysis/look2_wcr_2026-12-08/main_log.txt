@@ -1,0 +1,23 @@
+setup 41s
+checks {"xs_vs_panel": {"max_abs_est": 2.447764213542314e-13, "max_rel_se1": 1.936450999551198e-12, "max_rel_se3": 4.588773805380697e-12}, "restricted_tstar_panel_vs_xs": {"max_abs_crv1": 5.284217508005895e-11, "max_abs_crv3": 1.0065548394777579e-10}, "envelope_vs_grid": {"max_grid_minus_exact": 0.0, "max_exact_minus_grid": 0.000658557242596558, "grid_step": 0.0025}, "max_abs_ci_shift_vs_rebuilt_panel": 1.4654943925052066e-14, "inversion_endpoint_checks": {"n": 64, "failures": 0}, "loso_max_cond_xs": {"rps|primary": 263.76745227737075, "rps|companion": 1130.538671544685, "eloundou|primary": 61.945845101177696, "eloundou|companion": 694.3789312666688}}
+rep 100/2000 43s eta 810s
+rep 200/2000 85s eta 767s
+rep 300/2000 128s eta 726s
+rep 400/2000 171s eta 682s
+rep 500/2000 213s eta 640s
+rep 600/2000 256s eta 597s
+rep 700/2000 299s eta 555s
+rep 800/2000 341s eta 512s
+rep 900/2000 384s eta 470s
+rep 1000/2000 427s eta 427s
+rep 1100/2000 470s eta 384s
+rep 1200/2000 513s eta 342s
+rep 1300/2000 555s eta 299s
+rep 1400/2000 598s eta 256s
+rep 1500/2000 641s eta 214s
+rep 1600/2000 684s eta 171s
+rep 1700/2000 727s eta 128s
+rep 1800/2000 769s eta 85s
+rep 1900/2000 812s eta 43s
+rep 2000/2000 855s eta 0s
+done 921s; this seed: CRV1
