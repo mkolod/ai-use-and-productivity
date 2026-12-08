@@ -1,0 +1,77 @@
+{
+ "runner_quarterly": {
+  "dcdh_synthetic_held_path_theta": 1.0,
+  "dcdh_rule_pass": true,
+  "dcdh_support": {
+   "switchers": 20,
+   "controls": 14
+  },
+  "outcome_quarters_missing": [],
+  "status": "outcome data present; estimation not implemented in this runner"
+ },
+ "twfe": {
+  "b0": 0.08405008364574879,
+  "b1": -0.02385635450957275,
+  "headline_b0_plus_b1": 0.06019372913617603,
+  "se": 0.24485443409374077,
+  "lo90": -0.35015904739499043,
+  "hi90": 0.4705465056673425,
+  "t": 0.2458347522231568,
+  "df": 50,
+  "p_two_sided": 0.8068165092362836,
+  "n_obs": 284,
+  "n_states": 46,
+  "quarters_used": [
+   "2024Q1",
+   "2024Q2",
+   "2024Q3",
+   "2024Q4",
+   "2025Q1",
+   "2025Q2",
+   "2025Q3"
+  ],
+  "per_sd_of_rise_pct": 0.05959179184481427,
+  "units": "% of output per hour per point of BTOS share",
+  "direction": "Undetermined",
+  "wcr_p_two_sided": 0.7986798679867987,
+  "wcr_B": 9999,
+  "label": "Undetermined"
+ },
+ "lead_gate": {
+  "l1": -0.0023966680888356812,
+  "l2": 0.18990095852042843,
+  "lead_sum": 0.18750429043159275,
+  "lead_sum_se": 0.22017978387568338,
+  "lead_sum_lo90": -0.1814961158049896,
+  "lead_sum_hi90": 0.556504696668175,
+  "gate_value_pct_per_sd": 0.18562924752727683,
+  "tolerance": 0.18,
+  "sd_used": 0.99,
+  "pass": false,
+  "joint_wald_chi2_2": 2.51080191040175,
+  "joint_wald_p": 0.28496156849252163,
+  "n_obs": 188,
+  "quarters_used": [
+   "2024Q1",
+   "2024Q2",
+   "2024Q3",
+   "2024Q4",
+   "2025Q1"
+  ]
+ },
+ "dcdh": {
+  "rule_pass": true,
+  "switchers_with_outcome": 20,
+  "controls_with_outcome": 14,
+  "denominator": 1.3556838023426165,
+  "flag": "marginal support",
+  "dates": "2024Q3 vs 2024Q2 outcome over the 2023Q4->2024Q3 dose change",
+  "numerator_pct": -0.16213959038570658,
+  "estimate_pct_per_point": -0.11959985809783223
+ },
+ "panel": {
+  "ces_pull": "/home/marek/ai-labor-wt-p18b/data/raw/p18b/ces_state_post/2026-12-07",
+  "sqgdp_pull": "/home/marek/ai-labor-wt-p18b/data/raw/p18b/bea_sqgdp/2026-12-07",
+  "btos_missing_share": 0.1568627450980392
+ }
+}
