@@ -1,8 +1,4 @@
 #!/bin/sh
-# Build the P18b paper and supplement PDFs (pandoc + tectonic). Run from this directory.
+# Build the P18b paper PDF (appendix included; pandoc + tectonic). Run from this directory.
 set -e
-for d in p18b_paper p18b_supplement; do
-  [ -f $d.md ] || continue
-  pandoc $d.md --lua-filter=math_blocks.lua -H preamble.tex -V fontsize=11pt -V colorlinks=true -s -o $d.tex
-  tectonic -X compile $d.tex
-done
+pandoc p18b_paper.md --lua-filter=math_blocks.lua -H preamble.tex -V fontsize=11pt -V colorlinks=true -V geometry:margin=0.75in -s -o p18b_paper.pdf --pdf-engine=tectonic
