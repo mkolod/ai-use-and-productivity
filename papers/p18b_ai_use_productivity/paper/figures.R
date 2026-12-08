@@ -1,4 +1,4 @@
-# P18b paper v1 figures (presentation only; house style, docs/figure_style.md).
+# P18b paper figures (v2 wording) (presentation only; house style, docs/figure_style.md).
 # Reads the tidy files written by fig_data.py from committed look-1 outputs; no estimation.
 # Usage (repo root, with an R library holding ggplot2 4.x, ragg, patchwork):
 #   Rscript papers/p18b_ai_use_productivity/paper/figures.R
@@ -63,12 +63,12 @@ f2 <- function(mode) {
     scale_fill_manual(values = cols, breaks = c("AI-producing industry", "Other industry")) +
     scale_x_continuous(limits = c(-0.25, 0.36), breaks = seq(-0.2, 0.3, 0.1)) +
     labs(title = "Which industries carried the 2023–25 productivity acceleration",
-         subtitle = sprintf("Fixed 2019 output weights, 57 industries: total %s pp/yr; four AI producers %s; the other 53 about zero",
+         subtitle = sprintf("Fixed 2019 output weights, 57 industries: total %s pp/yr; four AI-supplying industries %s; gains and losses in the other 53 largely offset",
                             mlab(tot), mlab(prod)),
          x = "Contribution = 2019 output share × acceleration (pp per year)", y = NULL,
          caption = paste0("Acceleration: mean annual growth of real value added per job, 2023–25 minus 2014–19 (BEA, QCEW). AI producers: computer\n",
                           "and electronic products (−0.02, not shown), publishing incl. software, data processing and hosting, computer systems design.\n",
-                          "Exploratory, descriptive.")) +
+                          "Industry membership, not AI revenue. Exploratory, descriptive.")) +
     theme_ailabor(mode) + theme(legend.position = "top", legend.justification = "left",
                                 legend.title = element_blank(), panel.grid.major.y = element_blank())
 }
