@@ -1,0 +1,8 @@
+setup 41s sigma=0.03872
+checks {"rps": {"max_abs_beta_diff": 1.458208553906104e-14, "max_rel_se1_diff": 2.7622348852673895e-13, "max_abs_tdraw_crv1_diff": 2.419398015263141e-11, "max_rel_se3_diff_vs_bruteforce": 3.766986722553156e-13, "se3_over_se1": [1.6226221420826081, 1.7479168616549168, 1.666448962546871]}, "eloundou": {"max_abs_beta_diff": 1.0047518372857667e-14, "max_rel_se1_diff": 1.6575629757653587e-13, "max_abs_tdraw_crv1_diff": 1.3358203432289883e-12, "max_rel_se3_diff_vs_bruteforce": 2.3436808049837055e-13, "se3_over_se1": [1.4131970448947009, 1.4288965417596777, 1.3718910277022942]}, "loso_max_cond": {"rps|primary": 2829.535601178362, "rps|companion": 13419.413945400654, "eloundou|primary": 599.4962693266752, "eloundou|companion": 8268.851907003935}, "max_abs_diff_shift_vs_rebuilt_panel": 4.447109347438527e-12}
+rep 10/50 1s eta 5s
+rep 20/50 2s eta 4s
+rep 30/50 4s eta 2s
+rep 40/50 5s eta 1s
+rep 50/50 6s eta 0s
+done 49s; size rule: none: look 2 descriptive, no labels or verdicts
