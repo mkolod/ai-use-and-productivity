@@ -5,6 +5,7 @@ Assertions only; no outcome value is printed. Tests needing raw files skip when 
 import io
 import zipfile
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -112,3 +113,12 @@ def test_qcew_file_map_stops_at_blind_year():
     assert max(files) <= 2022
     # the held 2019 vintage stays the one read
     assert "p7_v9_qcew2019" in str(files[2019])
+
+
+@pytest.mark.skipif(not (L.INTERIM / "oews_state_2019_major.parquet").exists() and
+                    not L.OEWS_STATE_XLSX.exists(), reason="OEWS research file not present")
+def test_state_staffing_shares_sum_to_one():
+    s = L.oews_state_staffing()
+    g = s.groupby(["state", "line"])
+    assert np.allclose(g.w.sum(), 1.0)
+    assert ((g.covered.first() >= 0) & (g.covered.first() <= 1)).all()

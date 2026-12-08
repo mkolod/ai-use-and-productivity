@@ -195,6 +195,9 @@ def _wcr(Mp: Partialler, cl: Clusters, yt, dt, V, grid_k=8.0, n_grid=321, Md_v=N
 # other line's code set changes). BEA SAGDP9 is on one NAICS basis for all years. Every other
 # line keeps the same 3-/4-digit codes in all years 2001-2019.
 DROP_633: tuple = (48, 49)
+# staffing weights for the RPS dose: "state" (OEWS May 2019 state x industry research file, the
+# plan's primary once the file arrived) or "national" (the pre-set industry-only fallback)
+STAFFING = {"mode": "state"}
 PANELS = ("v1", "633", "v1c")      # v1c = 2010-19 short blocks on the 6-3-3 common sample
 
 
@@ -214,11 +217,23 @@ def combined_setup(panel: str = "v1"):
     li = {l: i for i, l in enumerate(lines)}
     cell_line = c.line.map(li).to_numpy()
     btos = L.btos_dose_lines().reindex(lines).to_numpy()
-    c["D1"] = (A @ h1.h.reindex(socs).to_numpy())[cell_line]
-    c["D2"] = (A @ h2.h.reindex(socs).to_numpy())[cell_line]
+    if STAFFING["mode"] == "state":
+        # plan v1.5: state x industry staffing (OEWS research file) replaces the fallback
+        ss = L.oews_state_staffing()
+        key = pd.MultiIndex.from_arrays([c.state, c.line])
+        Acell = ss.pivot_table(index=["state", "line"], columns="soc", values="w") \
+            .reindex(columns=socs).reindex(key).to_numpy()
+        c["covered"] = ss.groupby(["state", "line"]).covered.first().reindex(key).to_numpy()
+        c["D1"] = Acell @ h1.h.reindex(socs).to_numpy()
+        c["D2"] = Acell @ h2.h.reindex(socs).to_numpy()
+    else:
+        Acell = None
+        c["covered"] = 0.0
+        c["D1"] = (A @ h1.h.reindex(socs).to_numpy())[cell_line]
+        c["D2"] = (A @ h2.h.reindex(socs).to_numpy())[cell_line]
     c["B"] = btos[cell_line]
-    return c, cov, dict(A=A, h1=h1.reindex(socs), h2=h2.reindex(socs), cell_line=cell_line,
-                        lines=lines)
+    return c, cov, dict(A=A, Acell=Acell, h1=h1.reindex(socs), h2=h2.reindex(socs),
+                        cell_line=cell_line, lines=lines)
 
 
 def blocks(panel: str = "v1"):
@@ -261,8 +276,11 @@ def wsd(x, w):
 
 def national_sd(c, col):
     """SD across national industries (lines), 2019 employment weights (plan: standardization)."""
-    t = c.groupby("line").apply(lambda d: pd.Series({"d": d[col].iloc[0], "w": d.emp2019.sum()}),
-                                include_groups=False)
+    # national line dose = 2019-employment-weighted mean over the line's cells (constant within a
+    # line under the national-staffing fallback, where the first value is used as before)
+    t = c.groupby("line").apply(lambda d: pd.Series({
+        "d": d[col].iloc[0] if d[col].nunique() == 1 else np.average(d[col], weights=d.emp2019),
+        "w": d.emp2019.sum()}), include_groups=False)
     return wsd(t.d.to_numpy(), t.w.to_numpy())
 
 
@@ -352,7 +370,10 @@ def run_combined(reps: int, B: int, seed: int, scenarios: list[dict], samples=("
             bi = r % len(blks)
             hs1 = h1.h.to_numpy() + h1.se.to_numpy() * rng.standard_normal(len(h1))
             hs2 = h2.h.to_numpy() + h2.se.to_numpy() * rng.standard_normal(len(h2))
-            T1, T2 = (A @ hs1)[cell_line], (A @ hs2)[cell_line]
+            if geo["Acell"] is None:
+                T1, T2 = (A @ hs1)[cell_line], (A @ hs2)[cell_line]
+            else:
+                T1, T2 = geo["Acell"] @ hs1, geo["Acell"] @ hs2
             rho = sc["rho"]
             rel1 = rel2 = 1.0
             if rho < 1:
@@ -712,6 +733,21 @@ def real_placebos():
                gate_rps_l1=BENCH1, gate_rps_l2=BENCH2,
                gate_per_sd_l1=BENCH1 * sd["D1"], gate_per_sd_l2=BENCH2 * sd["D2"],
                gate_btos_l1=BENCH1 * sd["D1"] / sd["B"], gate_btos_l2=BENCH2 * sd["D2"] / sd["B"])
+    out["staffing"] = STAFFING["mode"]
+    out["sd_D1_cells"] = wsd(c.D1.to_numpy(), w)
+    if STAFFING["mode"] == "state":
+        # within-industry companion: state and line effects, cells with >= 80% covered mass
+        keep = (c.covered >= L.COVER_MIN).to_numpy()
+        cw = c[keep].reset_index(drop=True)
+        lines_d = pd.get_dummies(cw.line, drop_first=True).to_numpy(float)
+        Mw = Partialler(pd.factorize(cw.state)[0], cw.emp2019.to_numpy(float), lines_d)
+        ytw = Mw(ypl.to_numpy()[keep])
+        for k in ("D1", "D2"):
+            dtw = Mw(cw[k].to_numpy())
+            out[f"placebo_within_{k}"] = float((dtw @ ytw) / (dtw @ dtw))
+            out[f"within_sd_{k}"] = float(np.sqrt((dtw @ dtw) / cw.emp2019.sum()))
+        out.update(within_cells=int(keep.sum()), within_emp_share=float(cw.emp2019.sum() / w.sum()),
+                   covered_mean_w=float(np.average(c.covered, weights=w)))
     out["pass_rps_l1"] = abs(out["placebo_D1"]) <= BENCH1
     out["pass_rps_l2_2025dose_sameblocks"] = abs(out["placebo_D2"]) <= BENCH2
     out["pass_btos_l1"] = abs(out["placebo_B"]) <= out["gate_btos_l1"]
@@ -765,10 +801,12 @@ def main(argv=None):
     ap.add_argument("--inner", default="sector", choices=["sector", "prod"])
     ap.add_argument("--panel", default="v1", choices=list(PANELS))
     ap.add_argument("--samples", default="all,users")
+    ap.add_argument("--staffing", default="state", choices=["state", "national"])
     a = ap.parse_args(argv)
+    STAFFING["mode"] = a.staffing
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    meta = dict(seed=a.seed, reps=a.reps, boot=a.boot, part=a.part, inner=a.inner)
+    meta = dict(seed=a.seed, reps=a.reps, boot=a.boot, part=a.part, inner=a.inner, staffing=a.staffing)
     if a.part == "placebo":
         res = real_placebos()
         (out / "placebo_real.json").write_text(json.dumps(res, indent=1, default=str))

@@ -330,6 +330,74 @@ def oews_staffing() -> pd.DataFrame:
     return s
 
 
+def oews_state_raw() -> pd.DataFrame:
+    """OEWS May 2019 state-by-industry research file (manual download, sha256 checked), rows
+    o_group total/major only: state, naics, i_group, soc (2-digit, '00' = total), emp.
+    Cached to data/interim/p18b/oews_state_2019_major.parquet."""
+    cache = INTERIM / "oews_state_2019_major.parquet"
+    if cache.exists():
+        return pd.read_parquet(cache)
+    import hashlib
+    import openpyxl
+    h = hashlib.sha256(OEWS_STATE_XLSX.read_bytes()).hexdigest()
+    assert h == OEWS_STATE_SHA256, f"OEWS research file checksum {h}"
+    wb = openpyxl.load_workbook(OEWS_STATE_XLSX, read_only=True)
+    rows = []
+    it = wb["state_industry_M2019"].iter_rows(values_only=True)
+    hdr = next(it)
+    ix = {k: hdr.index(k) for k in ("area", "naics", "occ code", "o_group", "i_group", "tot_emp")}
+    for r in it:
+        if r[ix["o_group"]] in ("total", "major"):
+            rows.append((str(r[ix["area"]]).zfill(2), str(r[ix["naics"]]), str(r[ix["i_group"]]),
+                         str(r[ix["occ code"]])[:2], r[ix["tot_emp"]]))
+    d = pd.DataFrame(rows, columns=["state", "naics", "i_group", "soc", "emp"])
+    d["emp"] = pd.to_numeric(d.emp, errors="coerce")          # '**' etc. = suppressed -> NaN
+    INTERIM.mkdir(parents=True, exist_ok=True)
+    d.to_parquet(cache)
+    return d
+
+
+COVER_MIN = 0.80      # plan v1.5: cells below 80% covered mass leave the within-industry regression
+
+
+def oews_state_staffing() -> pd.DataFrame:
+    """State x BEA-line staffing shares from the OEWS May 2019 state-by-industry research file
+    (plan v1.5 section 3 rule). For each state and line: covered mass = published major-group
+    employment of the line's NAICS codes / the codes' total employment (sector rows for two-digit
+    codes, 3-/4-digit rows otherwise); suppressed groups are filled with the national industry
+    mix (oews_staffing) scaled to the uncovered mass, w_o = M_o / T + (1 - covered) w_nat_o.
+    A state-line whose published code totals include a suppressed one gets covered = 0
+    (national mix); codes with no row for the state are treated as absent there.
+    Returns state, line, soc, w, covered."""
+    d = oews_state_raw()
+    nat = oews_staffing().pivot_table(index="line", columns="soc", values="w", fill_value=0) \
+        .reindex(columns=SOC_MAJOR, fill_value=0)
+    def rows_for(code):
+        if "-" in code or len(code) == 2:
+            return d[(d.i_group == "sector") & (d.naics == code)]
+        lvl = "3-digit" if len(code) == 3 else "4-digit"
+        return d[(d.i_group == lvl) & (d.naics.str[:len(code)] == code)]
+    out = []
+    for line, (_, codes) in LINES.items():
+        parts = [p for p in (rows_for(c) for c in codes) if len(p)]   # codes the file publishes
+        x = pd.concat(parts)
+        tot = x[x.soc == "00"].groupby("state").emp.agg(lambda v: v.sum(min_count=len(v)))
+        maj = x[x.soc.isin(SOC_MAJOR)].pivot_table(index="state", columns="soc", values="emp",
+                                                   aggfunc="sum").reindex(columns=SOC_MAJOR)
+        for st in STATES:
+            T = tot.get(st, np.nan)
+            # codes without any row for the state are treated as absent there (e.g. 521, the
+            # Federal Reserve, has rows in 3 areas); a present but suppressed total gives covered 0
+            ok = np.isfinite(T) and T > 0
+            M = maj.loc[st].fillna(0).to_numpy(float) if (ok and st in maj.index) else np.zeros(len(SOC_MAJOR))
+            cov = min(M.sum() / T, 1.0) if ok else 0.0
+            sh = (M / M.sum() * cov) if M.sum() > 0 else M
+            w = sh + (1 - cov) * nat.loc[line].to_numpy(float)
+            for soc, wo in zip(SOC_MAJOR, w):
+                out.append((st, line, soc, wo, cov))
+    return pd.DataFrame(out, columns=["state", "line", "soc", "w", "covered"])
+
+
 def rps_dose_lines(h: pd.Series) -> pd.Series:
     """D^RPS_j = sum_o w_{o|j} h_o for every BEA line (industry-only fallback)."""
     s = oews_staffing()
