@@ -144,6 +144,22 @@ def sagdp_real() -> pd.DataFrame:
     return _blind(long.drop(columns="v"))
 
 
+def sagdp_real_us() -> pd.DataFrame:
+    """Real GDP by SAGDP9 line x year for the United States row (GeoFIPS 00000); same blind rule."""
+    z = io.latest_pull("bea_sagdp", P18B) / "SAGDP.zip"
+    member = [n for n in zipfile.ZipFile(z).namelist() if n.startswith("SAGDP9__ALL_AREAS")][0]
+    with zipfile.ZipFile(z) as zz, zz.open(member) as f:
+        d = pd.read_csv(f, usecols=_year_ok, encoding="latin1", dtype=str)
+    d = d[d["GeoFIPS"].notna() & d["LineCode"].notna()]
+    d = d[d["GeoFIPS"].str.strip().str.strip('"') == "00000"].copy()
+    d["line"] = d["LineCode"].astype(float).astype(int)
+    years = [c for c in d.columns if re.fullmatch(r"\d{4}", str(c).strip())]
+    long = d.melt(id_vars=["line"], value_vars=years, var_name="year", value_name="v")
+    long["year"] = long["year"].astype(int)
+    long["gdp"] = pd.to_numeric(long["v"], errors="coerce")
+    return _blind(long.drop(columns="v"))
+
+
 def sqgdp_real_private() -> pd.DataFrame:
     """Quarterly real GDP of private industries (SQGDP9 line 2) by state, through 2022Q4."""
     z = io.latest_pull("bea_sqgdp", P18B) / "SQGDP.zip"
@@ -223,6 +239,15 @@ def qcew_state_private(first_year: int = 2009) -> pd.DataFrame:
     if first_year < 2009:
         d = pd.concat([qcew_state_year(y) for y in range(first_year, 2009)] + [d],
                       ignore_index=True)
+    if blind_max_year() > 2019:
+        # after the freeze-commit marker: 2020-2025 from the qcew_annual_post pull (cached apart)
+        post = INTERIM / "qcew_state_private_post.parquet"
+        if post.exists():
+            dp = pd.read_parquet(post)
+        else:
+            dp = _qcew_read({y: f for y, f in _qcew_files().items() if y > 2019})
+            dp.to_parquet(post)
+        d = pd.concat([d, dp[dp.year > 2019]], ignore_index=True)
     return _blind(d)
 
 
@@ -488,7 +513,7 @@ def btos_dose_lines() -> pd.Series:
 # ------------------------------------ combined-panel cells ------------------------------------
 
 def cells(first_year: int = 2009, last_year: int = 2019,
-          drop_lines: tuple = ()) -> tuple[pd.DataFrame, dict]:
+          drop_lines: tuple = (), mask_last: int = BLIND_MAX_YEAR) -> tuple[pd.DataFrame, dict]:
     """State x BEA-line cells with log real value added per worker (x100) for first_year..last_year.
 
     Availability mask (metadata only, coordinator item 4): a cell is kept if BEA real GDP is
@@ -499,7 +524,8 @@ def cells(first_year: int = 2009, last_year: int = 2019,
     g = sagdp_real()
     lines = {k: v for k, v in LINES.items() if k not in drop_lines}
     g = g[g.line.isin(lines)]
-    avail = g[g.year.between(min(first_year, 2009), BLIND_MAX_YEAR)].groupby(["state", "line"]).gdp \
+    # mask_last: last year BEA must be published (2022 pre-freeze; the look's last year after)
+    avail = g[g.year.between(min(first_year, 2009), mask_last)].groupby(["state", "line"]).gdp \
         .apply(lambda s: s.notna().all() and (s > 0).all())
     q = qcew_state_private(min(first_year, 2009))
     code_line = {c: line for line, (_, codes) in lines.items() for c in codes}
@@ -521,6 +547,10 @@ def cells(first_year: int = 2009, last_year: int = 2019,
     out = lp[ok].copy()
     out.columns = [f"lp{y}" for y in years]
     out["emp2019"] = e.loc[ok, 2019]
+    if last_year > 2019:          # look-1/2 cells: employment levels for EmpShock and companions
+        for y in years:
+            if y != 2019:
+                out[f"emp{y}"] = e.loc[ok, y]
     out = out.reset_index()
     out["sector"] = out.line.map(lambda l: LINES[l][0])
     for l, name in AI_PRODUCING.items():

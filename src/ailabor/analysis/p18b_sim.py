@@ -201,8 +201,8 @@ STAFFING = {"mode": "state"}
 PANELS = ("v1", "633", "v1c")      # v1c = 2010-19 short blocks on the 6-3-3 common sample
 
 
-def combined_setup(panel: str = "v1"):
-    c, cov = L.cells() if panel == "v1" else L.cells(2001, drop_lines=DROP_633)
+def combined_setup(panel: str = "v1", cells_kw: dict | None = None):
+    c, cov = L.cells(**(cells_kw or {})) if panel == "v1" else L.cells(2001, drop_lines=DROP_633)
     if panel != "v1":
         u = L.cells()[1]
         cov = dict(cov, emp2019_share_lost_vs_primary_universe=1 - cov["emp2019_kept"] / u["emp2019_universe"],
