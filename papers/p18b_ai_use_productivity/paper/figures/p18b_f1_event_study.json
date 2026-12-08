@@ -1,0 +1,41 @@
+{
+  "figure": "p18b_f1_event_study",
+  "path": "vector",
+  "reasons": [],
+  "marks_per_layer": {
+    "layer1": 22,
+    "layer2": 2,
+    "layer3": 2,
+    "layer4": 20,
+    "layer5": 20,
+    "layer6": 20,
+    "layer7": 2
+  },
+  "rasterised_layers": [],
+  "raster_dpi": null,
+  "vector_pdf_bytes": 24993,
+  "vector_render_s": 0.109,
+  "final_pdf_bytes": 24993,
+  "final_render_s": 0.109,
+  "thresholds": {
+    "max_marks": 30000,
+    "max_pdf_bytes": 1000000,
+    "max_render_s": 0.5
+  },
+  "width_in": 6.5,
+  "height_in": 3.9,
+  "png_px": 1600,
+  "min_text_pt": 8,
+  "font": "Source Sans 3",
+  "files": {
+    "pdf": "p18b_f1_event_study.pdf",
+    "png_light": "p18b_f1_event_study-light.png",
+    "png_dark": "p18b_f1_event_study-dark.png"
+  },
+  "versions": {
+    "R": "4.6.2",
+    "ggplot2": "4.0.3",
+    "ggdist": "3.3.3",
+    "ggrastr": "1.0.2"
+  }
+}

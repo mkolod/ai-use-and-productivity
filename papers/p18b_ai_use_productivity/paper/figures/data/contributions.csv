@@ -1,0 +1,58 @@
+line,industry,short,ai_producer,acc,out_share,contribution
+5,"Forestry, fishing, and related activities","Forestry, fishing, and related activities",False,-0.5875939134083836,0.00261058234725284,-0.0015339622976971402
+10,Utilities,Utilities,False,1.895945848814493,0.020816608489110322,0.03946716245132525
+11,Construction,Construction,False,-0.7268698384247424,0.059823925527370904,-0.04348420708201391
+14,Wood product manufacturing,Wood product manufacturing,False,7.518646908601473,0.0023117009584041983,0.017380863264516787
+15,Nonmetallic mineral product manufacturing,Nonmetallic mineral product manufacturing,False,-1.5601447598902873,0.0039569610800057956,-0.006173432094060854
+16,Primary metal manufacturing,Primary metal manufacturing,False,5.398368845226571,0.0042338077350829876,0.02285565577375127
+17,Fabricated metal product manufacturing,Fabricated metal product manufacturing,False,-1.903114457640579,0.009967672346145453,-0.0189696213509736
+18,Machinery manufacturing,Machinery manufacturing,False,2.7256863399855717,0.010105216795413962,0.02754365138185261
+19,Computer and electronic product manufacturing,Computer and electronic products,True,-1.3404386343273984,0.016717143575311958,-0.022408305103946202
+20,"Electrical equipment, appliance, and component manufacturing","Electrical equipment, appliance, and component manufacturing",False,1.5854634402412984,0.00377114110290183,0.005979006346642099
+21,"Motor vehicles, bodies and trailers, and parts manufacturing","Motor vehicles, bodies and trailers, and parts manufacturing",False,2.4291296583478137,0.010154496755558089,0.024666589234522803
+22,Other transportation equipment manufacturing,Other transportation equipment manufacturing,False,1.0941384138416055,0.010395560509638909,0.011374182087010748
+23,Furniture and related product manufacturing,Furniture and related product manufacturing,False,-2.016149047635101,0.0019074169541644893,-0.0038456368755817806
+24,Miscellaneous manufacturing,Miscellaneous manufacturing,False,1.5260883146539281,0.005737945117316438,0.008756610993662178
+26,Food and beverage and tobacco product manufacturing,Food and beverage and tobacco product manufacturing,False,2.1529377038792887,0.017124754761574136,0.03686853019587934
+27,Textile mills and textile product mills,Textile mills and textile product mills,False,4.757202545741099,0.0010469951277499788,0.0049807678871107266
+28,"Apparel, leather, and allied product manufacturing","Apparel, leather, and allied product manufacturing",False,1.2826268571246926,0.0006038521485685961,0.0007745169834865314
+29,Paper manufacturing,Paper manufacturing,False,-3.825566793982498,0.003937123541909561,-0.015061729085735978
+30,Printing and related support activities,Printing and related support activities,False,-3.279246693944927,0.002605999624844533,-0.008545715654193153
+31,Petroleum and coal products manufacturing,Petroleum and coal products manufacturing,False,-2.251293608418889,0.008999399600587493,-0.020260290800410124
+32,Chemical manufacturing,Chemicals,False,5.814705720718344,0.023527131851075835,0.1368033481665454
+33,Plastics and rubber products manufacturing,Plastics and rubber products manufacturing,False,-2.1987791601755617,0.005323554012970737,-0.011705319621789037
+34,Wholesale trade,Wholesale trade,False,0.8314372678609108,0.08140873640155596,0.06768625737371876
+35,Retail trade,Retail trade,False,1.255758235686561,0.08020216209076603,0.10071452556534793
+37,Air transportation,Air transportation,False,-2.211429740876904,0.00880196587491453,-0.019464929113969593
+38,Rail transportation,Rail transportation,False,-23.05019157229132,0.002899419413014781,-0.06683217291841116
+39,Water transportation,Water transportation,False,15.312378737948759,0.0009742365623906895,0.014917879223683483
+40,Truck transportation,Truck transportation,False,1.0248550398114846,0.01239281137841008,0.012700835198596681
+41,Transit and ground passenger transportation,Transit and ground passenger transportation,False,0.212326623907638,0.003411052120243605,0.0007242571806643152
+42,Pipeline transportation,Pipeline transportation,False,-0.9062670977349303,0.0024425910436277685,-0.002213639896061872
+43,Other transportation and support activities,Other transportation and support activities,False,1.7888309242229594,0.00904070687928155,0.01617229604249408
+44,Warehousing and storage,Warehousing and storage,False,-0.5279306987381553,0.004605949905445253,-0.0024316223519346533
+46,Publishing industries (except Internet),"Publishing, incl. software",True,4.415896646196373,0.017476306069608667,0.07717356136068623
+47,Motion picture and sound recording industries,Motion picture and sound recording industries,False,7.115361607008467,0.005558591173199536,0.03955138622284013
+48,Broadcasting (except Internet) and telecommunications,Broadcasting and telecom,False,-1.9194481699388932,0.031487006789209085,-0.06043767755840088
+49,"Data processing, hosting, and other information services",Data processing and hosting,True,7.372079665209036,0.01720906429848313,0.12686659297212227
+52,"Monetary Authorities- central bank, credit intermediation, and related services",Credit intermediation (banks),False,6.372332766836304,0.04646058143070836,0.2960622854171692
+53,"Securities, commodity contracts, and other financial investments and related activities",Securities and investments,False,5.008479262059676,0.017516671693013346,0.08773188691476509
+54,Insurance carriers and related activities,Insurance carriers,False,-2.4280257950924233,0.03963722164983531,-0.096240196611596
+55,"Funds, trusts, and other financial vehicles","Funds, trusts, and other financial vehicles",False,73.73278580530976,0.00011017366885724982,0.008123411527236727
+58,Rental and leasing services and lessors of nonfinancial intangible assets,Rental and leasing services and lessors of nonfinancial intangible assets,False,-2.7650668086675436,0.015200890228355175,-0.04203147703262369
+61,Legal services,Legal services,False,-2.496566133902841,0.018214187154365426,-0.045472922806156876
+62,Computer systems design and related services,Computer systems design,True,4.882651067678732,0.02377026724679329,0.11606192075156405
+63,"Miscellaneous professional, scientific, and technical services","Miscellaneous professional, scientific, and technical services",False,0.46968744201392587,0.06179361728467294,0.029023686035225548
+64,Management of companies and enterprises,Management of companies,False,-4.221294734365993,0.02546122903843937,-0.10747935207045065
+66,Administrative and support services,Administrative and support services,False,-1.0669681570721916,0.0383724530421618,-0.04094218550473459
+67,Waste management and remediation services,Waste management and remediation services,False,-2.4512077458746644,0.0036986336456197085,-0.009066119441295678
+69,Educational services,Educational services,False,0.7435750646540527,0.0169673099971901,0.012616468628165983
+71,Ambulatory health care services,Ambulatory health care services,False,0.5585744194921269,0.04918259298720429,0.02747213832694519
+72,Hospitals,Hospitals,False,-2.027087588263479,0.032956177371696954,-0.06680505810677663
+73,Nursing and residential care facilities,Nursing and residential care facilities,False,-2.248353633335891,0.009956937475846542,-0.022386716550717868
+74,Social assistance,Social assistance,False,0.6238080900263109,0.009222195242054376,0.005752879999795671
+77,"Performing arts, spectator sports, museums, and related activities","Performing arts, spectator sports, museums, and related activities",False,-4.386386108028243,0.0088207362036828,-0.03869115474641602
+78,"Amusement, gambling, and recreation industries","Amusement, gambling, and recreation industries",False,-3.1066810308675765,0.006064699502730675,-0.01884108690304541
+80,Accommodation,Accommodation,False,-1.6694096791487663,0.012232792756235076,-0.02042154263027975
+81,Food services and drinking places,Food services and drinking places,False,-2.417446211222303,0.030772164870532442,-0.07439005337737671
+82,Other services (except government and government enterprises),Other services,False,-6.493972847402603,0.02999887754689506,-0.1948118962420921
