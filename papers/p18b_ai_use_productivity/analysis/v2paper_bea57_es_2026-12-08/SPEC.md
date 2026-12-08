@@ -19,3 +19,7 @@
 **What is reported.** Unit count and coverage of 2019 private jobs (and of the most exposed tercile against the 151-industry panel); the per-year path; raw and trend-adjusted contrasts for both exposures, both unit sets, per job and per hour (2024 end); the weights on the leads; the leave-producers-out raw contrast as a descriptive companion. Labeled exploratory and provisional.
 
 **Runtime.** Estimated under 10 min on one core. Pilot with B = 199 first. spark-5856 core 4 only, nice 19.
+
+## Addendum (2026-12-08, about 21:15 UTC; committed before (b) or this item was computed)
+
+Review A asks that the event-study text replace "a pre-2020 placebo confirms the drift" with the observed pre-period slope and its uncertainty. Descriptive diagnostic, added for both panels (the 151 BLS industries and the BEA units of this note): the least-squares slope of the 2015–19 lead coefficients on the year (a linear contrast of the leads, not forced through 2022), with restricted-CRV3 95% and 90% intervals by the same inversion (12 sectors for the BLS panel, 18 for the BEA panel), B = 9,999, reported in % a year. Labeled exploratory; no rule depends on it.
