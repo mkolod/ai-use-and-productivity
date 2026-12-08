@@ -120,25 +120,24 @@ def sqgdp_real_private() -> pd.DataFrame:
     return _blind(long[["state", "year", "quarter", "gdp"]])
 
 
-def _qcew_files() -> dict[int, Path]:
+def _qcew_files(first_year: int = 2009) -> dict[int, Path]:
     out = {2009: io.latest_pull("p7_qcew_annual") / "2009_annual_singlefile.zip",
            2019: io.latest_pull("p7_v9_qcew2019") / "2019_annual_singlefile.zip"}
     for f in sorted(io.latest_pull("qcew_annual", P18B).glob("*_annual_singlefile.zip")):
         out[int(f.name[:4])] = f
-    return {y: f for y, f in sorted(out.items()) if y <= BLIND_MAX_YEAR}
+    # earlier years (supplementary 6-3-3 blocks, author-approved 2026-12-07): same QCEW source
+    for f in sorted(io.latest_pull("p7_qcew_annual").glob("*_annual_singlefile.zip")):
+        y = int(f.name[:4])
+        if first_year <= y < 2009:
+            out[y] = f
+    return {y: f for y, f in sorted(out.items()) if first_year <= y <= BLIND_MAX_YEAR}
 
 
-def qcew_state_private() -> pd.DataFrame:
-    """QCEW annual average private employment, statewide, NAICS sector/3-/4-digit rows
-    (agglvl 54-56, own_code 5), 2009-2019. Suppressed rows (disclosure 'N') are NaN.
-    Cached to data/interim/p18b/qcew_state_private.parquet."""
-    cache = INTERIM / "qcew_state_private.parquet"
-    if cache.exists():
-        return _blind(pd.read_parquet(cache))
+def _qcew_read(files: dict[int, Path]) -> pd.DataFrame:
     parts = []
     cols = ["area_fips", "own_code", "industry_code", "agglvl_code", "year", "disclosure_code",
             "annual_avg_emplvl"]
-    for y, f in _qcew_files().items():
+    for y, f in files.items():
         with zipfile.ZipFile(f) as z, z.open(z.namelist()[0]) as fh:
             for ch in pd.read_csv(fh, usecols=cols, dtype=str, chunksize=1_000_000):
                 ch = ch[(ch.own_code == "5") & ch.agglvl_code.isin(["54", "55", "56"])
@@ -150,9 +149,35 @@ def qcew_state_private() -> pd.DataFrame:
     d["year"] = d.year.astype(int)
     d["emp"] = pd.to_numeric(d.annual_avg_emplvl, errors="coerce")
     d.loc[d.disclosure_code.fillna("").str.strip() == "N", "emp"] = np.nan
-    d = d[["state", "industry_code", "year", "emp"]].reset_index(drop=True)
+    return d[["state", "industry_code", "year", "emp"]].reset_index(drop=True)
+
+
+def qcew_state_year(y: int) -> pd.DataFrame:
+    """One early QCEW year (before 2009), cached to data/interim/p18b/qcew_state_private_y<y>.parquet
+    (lets the years be built in parallel)."""
+    cache = INTERIM / f"qcew_state_private_y{y}.parquet"
+    if cache.exists():
+        return pd.read_parquet(cache)
+    d = _qcew_read({y: _qcew_files(y)[y]})
     INTERIM.mkdir(parents=True, exist_ok=True)
     d.to_parquet(cache)
+    return d
+
+
+def qcew_state_private(first_year: int = 2009) -> pd.DataFrame:
+    """QCEW annual average private employment, statewide, NAICS sector/3-/4-digit rows
+    (agglvl 54-56, own_code 5), first_year-2019. Suppressed rows (disclosure 'N') are NaN.
+    2009-2019 cached to data/interim/p18b/qcew_state_private.parquet; earlier years per year."""
+    cache = INTERIM / "qcew_state_private.parquet"
+    if cache.exists():
+        d = pd.read_parquet(cache)
+    else:
+        d = _qcew_read({y: f for y, f in _qcew_files().items() if y >= 2009})
+        INTERIM.mkdir(parents=True, exist_ok=True)
+        d.to_parquet(cache)
+    if first_year < 2009:
+        d = pd.concat([qcew_state_year(y) for y in range(first_year, 2009)] + [d],
+                      ignore_index=True)
     return _blind(d)
 
 
@@ -332,28 +357,31 @@ def btos_dose_lines() -> pd.Series:
 
 # ------------------------------------ combined-panel cells ------------------------------------
 
-def cells(first_year: int = 2009, last_year: int = 2019) -> tuple[pd.DataFrame, dict]:
+def cells(first_year: int = 2009, last_year: int = 2019,
+          drop_lines: tuple = ()) -> tuple[pd.DataFrame, dict]:
     """State x BEA-line cells with log real value added per worker (x100) for first_year..last_year.
 
     Availability mask (metadata only, coordinator item 4): a cell is kept if BEA real GDP is
-    published (not suppressed) in every year 2009-2022 and QCEW employment is disclosed in every
-    year 2009-2019 and positive in 2019. No 2023+ value or flag is read. Returns the wide panel
+    published (not suppressed) in every year first_year-2022 and QCEW employment is disclosed in
+    every year first_year-2019 and positive in 2019 (first_year = 2009 in the primary; 2001 for the
+    supplementary 6-3-3 blocks). drop_lines: BEA lines left out (no comparable NAICS crosswalk). No 2023+ value or flag is read. Returns the wide panel
     and a coverage summary (share of 2019 employment lost)."""
     g = sagdp_real()
-    g = g[g.line.isin(LINES)]
-    avail = g[g.year.between(2009, BLIND_MAX_YEAR)].groupby(["state", "line"]).gdp \
+    lines = {k: v for k, v in LINES.items() if k not in drop_lines}
+    g = g[g.line.isin(lines)]
+    avail = g[g.year.between(min(first_year, 2009), BLIND_MAX_YEAR)].groupby(["state", "line"]).gdp \
         .apply(lambda s: s.notna().all() and (s > 0).all())
-    q = qcew_state_private()
-    code_line = {c: line for line, (_, codes) in LINES.items() for c in codes}
+    q = qcew_state_private(min(first_year, 2009))
+    code_line = {c: line for line, (_, codes) in lines.items() for c in codes}
     q = q[q.industry_code.isin(code_line)]
     q["line"] = q.industry_code.map(code_line)
     e = q.groupby(["state", "line", "year"]).emp.apply(lambda s: s.sum(min_count=len(s))
                                                        if s.notna().all() else np.nan)
-    n_codes = {line: len(codes) for line, (_, codes) in LINES.items()}
+    n_codes = {line: len(codes) for line, (_, codes) in lines.items()}
     cnt = q.groupby(["state", "line", "year"]).emp.size()
     e[cnt.reindex(e.index).values != np.array([n_codes[l] for l in e.index.get_level_values(1)])] = np.nan
     e = e.unstack("year")
-    full = pd.MultiIndex.from_product([STATES, list(LINES)], names=["state", "line"])
+    full = pd.MultiIndex.from_product([STATES, list(lines)], names=["state", "line"])
     e = e.reindex(full)
     years = list(range(first_year, last_year + 1))
     eok = e[years].notna().all(axis=1) & (e[2019] > 0)
@@ -369,6 +397,7 @@ def cells(first_year: int = 2009, last_year: int = 2019) -> tuple[pd.DataFrame, 
         out[f"ai_{name}"] = (out.line == l).astype(float)
     tot = e[2019].sum()
     cov = {"cells_possible": len(full), "cells_kept": int(ok.sum()),
+           "emp2019_kept": float(e.loc[ok, 2019].sum()), "emp2019_universe": float(tot),
            "emp2019_share_lost": float(1 - e.loc[ok, 2019].sum() / tot),
            "lost_bea_suppressed": float(1 - e.loc[avail.reindex(full).fillna(False).astype(bool), 2019].sum() / tot),
            "lost_qcew_undisclosed": float(1 - e.loc[eok, 2019].sum() / tot)}

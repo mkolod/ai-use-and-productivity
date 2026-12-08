@@ -127,14 +127,23 @@ def _var_coefs(cl: Clusters, dt, P, Q=None):
     return out
 
 
+def _ev(vc, k, b0=None):
+    A, B, C = vc[k]
+    return A if b0 is None else A[..., None] - 2 * B[..., None] * b0 + C[..., None] * b0 ** 2
+
+
+def _raw2way(vc, b0=None):
+    """Two-way CV1 variance before the fallback (None for one-way)."""
+    if "SR" not in vc:
+        return None
+    return _ev(vc, "S", b0) + _ev(vc, "R", b0) - _ev(vc, "SR", b0)
+
+
 def _combine(vc, b0=None):
     """Two-way CV1 variance (numerator; divide by S^2) from coefficient dict, with fallback."""
-    def ev(k):
-        A, B, C = vc[k]
-        return A if b0 is None else A[..., None] - 2 * B[..., None] * b0 + C[..., None] * b0 ** 2
     if "SR" not in vc:
-        return ev("S")
-    vS, vR, vSR = ev("S"), ev("R"), ev("SR")
+        return _ev(vc, "S", b0)
+    vS, vR, vSR = _ev(vc, "S", b0), _ev(vc, "R", b0), _ev(vc, "SR", b0)
     v = vS + vR - vSR
     return np.where(v > 0, v, np.maximum(vS, vR))
 
@@ -145,7 +154,10 @@ def _wcr(Mp: Partialler, cl: Clusters, yt, dt, V, grid_k=8.0, n_grid=321, Md_v=N
     S = dt @ dt
     b = (dt @ yt) / S
     u = yt - b * dt
-    se = np.sqrt(_combine(_var_coefs(cl, dt, u)) / S ** 2)
+    vco = _var_coefs(cl, dt, u)
+    se = np.sqrt(_combine(vco) / S ** 2)
+    raw_o = _raw2way(vco)
+    fb_obs = bool(raw_o is not None and raw_o <= 0)
     if not np.isfinite(se) or se <= 0:
         return dict(b=b, se=np.nan, p0=np.nan, lo=np.nan, hi=np.nan)
     a_v = (dt * yt) @ V / S
@@ -158,6 +170,8 @@ def _wcr(Mp: Partialler, cl: Clusters, yt, dt, V, grid_k=8.0, n_grid=321, Md_v=N
     grid = np.unique(np.concatenate([grid, [0.0]]))
     num = a_v[:, None] - grid[None, :] * c_v[:, None]
     vstar = _combine(vc, grid) / S ** 2
+    raw_b = _raw2way(vc, grid)
+    fb_b = (raw_b <= 0) if raw_b is not None else np.zeros_like(vstar, bool)
     tstar = num / np.sqrt(np.where(vstar > 0, vstar, np.nan))
     tobs = (b - grid) / se
     pv = np.nanmean(np.abs(tstar) >= np.abs(tobs)[None, :], axis=0)
@@ -165,13 +179,30 @@ def _wcr(Mp: Partialler, cl: Clusters, yt, dt, V, grid_k=8.0, n_grid=321, Md_v=N
     acc = grid[pv > 0.10]
     lo, hi = (acc.min(), acc.max()) if acc.size else (np.nan, np.nan)
     return dict(b=b, se=se, p0=p0, lo=lo, hi=hi, lo_edge=bool(acc.size and lo <= grid[0]),
-                hi_edge=bool(acc.size and hi >= grid[-1]))
+                hi_edge=bool(acc.size and hi >= grid[-1]), fb_obs=fb_obs,
+                fb_boot0=float(fb_b[:, grid == 0.0].mean()), fb_boot=float(fb_b.mean()),
+                grid_lo=float(grid[0]), grid_hi=float(grid[-1]))
 
 
 # --------------------------------------- combined panel ---------------------------------------
 
-def combined_setup():
-    c, cov = L.cells()
+# Supplementary 6-3-3 panel (2001-2019): lines without a comparable QCEW crosswalk across the
+# NAICS 2002 -> 2007 break, set from the `crosswalk` check before any 6-3-3 simulation result.
+# Lines 48 (515, 517) and 49 (518, 519): NAICS 2007 abolished 516 (internet publishing, to 519)
+# and split 5181 (ISPs to 517, portals to 519); QCEW 2001-2006 is on NAICS 2002, so the code sets
+# change content in 2007 (national log jump at 2007 vs neighbouring years: +0.03 and +0.09; no
+# other line's code set changes). BEA SAGDP9 is on one NAICS basis for all years. Every other
+# line keeps the same 3-/4-digit codes in all years 2001-2019.
+DROP_633: tuple = (48, 49)
+PANELS = ("v1", "633", "v1c")      # v1c = 2010-19 short blocks on the 6-3-3 common sample
+
+
+def combined_setup(panel: str = "v1"):
+    c, cov = L.cells() if panel == "v1" else L.cells(2001, drop_lines=DROP_633)
+    if panel != "v1":
+        u = L.cells()[1]
+        cov = dict(cov, emp2019_share_lost_vs_primary_universe=1 - cov["emp2019_kept"] / u["emp2019_universe"],
+                   cells_possible_primary=u["cells_possible"], cells_kept_primary=u["cells_kept"])
     h1 = L.rps_dose_occ(L.RPS_WAVES_2025)
     h2 = L.rps_dose_occ(L.RPS_WAVES_2026)
     st = L.oews_staffing()
@@ -189,7 +220,9 @@ def combined_setup():
                         lines=lines)
 
 
-def blocks():
+def blocks(panel: str = "v1"):
+    if panel == "633":
+        return blocks_633()
     out = []
     for g in (2, 1, 0):
         for s in range(2010, 2020):
@@ -200,8 +233,20 @@ def blocks():
     return out
 
 
+def blocks_633(first_growth: int = 2002, last: int = 2019):
+    """Plan structure: six baseline growth years, a three-year gap, a three-year post window
+    (look 1) or four years (look 2, the same years plus one)."""
+    out = []
+    for s in range(first_growth, last + 1):
+        if s + 6 + 3 + 4 - 1 <= last:
+            out.append(dict(start=s, gap=3, base=list(range(s, s + 6)),
+                            post1=list(range(s + 9, s + 12)), post2=list(range(s + 9, s + 13))))
+    return out
+
+
 def block_outcomes(c: pd.DataFrame, blk: dict):
-    g = {y: c[f"lp{y}"] - c[f"lp{y - 1}"] for y in range(2010, 2020)}
+    yrs = sorted(int(k[2:]) for k in c.columns if k.startswith("lp"))
+    g = {y: c[f"lp{y}"] - c[f"lp{y - 1}"] for y in yrs[1:]}
     base = sum(g[y] for y in blk["base"]) / len(blk["base"])
     y1 = sum(g[y] for y in blk["post1"]) / 3 - base
     y2 = sum(g[y] for y in blk["post2"]) / 4 - base
@@ -256,11 +301,19 @@ def recombine(parts, draw):
     return v * a + w * b + x * e
 
 
+def sector_leverage(c, Mp, col):
+    """Share of the partialled dose's sum of squares by sector (largest sector and its share)."""
+    dt = Mp(c[col].to_numpy())
+    lev = pd.Series(dt ** 2).groupby(c.sector.to_numpy()).sum()
+    return dict(top=str(lev.idxmax()), share=float(lev.max() / lev.sum()),
+                shares={k: float(v) for k, v in (lev / lev.sum()).round(4).items()})
+
+
 def run_combined(reps: int, B: int, seed: int, scenarios: list[dict], samples=("all", "users"),
-                 inner_variant: str = "sector", log=print):
-    c, cov, geo = combined_setup()
+                 inner_variant: str = "sector", log=print, panel: str = "v1"):
+    c, cov, geo = combined_setup(panel)
     rng = np.random.default_rng(seed)
-    blks = blocks()
+    blks = blocks(panel)
     Y = [block_outcomes(c, b) for b in blks]
     sd1 = national_sd(c, "D1")
     res = []
@@ -332,6 +385,10 @@ def run_combined(reps: int, B: int, seed: int, scenarios: list[dict], samples=("
                 # placebo (pre-trend) draw: independent null draw of the look-1 block, RPS dose
                 ypl = Mp(ypl_raw[m])
                 row[f"{samp}_placebo_b"] = (dt1 @ ypl) / (dt1 @ dt1)
+                # v2: the same placebo draw on the look-2 dose (gate +-0.198) and on BTOS
+                row[f"{samp}_placebo_b2"] = (dt2 @ ypl) / (dt2 @ dt2)
+                bt = btos_cache[samp][0]
+                row[f"{samp}_placebo_btos_b"] = (bt @ ypl) / (bt @ bt)
             row["meanD1"] = float(np.average(D1, weights=c.emp2019))
             row["meanD2"] = float(np.average(D2, weights=c.emp2019))
             res.append(row)
@@ -340,7 +397,9 @@ def run_combined(reps: int, B: int, seed: int, scenarios: list[dict], samples=("
     return pd.DataFrame(res), dict(cov=cov, sd1=sd1, sd2=national_sd(c, "D2"),
                                    sdB=national_sd(c, "B"), n_cells=len(c),
                                    n_users=int(designs.get("users", designs["all"])["m"].sum()),
-                                   blocks=blks)
+                                   blocks=blks, panel=panel,
+                                   leverage_rps=sector_leverage(c, d0["Mp"], "D1"),
+                                   leverage_btos=sector_leverage(c, d0["Mp"], "B"))
 
 
 # ---------------------------------- synthetic size check -------------------------------------
@@ -455,6 +514,46 @@ def support_counts(D: pd.DataFrame, SE: pd.DataFrame, horizon: int):
     return pd.DataFrame(out)
 
 
+def support_plan(D: pd.DataFrame, horizon: int, thr: float = 1.0):
+    """Plan v1.4 section 5 support counts (dose data only). Counting unit: switch cohort = the
+    calendar quarter of a state's FIRST switch, i.e. the first observed quarter whose BTOS share
+    differs from the state's 2023Q4 value by more than thr (1.0 point); states never crossing by
+    2025Q3 are stayers. States without a 2023Q4 value are unclassifiable. Eligible controls for
+    cohort t at horizon h: classifiable states not switched in any observed quarter up to t+h
+    and observed at t+h (not-yet-switchers and stayers). A cohort qualifies with at least 10
+    controls and 20 switchers. Switchers are also split by 2023Q4-dose tercile (descriptive)."""
+    cols = list(D.columns)
+    X = D.to_numpy(float)
+    b = X[:, 0]
+    okb = np.isfinite(b)
+    later = X[:, 1:]
+    obs = np.isfinite(later) & okb[:, None]
+    cross = obs & (np.abs(later - b[:, None]) > thr)
+    first = np.where(cross.any(axis=1), cross.argmax(axis=1), np.inf)
+    first[~okb] = -1                                            # unclassifiable
+    terc = np.full(len(b), -1)
+    if okb.sum() >= 3:
+        q1, q2 = np.quantile(b[okb], [1 / 3, 2 / 3])
+        terc[okb] = np.digitize(b[okb], [q1, q2])
+    out = []
+    for t in range(later.shape[1] - horizon):
+        sw = (first == t)
+        ctrl = okb & (first > t + horizon) & obs[:, t + horizon]
+        rec = dict(cohort=str(cols[t + 1]), horizon=horizon, switchers=int(sw.sum()),
+                   controls=int(ctrl.sum()))
+        for k in range(3):
+            rec[f"sw_tercile{k + 1}"] = int((sw & (terc == k)).sum())
+        rec["qualifies"] = bool(rec["controls"] >= 10 and rec["switchers"] >= 20)
+        out.append(rec)
+    return pd.DataFrame(out)
+
+
+def _wvar_demeaned(v, unit, time_, w):
+    """Hours-weighted variance of v after the TWFE (unit + time) demeaning used in estimation."""
+    _, _, vd, _ = _twfe_cr1(v, np.ones((len(v), 1)), unit, time_, w)
+    return float(np.average(vd ** 2, weights=w))
+
+
 def run_quarterly(reps: int, seed: int, B_check: int = 199, log=print):
     p, D, SE, qs = quarterly_setup()
     rng = np.random.default_rng(seed + 2)
@@ -482,15 +581,24 @@ def run_quarterly(reps: int, seed: int, B_check: int = 199, log=print):
             wb = p.reindex(idx).w2019.to_numpy()
             # true dose: redraw from the published SEs (same draw used to generate and estimate)
             Dr = (D + SE.fillna(0) * rng.standard_normal(D.shape)).to_numpy()
-            if sc["rho"] < 1:
-                # noise so that the two-way-demeaned reliability is rho
-                Dd = Dr - np.nanmean(Dr, 1, keepdims=True) - np.nanmean(Dr, 0, keepdims=True) + np.nanmean(Dr)
-                s_noise = np.nanstd(Dd) * np.sqrt((1 - sc["rho"]) / sc["rho"])
-                Dobs = Dr + s_noise * rng.standard_normal(Dr.shape)
-            else:
-                Dobs = Dr
             unit = np.repeat(np.arange(len(states)), 8)
             tt = np.tile(np.arange(8), len(states))
+            rel_real = 1.0
+            if sc["rho"] < 1:
+                # One noise draw z per state-quarter (independent of the SE redraw above), scaled
+                # so that the reliability of the contemporaneous dose is rho in the estimation
+                # metric: hours-weighted TWFE-demeaned variance on the estimation sample.
+                # v1 scaled by the UNWEIGHTED, simple-mean-demeaned variance (dominated by small
+                # states with large SEs), which gave a realized reliability of about 0.25.
+                z = rng.standard_normal(Dr.shape)
+                lagD = np.column_stack([np.full(len(states), np.nan), Dr[:, :-1]]).ravel()
+                ok0 = np.isfinite(yb) & np.isfinite(Dr.ravel()) & np.isfinite(lagD) & np.isfinite(wb)
+                vT = _wvar_demeaned(Dr.ravel()[ok0], unit[ok0], tt[ok0], wb[ok0])
+                vZ = _wvar_demeaned(z.ravel()[ok0], unit[ok0], tt[ok0], wb[ok0])
+                Dobs = Dr + np.sqrt((1 - sc["rho"]) / sc["rho"] * vT / vZ) * z
+                rel_real = vT / _wvar_demeaned(Dobs.ravel()[ok0], unit[ok0], tt[ok0], wb[ok0])
+            else:
+                Dobs = Dr
             Dt, Dlag = Dr.ravel(), np.column_stack([np.full(len(states), np.nan), Dr[:, :-1]]).ravel()
             Ot = Dobs.ravel()
             Olag = np.column_stack([np.full(len(states), np.nan), Dobs[:, :-1]]).ravel()
@@ -513,24 +621,42 @@ def run_quarterly(reps: int, seed: int, B_check: int = 199, log=print):
             bl, Vl, _, _ = _twfe_cr1(ystar[sel], Xl, unit[okl], tt[okl], wb[okl])
             lead_sum = bl[2] + bl[3]
             tol = 0.18 / sd_rise / 100
+            # observed-dose SD of the within-period rise (hours weights), for per-observed-SD units
+            rise_o = Dobs[:, -1] - Dobs[:, 0]
+            mo = np.isfinite(rise_o)
+            sd_obs = wsd(rise_o[mo], w19.to_numpy()[mo])
+            rise_t = Dr[:, -1] - Dr[:, 0]
+            mt = np.isfinite(rise_t)
+            sd_true = wsd(rise_t[mt], w19.to_numpy()[mt])
+            tol_obs = 0.18 / sd_obs / 100
             rows.append(dict(scenario=sc["name"], rep=r, start=f"{y0}Q{q0}", theta=sc["theta"],
                              est=est, se=se, lo=lo, hi=hi, n=int(ok.sum()),
-                             lead_sum=lead_sum, lead_pass=bool(abs(lead_sum) <= tol)))
+                             lead_sum=lead_sum, lead_pass=bool(abs(lead_sum) <= tol),
+                             lead_pass_obs=bool(abs(lead_sum) <= tol_obs), sd_obs=sd_obs,
+                             sd_true=sd_true, rel_real=rel_real, rho=sc["rho"]))
             if sc["name"] == "null":
                 Dsim = pd.DataFrame(Dr, index=states, columns=D.columns)
                 for hz in (0, 1):
+                    spl = support_plan(Dsim, hz)
                     s = support_counts(Dsim, SE, hz)
                     sup.append(dict(rep=r, horizon=hz,
                                     all_periods=bool(((s.quasi_stayers >= 10) & (s.switchers >= 20)).all()),
                                     any_period=bool(((s.quasi_stayers >= 10) & (s.switchers >= 20)).any()),
                                     min_qs=int(s.quasi_stayers.min()), min_sw=int(s.switchers.min()),
-                                    pooled_qs=int(s.quasi_stayers.sum()), pooled_sw=int(s.switchers.sum())))
+                                    pooled_qs=int(s.quasi_stayers.sum()), pooled_sw=int(s.switchers.sum()),
+                                    plan_n_qual=int(spl.qualifies.sum()), plan_any=bool(spl.qualifies.any()),
+                                    plan_all=bool(spl.qualifies.all()), plan_n_cohorts=len(spl),
+                                    plan_max_sw=int(spl.switchers.max()),
+                                    plan_min_ctrl=int(spl.controls.min()),
+                                    plan_sw_with_ctrl=int(spl.switchers[spl.controls >= 10].sum())))
             if r % 200 == 0:
                 log(f"[quarterly] {sc['name']} rep {r}/{reps} elapsed {time.time() - t0:.0f}s")
     obs_support = pd.concat([support_counts(D, SE, 0), support_counts(D, SE, 1)])
+    obs_support_plan = pd.concat([support_plan(D, 0), support_plan(D, 1)])
     meta = dict(sd_rise=sd_rise, theta_018=theta1, n_states=len(states),
                 btos_missing_share=float(D.isna().mean().mean()), quarters=[str(q) for q in qs],
                 tcrit=tcrit)
+    meta["support_plan_observed"] = obs_support_plan.to_dict("records")
     return pd.DataFrame(rows), pd.DataFrame(sup), obs_support, meta
 
 
@@ -547,30 +673,111 @@ def combined_scenarios(sd1: float):
     return sc
 
 
+def real_placebos():
+    """Real 2015-19 vs 2010-14 placebo (2010-2019 outcomes, primary specification, look-1 dose)
+    for RPS and BTOS, with the plan v1.4 section 8 gates: RPS +-0.263 per point; BTOS 'the same
+    rule in its own units', i.e. the same standardized tolerance (0.263 x SD of the RPS dose per
+    SD of the BTOS dose), converted to points of firm adoption. Also look-2 versions (+-0.198)."""
+    c, cov, geo = combined_setup()
+    w = c.emp2019.to_numpy(float)
+    Mp = Partialler(pd.factorize(c.state)[0], w,
+                    c[[f"ai_{v}" for v in L.AI_PRODUCING.values()]].to_numpy())
+    g = {y: c[f"lp{y}"] - c[f"lp{y - 1}"] for y in range(2010, 2020)}
+    ypl = (sum(g[y] for y in range(2015, 2020)) - sum(g[y] for y in range(2010, 2015))) / 5
+    yt = Mp(ypl.to_numpy())
+    out = {}
+    sd = {k: national_sd(c, k) for k in ("D1", "D2", "B")}
+    for k in ("D1", "D2", "B"):
+        dt = Mp(c[k].to_numpy())
+        out[f"placebo_{k}"] = float((dt @ yt) / (dt @ dt))
+        out[f"placebo_{k}_per_sd"] = out[f"placebo_{k}"] * sd[k]
+    out.update(sd_D1=sd["D1"], sd_D2=sd["D2"], sd_B=sd["B"],
+               gate_rps_l1=BENCH1, gate_rps_l2=BENCH2,
+               gate_per_sd_l1=BENCH1 * sd["D1"], gate_per_sd_l2=BENCH2 * sd["D2"],
+               gate_btos_l1=BENCH1 * sd["D1"] / sd["B"], gate_btos_l2=BENCH2 * sd["D2"] / sd["B"])
+    out["pass_rps_l1"] = abs(out["placebo_D1"]) <= BENCH1
+    out["pass_rps_l2_2025dose_sameblocks"] = abs(out["placebo_D2"]) <= BENCH2
+    out["pass_btos_l1"] = abs(out["placebo_B"]) <= out["gate_btos_l1"]
+    out["pass_btos_l2"] = abs(out["placebo_B"]) <= out["gate_btos_l2"]
+    return out
+
+
+def crosswalk():
+    """Comparable-industry check for the 6-3-3 panel (2001-2019): for each BEA line, national
+    QCEW private employment (sum of the line's codes over states, all disclosed rows) by year,
+    the share of state rows present, and the log change at each NAICS-vintage break year
+    (2007: NAICS 2002->2007; 2011: ->2012; 2017: ->2017) against the mean absolute change in the
+    two neighbouring years. Also BEA SAGDP9 real GDP availability for 2001-2008."""
+    q = L.qcew_state_private(2001)
+    code_line = {c: line for line, (_, codes) in L.LINES.items() for c in codes}
+    allcodes = sorted(set(q.industry_code))
+    q = q[q.industry_code.isin(code_line)].copy()
+    q["line"] = q.industry_code.map(code_line)
+    nat = q.groupby(["line", "year"]).emp.sum().unstack("year")
+    present = q.groupby(["line", "year"]).industry_code.nunique().unstack("year")
+    rows = []
+    for line, (sec, codes) in L.LINES.items():
+        r = dict(line=line, sector=sec, codes=" ".join(codes))
+        ln = np.log(nat.loc[line].replace(0, np.nan)) if line in nat.index else None
+        r["codes_all_years"] = bool(line in present.index and (present.loc[line] == len(codes)).all())
+        for by in (2007, 2011, 2017):
+            if ln is None:
+                r[f"jump{by}"] = np.nan
+                continue
+            dl = ln.diff()
+            nb = np.nanmean(np.abs([dl.get(by - 1, np.nan), dl.get(by + 1, np.nan)]))
+            r[f"dlog{by}"] = float(dl.get(by, np.nan))
+            r[f"jump{by}"] = float(abs(dl.get(by, np.nan)) - nb)
+        rows.append(r)
+    old_codes = [c for c in ("516", "5161", "5181", "5182") if c in allcodes]
+    g = L.sagdp_real()
+    g = g[g.line.isin(L.LINES) & g.year.between(2001, 2008)]
+    bea = dict(rows=len(g), share_published=float(g.gdp.notna().mean()))
+    return pd.DataFrame(rows), dict(naics2002_info_codes_present=old_codes, bea_2001_2008=bea)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("part", choices=["combined", "synthetic", "quarterly", "timing"])
+    ap.add_argument("part", choices=["combined", "synthetic", "quarterly", "timing", "placebo",
+                                     "crosswalk"])
     ap.add_argument("--reps", type=int, default=1000)
     ap.add_argument("--boot", type=int, default=999)
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--scenarios", default="")
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--inner", default="sector", choices=["sector", "prod"])
+    ap.add_argument("--panel", default="v1", choices=list(PANELS))
+    ap.add_argument("--samples", default="all,users")
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     meta = dict(seed=a.seed, reps=a.reps, boot=a.boot, part=a.part, inner=a.inner)
+    if a.part == "placebo":
+        res = real_placebos()
+        (out / "placebo_real.json").write_text(json.dumps(res, indent=1, default=str))
+        print(json.dumps(res, default=str))
+        return
+    if a.part == "crosswalk":
+        cw, info = crosswalk()
+        cw.to_csv(out / "crosswalk_633.csv", index=False)
+        (out / "crosswalk_633.json").write_text(json.dumps(info, indent=1, default=str))
+        print(cw.round(3).to_string())
+        print(json.dumps(info, default=str))
+        return
+    meta.update(panel=a.panel)
     if a.part in ("combined", "timing"):
-        c, cov, geo = combined_setup()
+        c, cov, geo = combined_setup(a.panel)
         sd1 = national_sd(c, "D1")
         sc = combined_scenarios(sd1)
         if a.scenarios:
             keep = a.scenarios.split(",")
             sc = [s for i, s in enumerate(sc) if str(i) in keep]
         t = time.time()
-        df, m = run_combined(a.reps, a.boot, a.seed, sc, inner_variant=a.inner)
+        df, m = run_combined(a.reps, a.boot, a.seed, sc, inner_variant=a.inner,
+                             samples=tuple(a.samples.split(",")), panel=a.panel)
         meta.update(m, seconds=time.time() - t, scenarios=sc)
-        tag = "timing" if a.part == "timing" else f"combined_{a.inner}_{a.scenarios or 'all'}_{a.seed}"
+        tag = f"timing_{a.panel}_B{a.boot}" if a.part == "timing" else \
+            f"combined_{a.panel}_{a.inner}_{a.scenarios or 'all'}_B{a.boot}_{a.seed}"
         df.to_parquet(out / f"{tag}.parquet")
     elif a.part == "synthetic":
         t = time.time()
