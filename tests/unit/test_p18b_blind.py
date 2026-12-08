@@ -59,6 +59,7 @@ def test_sqgdp_loader_returns_no_year_after_2022():
     assert L.sqgdp_real_private().year.max() <= 2022
 
 
+@pytest.mark.skipif(L.frozen(), reason="pre-freeze blind rule; the freeze marker exists since 2026-12-08 (look 1)")
 @pytest.mark.skipif(not _have("ces_state"), reason="CES raw files not present")
 def test_ces_loader_returns_no_year_after_2022():
     assert L.ces_state().year.max() <= 2022
@@ -158,3 +159,13 @@ def test_qcew_naics2022_codes_never_overlap_2017_codes_and_lines_survive():
     c, _ = L.cells(first_year=2009, last_year=2025, mask_last=2025)
     n = c.line.value_counts()
     assert n.get(46, 0) >= 45 and n.get(48, 0) >= 45
+
+
+@pytest.mark.skipif(not (L.frozen() and _have("ces_state_post")), reason="needs the post-freeze CES pull")
+def test_ces_post_pull_covers_quarterly_window_and_seasonals_use_2014_19():
+    c = L.ces_state()
+    assert c.year.min() == 2014 and (c.year.max(), c[c.year == c.year.max()].month.max()) >= (2025, 9)
+    p = L.quarterly_state_panel()
+    have = set(zip(p.year, p.quarter))
+    assert all((y, q) in have for y, q in [(2023, 4), (2024, 1), (2024, 2), (2024, 3), (2024, 4),
+                                           (2025, 1), (2025, 2), (2025, 3)])

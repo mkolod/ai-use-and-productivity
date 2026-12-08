@@ -116,7 +116,43 @@ def ces_state():
     return out
 
 
-FETCHERS = {"bea_sagdp": bea_sagdp, "bea_sqgdp": bea_sqgdp, "btos_state": btos_state,
+CES_YEARS_POST = (2014, 2025)      # approved 2026-12-07 (after the look-1 freeze): quarterly panel
+
+
+def ces_state_post():
+    """CES state private employment (SMS ...01, SA) and average weekly hours (SMU ...02, NSA),
+    2014-2025 in one pull (source ces_state_post), so the quarterly panel reads one vintage for
+    the baseline and the look-1 quarters 2023Q4-2025Q3. Same API, key and User-Agent as ces_state."""
+    key = os.environ.get("BLS_API_KEY", "").strip()
+    if not key:
+        raise SystemExit("BLS_API_KEY not set")
+    http = io.http_session()
+    series = [x for x in ces_series() if x.endswith("01") and x.startswith("SMS")] + \
+             [x for x in ces_series() if x.startswith("SMU")]
+    out = []
+    for b in range(0, len(series), 50):
+        fname = f"ces_state_post_b{b // 50}_{CES_YEARS_POST[0]}-{CES_YEARS_POST[1]}.json"
+        dest = RAW / "ces_state_post" / dt.date.today().isoformat() / fname
+        if dest.exists():
+            out.append(dest)
+            continue
+        body = {"seriesid": series[b:b + 50], "startyear": str(CES_YEARS_POST[0]),
+                "endyear": str(CES_YEARS_POST[1])}
+        r = http.post(BLS_API_V2, json={**body, "registrationkey": key}, timeout=io.TIMEOUT)
+        r.raise_for_status()
+        j = r.json()
+        if j.get("status") != "REQUEST_SUCCEEDED":
+            raise RuntimeError(f"BLS status {j.get('status')!r}: {j.get('message')!r}")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(r.content)
+        io.record_pull("p18b_ces_state_post", f"{BLS_API_V2} POST {json.dumps(body)} (key not logged)",
+                       dest, bls_status=j["status"])
+        out.append(dest)
+        time.sleep(1.0)
+    return out
+
+
+FETCHERS = {"bea_sagdp": bea_sagdp, "ces_state_post": ces_state_post, "bea_sqgdp": bea_sqgdp, "btos_state": btos_state,
             "ces_state": ces_state, "qcew_annual": qcew_annual,
             "qcew_annual_post": qcew_annual_post}
 

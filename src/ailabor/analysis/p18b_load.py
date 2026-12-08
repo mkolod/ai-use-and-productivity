@@ -257,9 +257,18 @@ def qcew_state_private(first_year: int = 2009) -> pd.DataFrame:
 
 def ces_state() -> pd.DataFrame:
     """CES private employment (SA, thousands) and average weekly hours of all employees (NSA),
-    monthly by state, 2014-2019."""
+    monthly by state, 2014-2019 (ces_state); after the freeze marker, 2014-2025 from the single
+    ces_state_post pull when it exists."""
     rows = []
-    for f in sorted(io.latest_pull("ces_state", P18B).glob("*.json")):
+    src = "ces_state"
+    if frozen():
+        # after the freeze: the 2014-2025 pull (author OK 2026-12-07), one vintage for all years
+        try:
+            io.latest_pull("ces_state_post", P18B)
+            src = "ces_state_post"
+        except FileNotFoundError:
+            pass
+    for f in sorted(io.latest_pull(src, P18B).glob("*.json")):
         for s in json.loads(f.read_text())["Results"]["series"]:
             sid = s["seriesID"]
             for d in s["data"]:
@@ -286,8 +295,13 @@ def quarterly_state_panel() -> pd.DataFrame:
     h = c.groupby(["state", "year", "quarter"], as_index=False).agg(hours=("hours", "sum"),
                                                                      awh=("awh", "mean"))
     h["lawh"] = np.log(h.awh)
-    h["lawh_sa"] = h.lawh - h.groupby(["state", "quarter"]).lawh.transform("mean") \
-        + h.groupby("state").lawh.transform("mean")
+    # seasonal means over 2014-2019 only, as documented (identical before the freeze, when no
+    # later year was read); later years get the same state x quarter-of-year factors
+    base = h[h.year.between(2014, 2019)]
+    mq = base.groupby(["state", "quarter"]).lawh.mean().rename("mq")
+    ms = base.groupby("state").lawh.mean().rename("ms")
+    h = h.join(mq, on=["state", "quarter"]).join(ms, on="state")
+    h["lawh_sa"] = h.lawh - h.mq + h.ms
     h["hours_sa"] = h.hours * np.exp(h.lawh_sa - h.lawh)
     g = sqgdp_real_private()
     p = g.merge(h, on=["state", "year", "quarter"])
