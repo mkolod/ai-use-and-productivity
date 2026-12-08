@@ -20,6 +20,7 @@ def _have(source, base=L.P18B):
         return False
 
 
+@pytest.mark.skipif(L.frozen(), reason="pre-freeze blind rule; the freeze marker exists since 2026-12-08 (look 1)")
 def test_year_filter_drops_post_2022_columns():
     for c in ("2022", "2022:Q4", "GeoFIPS", "LineCode", "Description"):
         assert L._year_ok(c)
@@ -27,6 +28,7 @@ def test_year_filter_drops_post_2022_columns():
         assert not L._year_ok(c)
 
 
+@pytest.mark.skipif(L.frozen(), reason="pre-freeze blind rule; the freeze marker exists since 2026-12-08 (look 1)")
 def test_bea_reader_never_parses_post_2022(tmp_path):
     csv = ("GeoFIPS,GeoName,Region,TableName,LineCode,IndustryClassification,Description,Unit,"
            "2021,2022,2023,2024\n"
@@ -39,16 +41,19 @@ def test_bea_reader_never_parses_post_2022(tmp_path):
     assert "2022" in d.columns
 
 
+@pytest.mark.skipif(L.frozen(), reason="pre-freeze blind rule; the freeze marker exists since 2026-12-08 (look 1)")
 def test_blind_helper():
     d = pd.DataFrame({"year": [2021, 2022, 2023, 2025], "v": [1, 2, 3, 4]})
     assert L._blind(d).year.max() <= 2022
 
 
+@pytest.mark.skipif(L.frozen(), reason="pre-freeze blind rule; the freeze marker exists since 2026-12-08 (look 1)")
 @pytest.mark.skipif(not _have("bea_sagdp"), reason="SAGDP raw file not present")
 def test_sagdp_loader_returns_no_year_after_2022():
     assert L.sagdp_real().year.max() <= 2022
 
 
+@pytest.mark.skipif(L.frozen(), reason="pre-freeze blind rule; the freeze marker exists since 2026-12-08 (look 1)")
 @pytest.mark.skipif(not _have("bea_sqgdp"), reason="SQGDP raw file not present")
 def test_sqgdp_loader_returns_no_year_after_2022():
     assert L.sqgdp_real_private().year.max() <= 2022
@@ -61,6 +66,7 @@ def test_ces_loader_returns_no_year_after_2022():
 
 @pytest.mark.skipif(not (L.INTERIM / "qcew_state_private.parquet").exists() and
                     not _have("qcew_annual"), reason="QCEW files not present")
+@pytest.mark.skipif(L.frozen(), reason="pre-freeze blind rule; the freeze marker exists since 2026-12-08 (look 1)")
 def test_qcew_loader_returns_no_year_after_2022():
     assert L.qcew_state_private().year.max() <= 2022
 
@@ -95,6 +101,7 @@ def test_repo_marker_names_the_freeze_commit():
     assert L.FREEZE_MARKER.read_text().splitlines()[0] == "4c491d94e91fc44e472c479f03149aafcb24a32c"
 
 
+@pytest.mark.skipif(L.frozen(), reason="pre-freeze blind rule; the freeze marker exists since 2026-12-08 (look 1)")
 def test_bls_industry_drops_post_2022(tmp_path):
     rows = [dict(Sector="x", NAICS="511", Industry="Publishing", Digit="3-Digit", Basis="All workers",
                  Measure=m, Units="u", Year=y, Value=1.0)
@@ -107,11 +114,13 @@ def test_bls_industry_drops_post_2022(tmp_path):
     assert set(d.measure) == {"Hours worked", "Employment"}
 
 
+@pytest.mark.skipif(L.frozen(), reason="pre-freeze blind rule; the freeze marker exists since 2026-12-08 (look 1)")
 @pytest.mark.skipif(not L.BLS_HOURS_XLSX.exists(), reason="BLS hours file not present")
 def test_bls_hours_loader_returns_no_year_after_2022():
     assert L.bls_industry().year.max() <= 2022
 
 
+@pytest.mark.skipif(L.frozen(), reason="pre-freeze blind rule; the freeze marker exists since 2026-12-08 (look 1)")
 def test_qcew_file_map_stops_at_blind_year():
     try:
         files = L._qcew_files(2009)
