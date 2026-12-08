@@ -88,10 +88,10 @@ def lp(pct):
     return np.log1p(np.asarray(pct, float) / 100)
 
 
-def test_fixture():
-    raw = FIXTURE.read_bytes()
+def test_fixture(path=FIXTURE, sha=FIXTURE_SHA):
+    raw = path.read_bytes()
     h = hashlib.sha256(raw).hexdigest()
-    assert h == FIXTURE_SHA, h
+    assert h == sha, h
     fx = json.loads(raw)
     S = W.setup()
     ys, _ = W.noise_panels(S, 0, FX.SEED_FIX, 10)
@@ -241,7 +241,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--skip-fixture", action="store_true")
+    ap.add_argument("--fixture-v2", nargs=4, metavar=("FIXTURE", "FIXTURE_SHA", "WEIGHTS_V2", "WEIGHTS_V2_SHA"),
+                    help="only test the v4.2 fixture (weights v2, 90%% companion bar)")
     a = ap.parse_args()
+    if a.fixture_v2:
+        fx, fsha, wv2, wsha = a.fixture_v2
+        W.use_v2(wv2, wsha)
+        a.out.mkdir(parents=True, exist_ok=True)
+        r = test_fixture(Path(fx), fsha)
+        V.jdump(r, a.out / "reftest_fixture_v2.json")
+        print("fixture_v2", r)
+        return
     a.out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     res = dict(label="P18b look-2 reference tests (archived 2015-25 data only)", tol_logpts=TOL)
