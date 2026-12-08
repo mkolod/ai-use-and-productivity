@@ -388,3 +388,54 @@ Interior versus endpoint maximum of the bias-aware critical value (tests of zero
 | weak|rho0|m2 | eloundou | step2 | 0.0 | 0.0716 | 0.0540 | 0.0742 |
 | weak|rho0|m2 | eloundou | step2 | 0.5 | 0.0720 | 0.0552 | 0.0760 |
 
+## B = 999 versus B = 9,999 on borderline tests
+
+76 borderline tests (zero within 0.05 SE of a 97.5% endpoint) on 60 panels: zero-excluded decision agrees in 65.8% (excluded 41 at 999, 29 at 9,999); endpoint change in SE units median 0.079, 90th percentile 0.313, max 1.335.
+
+## Joint-outcome sensitivity (400 panels; both exposures' paths in one outcome)
+
+| Configuration | Design | CRV1 false labels | CRV3 false labels |
+|---|---|---|---|
+| persistence | archived|rho0.8|m1 | 1.8 [0.7, 3.6] | 2.2 [1.0, 4.2] |
+| persistence | archived|rho0.8|m2 | 2.8 [1.4, 4.9] | 2.5 [1.2, 4.5] |
+| persistence | weak|rho0|m1 | 1.2 [0.4, 2.9] | 0.8 [0.2, 2.2] |
+| persistence | weak|rho0|m2 | 1.2 [0.4, 2.9] | 1.2 [0.4, 2.9] |
+| one_active | archived|rho0.8|m1 | 1.2 [0.4, 2.9] | 1.5 [0.6, 3.2] |
+| one_active | archived|rho0.8|m2 | 2.5 [1.2, 4.5] | 1.8 [0.7, 3.6] |
+| one_active | weak|rho0|m1 | 2.5 [1.2, 4.5] | 2.0 [0.9, 3.9] |
+| one_active | weak|rho0|m2 | 3.0 [1.6, 5.2] | 2.5 [1.2, 4.5] |
+| opposite_signs | archived|rho0.8|m1 | 2.0 [0.9, 3.9] | 2.2 [1.0, 4.2] |
+| opposite_signs | archived|rho0.8|m2 | 2.2 [1.0, 4.2] | 2.5 [1.2, 4.5] |
+| opposite_signs | weak|rho0|m1 | 2.0 [0.9, 3.9] | 2.0 [0.9, 3.9] |
+| opposite_signs | weak|rho0|m2 | 2.5 [1.2, 4.5] | 2.2 [1.0, 4.2] |
+| curvature_up | archived|rho0.8|m1 | 0.0 [0.0, 0.9] | 0.0 [0.0, 0.9] |
+| curvature_up | archived|rho0.8|m2 | 0.2 [0.0, 1.4] | 0.2 [0.0, 1.4] |
+| curvature_up | weak|rho0|m1 | 0.0 [0.0, 0.9] | 0.0 [0.0, 0.9] |
+| curvature_up | weak|rho0|m2 | 0.0 [0.0, 0.9] | 0.0 [0.0, 0.9] |
+| curvature_down | archived|rho0.8|m1 | 0.0 [0.0, 0.9] | 0.0 [0.0, 0.9] |
+| curvature_down | archived|rho0.8|m2 | 0.2 [0.0, 1.4] | 0.2 [0.0, 1.4] |
+| curvature_down | weak|rho0|m1 | 0.0 [0.0, 0.9] | 0.0 [0.0, 0.9] |
+| curvature_down | weak|rho0|m2 | 0.0 [0.0, 0.9] | 0.0 [0.0, 0.9] |
+| pace | archived|rho0.8|m1 | 0.0 [0.0, 0.9] | 0.0 [0.0, 0.9] |
+| pace | archived|rho0.8|m2 | 0.2 [0.0, 1.4] | 0.2 [0.0, 1.4] |
+| pace | weak|rho0|m1 | 0.0 [0.0, 0.9] | 0.0 [0.0, 0.9] |
+| pace | weak|rho0|m2 | 0.5 [0.1, 1.8] | 0.5 [0.1, 1.8] |
+| attain_step1_pos | archived|rho0.8|m1 | 0.0 [0.0, 0.9] | 0.0 [0.0, 0.9] |
+| attain_step1_pos | archived|rho0.8|m2 | 0.0 [0.0, 0.9] | 0.0 [0.0, 0.9] |
+| attain_step1_pos | weak|rho0|m1 | 0.2 [0.0, 1.4] | 0.0 [0.0, 0.9] |
+| attain_step1_pos | weak|rho0|m2 | 0.8 [0.2, 2.2] | 0.5 [0.1, 1.8] |
+| attain_step1_neg | archived|rho0.8|m1 | 0.0 [0.0, 0.9] | 0.2 [0.0, 1.4] |
+| attain_step1_neg | archived|rho0.8|m2 | 0.5 [0.1, 1.8] | 0.2 [0.0, 1.4] |
+| attain_step1_neg | weak|rho0|m1 | 0.2 [0.0, 1.4] | 0.0 [0.0, 0.9] |
+| attain_step1_neg | weak|rho0|m2 | 0.0 [0.0, 0.9] | 0.0 [0.0, 0.9] |
+| attain_step2_pos | archived|rho0.8|m1 | 0.2 [0.0, 1.4] | 0.0 [0.0, 0.9] |
+| attain_step2_pos | archived|rho0.8|m2 | 0.2 [0.0, 1.4] | 0.2 [0.0, 1.4] |
+| attain_step2_pos | weak|rho0|m1 | 0.5 [0.1, 1.8] | 0.2 [0.0, 1.4] |
+| attain_step2_pos | weak|rho0|m2 | 0.0 [0.0, 0.9] | 0.5 [0.1, 1.8] |
+| attain_step2_neg | archived|rho0.8|m1 | 0.2 [0.0, 1.4] | 0.2 [0.0, 1.4] |
+| attain_step2_neg | archived|rho0.8|m2 | 0.2 [0.0, 1.4] | 0.2 [0.0, 1.4] |
+| attain_step2_neg | weak|rho0|m1 | 0.2 [0.0, 1.4] | 0.0 [0.0, 0.9] |
+| attain_step2_neg | weak|rho0|m2 | 0.2 [0.0, 1.4] | 0.5 [0.1, 1.8] |
+
+Worst pre-registered configuration: CRV1 3.0% (one_active, weak|rho0|m2), CRV3 2.5% (persistence, archived|rho0.8|m2).
+

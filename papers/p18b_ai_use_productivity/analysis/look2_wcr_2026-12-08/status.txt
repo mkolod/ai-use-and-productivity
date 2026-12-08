@@ -1,3 +1,7 @@
 main rc=0 2026-12-08T16:35:59Z
 confirm rc=0 2026-12-08T16:50:57Z
 b9999 rc=0 2026-12-08T16:55:38Z
+joint rc=0 2026-12-08T17:24:35Z
+papers/p18b_ai_use_productivity/analysis/look2_wcr_2026-12-08/tables.md CRV3
+DONE 2026-12-08T17:24:35Z
+b9999_v2 rc=0 2026-12-08T17:29:26Z
