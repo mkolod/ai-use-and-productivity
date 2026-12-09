@@ -1,0 +1,131 @@
+{
+ "label": "exploratory, not pre-registered",
+ "lines_matched": 57,
+ "agg_output_weighted": 0.29585512967858524,
+ "agg_job_weighted": -0.22538427922055035,
+ "producers": {
+  "contrib": 0.29769376998042635,
+  "share": 1.0062146642643601,
+  "out_share": 0.07517278119019705,
+  "job_share": 0.03818941186018586,
+  "contrib_job_w": 0.14306465209793093
+ },
+ "top5": {
+  "lines": [
+   52,
+   32,
+   49,
+   62,
+   35
+  ],
+  "contrib": 0.7765086728727488,
+  "share": 2.624624672610348
+ },
+ "high_dose_tercile": {
+  "rps": {
+   "cut": 1.8388987416862403,
+   "n": 19,
+   "contrib": 0.30936313584701325,
+   "share": 1.0456575019777519,
+   "out_share": 0.35311596246336024,
+   "lines": [
+    5,
+    18,
+    19,
+    22,
+    24,
+    32,
+    46,
+    47,
+    48,
+    49,
+    53,
+    54,
+    55,
+    61,
+    62,
+    63,
+    64,
+    69,
+    77
+   ]
+  },
+  "btos": {
+   "cut": 9.508465608465606,
+   "n": 19,
+   "contrib": 0.4733451037771089,
+   "share": 1.5999219087103456,
+   "out_share": 0.4240601464110754,
+   "lines": [
+    10,
+    20,
+    44,
+    46,
+    47,
+    48,
+    49,
+    52,
+    53,
+    54,
+    55,
+    58,
+    61,
+    62,
+    63,
+    64,
+    69,
+    71,
+    77
+   ]
+  }
+ },
+ "corr_acc_dose": {
+  "rps_output_w": 0.2621861717040663,
+  "rps_job_w": 0.3163402064803642,
+  "btos_output_w": 0.31885498623638947,
+  "btos_job_w": 0.3228888438453648,
+  "rps_unweighted": 0.18352062259444454,
+  "btos_unweighted": 0.19340576516717561
+ },
+ "agg_output_weighted_excl_producers": -0.0019880906016232795,
+ "chain_per_worker": {
+  "all": 0.44641445891063114,
+  "excl_producers": 0.14878743809613737
+ },
+ "excluded_vs_all": {
+  "out_share_of_excluded_in_private_incl": 0.1576107178401864,
+  "agg_output_weighted_incl_excluded": 0.7752788201177679
+ },
+ "bootstrap_states": {
+  "B": 2000,
+  "seed": 20261207,
+  "cells": 2350,
+  "sample": "look-1 rerun matched cells (2009-2025 mask), 2019 real-VA weights",
+  "point": {
+   "agg": 0.09608134591980483,
+   "producer_contrib": 0.35255441969382306,
+   "producer_share": 3.6693326505655515,
+   "agg_excl_producers": -0.2811086729421907
+  },
+  "p05_p95": {
+   "agg": [
+    -0.2509366471202203,
+    0.37824844602684726
+   ],
+   "producer_contrib": [
+    0.18369231666096425,
+    0.5619208915824584
+   ],
+   "producer_share": [
+    -9.754322450884478,
+    11.570729316104265
+   ],
+   "agg_excl_producers": [
+    -0.6175413041886791,
+    0.023938776020900845
+   ]
+  },
+  "share_draws_producer_share_gt_1": 0.628,
+  "share_draws_agg_le_0": 0.3095
+ }
+}

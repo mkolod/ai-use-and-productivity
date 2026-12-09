@@ -1,0 +1,64 @@
+{
+ "label": "look-2 validation of the restricted wild cluster bootstrap (test inversion), archived 2015-25 data only",
+ "seed": 20261208,
+ "reps": 2000,
+ "boot": 999,
+ "designs": [
+  "archived|rho0.8|m1",
+  "archived|rho0.8|m2",
+  "weak|rho0|m1",
+  "weak|rho0|m2"
+ ],
+ "fields": [
+  "est",
+  "se1",
+  "se3",
+  "lo1",
+  "hi1",
+  "lo3",
+  "hi3",
+  "lo1_90",
+  "hi1_90",
+  "lo3_90",
+  "hi3_90",
+  "cgain1",
+  "cgain3",
+  "ncx1",
+  "ncx3"
+ ],
+ "axes": [
+  "rep",
+  "design",
+  "exposure",
+  "spec",
+  "step",
+  "M",
+  "field"
+ ],
+ "exposures": [
+  "rps",
+  "eloundou"
+ ],
+ "specs": [
+  "primary",
+  "companion"
+ ],
+ "steps": [
+  "step1",
+  "step2"
+ ],
+ "Ms": [
+  "0.0",
+  "0.5"
+ ],
+ "weights_sha256": "84f8b3fbc3de0a37d6c90507b9eb9ae32fc59d896d93f931ed53f60633b76ed7",
+ "sigma_sector_year_logpts": 0.038720625178962687,
+ "alpha": 0.025,
+ "size_tol": 0.075,
+ "ncoarse": 16,
+ "nbisect": 24,
+ "companion_bar_90": true,
+ "weights_v2": "papers/p18b_ai_use_productivity/analysis/look2_weights_v2_2026-12-08/look2_weights_v2.json",
+ "code_sha256": "32a037b174bb2364109b579a119832c5741c844472de89b6545bb4b071528586",
+ "sim_code_sha256": "5ca3ae61ab03e2b66db9246cf7cfff9a5aaca313021dc4dd271e1665003b5ccd"
+}

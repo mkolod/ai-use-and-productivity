@@ -1,0 +1,17 @@
+rep 25/400 106s eta 1593s
+rep 50/400 211s eta 1478s
+rep 75/400 317s eta 1372s
+rep 100/400 422s eta 1267s
+rep 125/400 528s eta 1161s
+rep 150/400 634s eta 1057s
+rep 175/400 740s eta 951s
+rep 200/400 846s eta 846s
+rep 225/400 953s eta 741s
+rep 250/400 1058s eta 635s
+rep 275/400 1165s eta 530s
+rep 300/400 1271s eta 424s
+rep 325/400 1377s eta 318s
+rep 350/400 1483s eta 212s
+rep 375/400 1590s eta 106s
+rep 400/400 1695s eta 0s
+worst {"CRV1": {"at": "one_active, weak|rho0|m2", "k": 12, "n": 400, "rate": 0.03, "ci95": [0.015595552999894343, 0.05181721543058358]}, "CRV3": {"at": "persistence, archived|rho0.8|m2", "k": 10, "n": 400, "rate": 0.025, "ci95": [0.01205212011318594, 0.045494279298780006]}}

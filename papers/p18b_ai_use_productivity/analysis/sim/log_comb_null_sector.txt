@@ -1,0 +1,11 @@
+[combined] null rep 0/1000 elapsed 0s
+[combined] null rep 100/1000 elapsed 21s
+[combined] null rep 200/1000 elapsed 41s
+[combined] null rep 300/1000 elapsed 62s
+[combined] null rep 400/1000 elapsed 82s
+[combined] null rep 500/1000 elapsed 103s
+[combined] null rep 600/1000 elapsed 126s
+[combined] null rep 700/1000 elapsed 152s
+[combined] null rep 800/1000 elapsed 175s
+[combined] null rep 900/1000 elapsed 201s
+{"seed": 20261207, "reps": 1000, "boot": 499, "part": "combined", "inner": "sector", "cov": {"cells_possible": 2907, "cells_kept": 2508, "emp2019_share_lost": 0.011655943909129496, "lost_bea_suppressed": 2.070624685046596e-07, "lost_qcew_undisclosed": 0.011655943909129496}, "sd1": 0.44156227635314943, "sd2": 0.5165354938364644, "sdB": 5.8841201734974025, "n_cells": 2508, "n_users": 2306, "seconds": 253.3364245891571}

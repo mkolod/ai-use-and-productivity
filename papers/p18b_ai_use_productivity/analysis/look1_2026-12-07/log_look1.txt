@@ -1,0 +1,11 @@
+[2026-12-08T03:53:50+00:00] setup done, 2250 cells, 70s
+[2026-12-08T03:53:56+00:00] primary done 76s
+[2026-12-08T03:54:09+00:00] companions done 89s
+{"runner": {"rps": 0.22356536533695762, "btos": 0.07033918359710914, "rps_look2_proxy": 0.18020368425402492, "cells": 2508}, "sim_real_placebos": {"placebo_D1": 0.22356536533695762, "placebo_B": 0.07033918359710914, "placebo_D2": 0.18020368425402492}, "recorded": {"rps": 0.224, "btos": 0.0703, "rps_look2_proxy": 0.18}, "reproduced": true, "wcr_dstar_equals_wcr": true, "pre_freeze_placebo_wcr_B199": {"b": 0.22356536533695762, "se": 0.7105416785011247, "p0": 0.7336683417085427, "lo": -1.6593700826910225, "hi": 1.2893778830886446}}
+[2026-12-08T03:56:26+00:00] placebos done 226s
+[2026-12-08T03:56:30+00:00] trend-adjusted done 230s
+[2026-12-08T03:56:38+00:00] reliability done 238s
+[2026-12-08T03:57:22+00:00] scenario + explanatory power done 282s
+[2026-12-08T03:58:06+00:00] module B done 326s
+[2026-12-08T03:59:16+00:00] quarterly done 397s
+[2026-12-08T04:00:27+00:00] look 1 written 467s

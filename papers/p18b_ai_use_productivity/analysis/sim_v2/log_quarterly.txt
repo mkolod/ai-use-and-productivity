@@ -1,0 +1,26 @@
+[quarterly] null rep 0/1000 elapsed 0s
+[quarterly] null rep 200/1000 elapsed 19s
+[quarterly] null rep 400/1000 elapsed 38s
+[quarterly] null rep 600/1000 elapsed 57s
+[quarterly] null rep 800/1000 elapsed 77s
+[quarterly] 0.18%/SD rep 0/1000 elapsed 95s
+[quarterly] 0.18%/SD rep 200/1000 elapsed 111s
+[quarterly] 0.18%/SD rep 400/1000 elapsed 127s
+[quarterly] 0.18%/SD rep 600/1000 elapsed 143s
+[quarterly] 0.18%/SD rep 800/1000 elapsed 158s
+[quarterly] 0.36%/SD rep 0/1000 elapsed 174s
+[quarterly] 0.36%/SD rep 200/1000 elapsed 190s
+[quarterly] 0.36%/SD rep 400/1000 elapsed 206s
+[quarterly] 0.36%/SD rep 600/1000 elapsed 220s
+[quarterly] 0.36%/SD rep 800/1000 elapsed 235s
+[quarterly] 0.18%/SD rho=0.5 rep 0/1000 elapsed 251s
+[quarterly] 0.18%/SD rho=0.5 rep 200/1000 elapsed 274s
+[quarterly] 0.18%/SD rho=0.5 rep 400/1000 elapsed 299s
+[quarterly] 0.18%/SD rho=0.5 rep 600/1000 elapsed 323s
+[quarterly] 0.18%/SD rho=0.5 rep 800/1000 elapsed 347s
+[quarterly] 0.36%/SD rho=0.5 rep 0/1000 elapsed 372s
+[quarterly] 0.36%/SD rho=0.5 rep 200/1000 elapsed 396s
+[quarterly] 0.36%/SD rho=0.5 rep 400/1000 elapsed 420s
+[quarterly] 0.36%/SD rho=0.5 rep 600/1000 elapsed 445s
+[quarterly] 0.36%/SD rho=0.5 rep 800/1000 elapsed 469s
+{"seed": 20261207, "reps": 1000, "boot": 999, "part": "quarterly", "inner": "sector", "panel": "v1", "sd_rise": 0.9900176496601729, "theta_018": 0.001818149404324111, "n_states": 51, "btos_missing_share": 0.1568627450980392, "quarters": ["2023Q4", "2024Q1", "2024Q2", "2024Q3", "2024Q4", "2025Q1", "2025Q2", "2025Q3"], "tcrit": 1.675905025163097, "support_plan_observed": [{"cohort": "2024Q1", "horizon": 0, "switchers": 4, "controls": 35, "sw_tercile1": 1, "sw_tercile2": 2, "sw_tercile3": 1, "qualifies": false}, {"cohort": "2024Q2", "horizon": 0, "switchers": 2, "controls": 31, "sw_tercile1": 0, "sw_tercile2": 1, "sw_tercile3": 1, "qualifies": false}, {"cohort": "2024Q3", "horizon": 0, "switchers": 20, "controls": 14, "sw_tercile1": 10, "sw_tercile2": 6, "sw_tercile3": 4, "qualifies": true}, {"cohort": "2024Q4", "horizon": 0, "switchers": 8, "controls": 3, "sw_tercile1": 3, "sw_tercile2": 2, "sw_tercile3": 3, "qualifies": false}, {"cohort": "2025Q1", "horizon": 0, "switchers": 5, "controls": 1, "sw_tercile1": 0, "sw_tercile2": 1, "sw_tercile3": 4, "qualifies": false}, {"cohort": "2025Q2", "horizon": 0, "switchers": 2, "controls": 0, "sw_tercile1": 0, "sw_tercile2": 1, "sw_tercile3": 1, "qualifies": false}, {"cohort": "2025Q3", "horizon": 0, "switchers": 0, "controls": 0, "sw_tercile1": 0, "sw_tercile2": 0, "sw_tercile3": 0, "qualifies": false}, {"cohort": "2024Q1", "horizon": 1, "switchers": 4, "controls": 31, "sw_tercile1": 1, "sw_tercile2": 2, "sw_tercile3": 1, "qualifies": false}, {"cohort": "2024Q2", "horizon": 1, "switchers": 2, "controls": 14, "sw_tercile1": 0, "sw_tercile2": 1, "sw_tercile3": 1, "qualifies": false}, {"cohort": "2024Q3", "horizon": 1, "switchers": 20, "controls": 3, "sw_tercile1": 10, "sw_tercile2": 6, "sw_tercile3": 4, "qualifies": false}, {"cohort": "2024Q4", "horizon": 1, "switchers": 8, "controls": 1, "sw_tercile1": 3, "sw_tercile2": 2, "sw_tercile3": 3, "qualifies": false}, {"cohort": "2025Q1", "horizon": 1, "switchers": 5, "controls": 0, "sw_tercile1": 0, "sw_tercile2": 1, "sw_tercile3": 4, "qualifies": false}, {"cohort": "2025Q2", "horizon": 1, "switchers": 2, "controls": 0, "sw_tercile1": 0, "sw_tercile2": 1, "sw_tercile3": 1, "qualifies": false}], "seconds": 493.9786307811737}

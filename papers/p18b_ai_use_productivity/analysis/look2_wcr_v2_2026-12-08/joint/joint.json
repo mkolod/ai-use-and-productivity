@@ -1,0 +1,6463 @@
+{
+ "seed": 20261207,
+ "reps": 400,
+ "boot": 999,
+ "configs": [
+  "persistence",
+  "one_active",
+  "opposite_signs",
+  "curvature_up",
+  "curvature_down",
+  "pace",
+  "attain_step1_pos",
+  "attain_step1_neg",
+  "attain_step2_pos",
+  "attain_step2_neg"
+ ],
+ "cells": {
+  "persistence": {
+   "archived|rho0.8|m1|CRV1": {
+    "fam_false_label": {
+     "k": 10,
+     "n": 400,
+     "rate": 0.025,
+     "ci95": [
+      0.01205212011318594,
+      0.045494279298780006
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 50,
+      "n": 400,
+      "rate": 0.125,
+      "ci95": [
+       0.0942185146865861,
+       0.16145865943060567
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 2,
+      "n": 400,
+      "rate": 0.005,
+      "ci95": [
+       0.0006060978093221482,
+       0.017944144605585428
+      ]
+     },
+     "correct_verdict": {
+      "k": 35,
+      "n": 400,
+      "rate": 0.0875,
+      "ci95": [
+       0.061703545763249754,
+       0.11959014333036548
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 35,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 13,
+      "below trend": 1,
+      "not distinguishable from trend": 349
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 34,
+      "n": 400,
+      "rate": 0.085,
+      "ci95": [
+       0.05958241574856728,
+       0.11675384278483415
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 7,
+      "n": 400,
+      "rate": 0.0175,
+      "ci95": [
+       0.0070641282207539085,
+       0.035722873593619225
+      ]
+     },
+     "correct_verdict": {
+      "k": 11,
+      "n": 400,
+      "rate": 0.0275,
+      "ci95": [
+       0.013806130234203188,
+       0.04867154890808907
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 2,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 11,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 20,
+      "not distinguishable from trend": 366
+     }
+    }
+   },
+   "archived|rho0.8|m1|CRV3": {
+    "fam_false_label": {
+     "k": 10,
+     "n": 400,
+     "rate": 0.025,
+     "ci95": [
+      0.01205212011318594,
+      0.045494279298780006
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 36,
+      "n": 400,
+      "rate": 0.09,
+      "ci95": [
+       0.06383147319268316,
+       0.12241988689032242
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": {
+      "k": 26,
+      "n": 400,
+      "rate": 0.065,
+      "ci95": [
+       0.04289600138479843,
+       0.0937920198964955
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 26,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 8,
+      "not distinguishable from trend": 364
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 33,
+      "n": 400,
+      "rate": 0.0825,
+      "ci95": [
+       0.05746835736279323,
+       0.11391072846740881
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 6,
+      "n": 400,
+      "rate": 0.015,
+      "ci95": [
+       0.005524109504580661,
+       0.032361294480775016
+      ]
+     },
+     "correct_verdict": {
+      "k": 4,
+      "n": 400,
+      "rate": 0.01,
+      "ci95": [
+       0.002731195971242954,
+       0.02540480090733625
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 4,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 28,
+      "not distinguishable from trend": 367
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV1": {
+    "fam_false_label": {
+     "k": 8,
+     "n": 400,
+     "rate": 0.02,
+     "ci95": [
+      0.00867317036911831,
+      0.03902627671162005
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 4,
+     "n": 400,
+     "rate": 0.01,
+     "ci95": [
+      0.002731195971242954,
+      0.02540480090733625
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 26,
+      "n": 400,
+      "rate": 0.065,
+      "ci95": [
+       0.04289600138479843,
+       0.0937920198964955
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 4,
+      "n": 400,
+      "rate": 0.01,
+      "ci95": [
+       0.002731195971242954,
+       0.02540480090733625
+      ]
+     },
+     "correct_verdict": {
+      "k": 14,
+      "n": 400,
+      "rate": 0.035,
+      "ci95": [
+       0.01926446658587992,
+       0.05802726168241613
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 3,
+      "above trend": 14,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 9,
+      "not distinguishable from trend": 374
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 27,
+      "n": 400,
+      "rate": 0.0675,
+      "ci95": [
+       0.044950801192253254,
+       0.09669190685305208
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": {
+      "k": 10,
+      "n": 400,
+      "rate": 0.025,
+      "ci95": [
+       0.01205212011318594,
+       0.045494279298780006
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 3,
+      "above trend": 10,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 14,
+      "below trend": 1,
+      "not distinguishable from trend": 372
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV3": {
+    "fam_false_label": {
+     "k": 8,
+     "n": 400,
+     "rate": 0.02,
+     "ci95": [
+      0.00867317036911831,
+      0.03902627671162005
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 26,
+      "n": 400,
+      "rate": 0.065,
+      "ci95": [
+       0.04289600138479843,
+       0.0937920198964955
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 4,
+      "n": 400,
+      "rate": 0.01,
+      "ci95": [
+       0.002731195971242954,
+       0.02540480090733625
+      ]
+     },
+     "correct_verdict": {
+      "k": 12,
+      "n": 400,
+      "rate": 0.03,
+      "ci95": [
+       0.015595552999894343,
+       0.05181721543058358
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 3,
+      "above trend": 12,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 11,
+      "not distinguishable from trend": 374
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 25,
+      "n": 400,
+      "rate": 0.0625,
+      "ci95": [
+       0.04085145700955506,
+       0.0908823695513088
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": {
+      "k": 6,
+      "n": 400,
+      "rate": 0.015,
+      "ci95": [
+       0.005524109504580661,
+       0.032361294480775016
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend": 6,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 18,
+      "below trend": 1,
+      "not distinguishable from trend": 374
+     }
+    }
+   },
+   "weak|rho0|m1|CRV1": {
+    "fam_false_label": {
+     "k": 5,
+     "n": 400,
+     "rate": 0.0125,
+     "ci95": [
+      0.004070835844599722,
+      0.028928343785286817
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 29,
+      "n": 400,
+      "rate": 0.0725,
+      "ci95": [
+       0.049089101428875424,
+       0.10246429058218623
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "correct_verdict": {
+      "k": 20,
+      "n": 400,
+      "rate": 0.05,
+      "ci95": [
+       0.03080524114326594,
+       0.07616697275514255
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend": 20,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 8,
+      "not distinguishable from trend": 371
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 28,
+      "n": 400,
+      "rate": 0.07,
+      "ci95": [
+       0.04701532840017894,
+       0.0995825157700608
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 4,
+      "n": 400,
+      "rate": 0.01,
+      "ci95": [
+       0.002731195971242954,
+       0.02540480090733625
+      ]
+     },
+     "correct_verdict": {
+      "k": 8,
+      "n": 400,
+      "rate": 0.02,
+      "ci95": [
+       0.00867317036911831,
+       0.03902627671162005
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 2,
+      "above trend": 8,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 18,
+      "not distinguishable from trend": 372
+     }
+    }
+   },
+   "weak|rho0|m1|CRV3": {
+    "fam_false_label": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 27,
+      "n": 400,
+      "rate": 0.0675,
+      "ci95": [
+       0.044950801192253254,
+       0.09669190685305208
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "correct_verdict": {
+      "k": 18,
+      "n": 400,
+      "rate": 0.045,
+      "ci95": [
+       0.02688462561514178,
+       0.0701887954953422
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 18,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 8,
+      "not distinguishable from trend": 373
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 22,
+      "n": 400,
+      "rate": 0.055,
+      "ci95": [
+       0.034785480203722234,
+       0.08208923736452575
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 2,
+      "n": 400,
+      "rate": 0.005,
+      "ci95": [
+       0.0006060978093221482,
+       0.017944144605585428
+      ]
+     },
+     "correct_verdict": {
+      "k": 5,
+      "n": 400,
+      "rate": 0.0125,
+      "ci95": [
+       0.004070835844599722,
+       0.028928343785286817
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 5,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 15,
+      "not distinguishable from trend": 378
+     }
+    }
+   },
+   "weak|rho0|m2|CRV1": {
+    "fam_false_label": {
+     "k": 6,
+     "n": 400,
+     "rate": 0.015,
+     "ci95": [
+      0.005524109504580661,
+      0.032361294480775016
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 18,
+      "n": 400,
+      "rate": 0.045,
+      "ci95": [
+       0.02688462561514178,
+       0.0701887954953422
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 2,
+      "n": 400,
+      "rate": 0.005,
+      "ci95": [
+       0.0006060978093221482,
+       0.017944144605585428
+      ]
+     },
+     "correct_verdict": {
+      "k": 11,
+      "n": 400,
+      "rate": 0.0275,
+      "ci95": [
+       0.013806130234203188,
+       0.04867154890808907
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 11,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 6,
+      "not distinguishable from trend": 382
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 21,
+      "n": 400,
+      "rate": 0.0525,
+      "ci95": [
+       0.03278842457715371,
+       0.07913463048694427
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": {
+      "k": 6,
+      "n": 400,
+      "rate": 0.015,
+      "ci95": [
+       0.005524109504580661,
+       0.032361294480775016
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 2,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 6,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 12,
+      "below trend": 1,
+      "not distinguishable from trend": 378
+     }
+    }
+   },
+   "weak|rho0|m2|CRV3": {
+    "fam_false_label": {
+     "k": 6,
+     "n": 400,
+     "rate": 0.015,
+     "ci95": [
+      0.005524109504580661,
+      0.032361294480775016
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 13,
+      "n": 400,
+      "rate": 0.0325,
+      "ci95": [
+       0.017416146084212134,
+       0.05493481675069276
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "correct_verdict": {
+      "k": 7,
+      "n": 400,
+      "rate": 0.0175,
+      "ci95": [
+       0.0070641282207539085,
+       0.035722873593619225
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend": 7,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 5,
+      "not distinguishable from trend": 387
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 22,
+      "n": 400,
+      "rate": 0.055,
+      "ci95": [
+       0.034785480203722234,
+       0.08208923736452575
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 3,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 18,
+      "below trend": 2,
+      "not distinguishable from trend": 376
+     }
+    }
+   }
+  },
+  "one_active": {
+   "archived|rho0.8|m1|CRV1": {
+    "fam_false_label": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": {
+      "k": 397,
+      "n": 400,
+      "rate": 0.9925,
+      "ci95": [
+       0.9782393314855828,
+       0.9984506410500943
+      ]
+     },
+     "verdicts": {
+      "above trend, not robust to hiring overshoot, telework or AI producers": 3,
+      "not distinguishable from trend": 397
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 185,
+      "n": 400,
+      "rate": 0.4625,
+      "ci95": [
+       0.41282443208912106,
+       0.512734373059111
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 160,
+      "n": 400,
+      "rate": 0.4,
+      "ci95": [
+       0.35163714799636614,
+       0.44985383827283304
+      ]
+     },
+     "correct_verdict": {
+      "k": 94,
+      "n": 400,
+      "rate": 0.235,
+      "ci95": [
+       0.19429264288866133,
+       0.2796782247399474
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence, robust": 5,
+      "above trend, with additional divergence": 89,
+      "above trend; additional divergence sensitive to the companion": 14,
+      "above trend": 11,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 66,
+      "not distinguishable from trend": 215
+     }
+    }
+   },
+   "archived|rho0.8|m1|CRV3": {
+    "fam_false_label": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 2,
+      "n": 400,
+      "rate": 0.005,
+      "ci95": [
+       0.0006060978093221482,
+       0.017944144605585428
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": {
+      "k": 398,
+      "n": 400,
+      "rate": 0.995,
+      "ci95": [
+       0.9820558553944145,
+       0.9993939021906778
+      ]
+     },
+     "verdicts": {
+      "above trend, not robust to hiring overshoot, telework or AI producers": 2,
+      "not distinguishable from trend": 398
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 182,
+      "n": 400,
+      "rate": 0.455,
+      "ci95": [
+       0.405440790720249,
+       0.5052298019989625
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 150,
+      "n": 400,
+      "rate": 0.375,
+      "ci95": [
+       0.32738623872952,
+       0.42447821133857505
+      ]
+     },
+     "correct_verdict": {
+      "k": 39,
+      "n": 400,
+      "rate": 0.0975,
+      "ci95": [
+       0.07025356901811508,
+       0.130872095432636
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence, robust": 2,
+      "above trend, with additional divergence": 37,
+      "above trend; additional divergence sensitive to the companion": 20,
+      "above trend": 7,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 116,
+      "not distinguishable from trend": 218
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV1": {
+    "fam_false_label": {
+     "k": 4,
+     "n": 400,
+     "rate": 0.01,
+     "ci95": [
+      0.002731195971242954,
+      0.02540480090733625
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 4,
+     "n": 400,
+     "rate": 0.01,
+     "ci95": [
+      0.002731195971242954,
+      0.02540480090733625
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "correct_verdict": {
+      "k": 396,
+      "n": 400,
+      "rate": 0.99,
+      "ci95": [
+       0.9745951990926638,
+       0.9972688040287571
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 2,
+      "below trend": 1,
+      "not distinguishable from trend": 396
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 102,
+      "n": 400,
+      "rate": 0.255,
+      "ci95": [
+       0.2129863803056002,
+       0.30068111343770176
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 64,
+      "n": 400,
+      "rate": 0.16,
+      "ci95": [
+       0.1254529845086476,
+       0.19967100458014442
+      ]
+     },
+     "correct_verdict": {
+      "k": 33,
+      "n": 400,
+      "rate": 0.0825,
+      "ci95": [
+       0.05746835736279323,
+       0.11391072846740881
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence, robust": 5,
+      "above trend, with additional divergence": 28,
+      "above trend; additional divergence sensitive to the companion": 9,
+      "above trend, robust": 2,
+      "above trend": 23,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 35,
+      "not distinguishable from trend": 298
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV3": {
+    "fam_false_label": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 2,
+      "n": 400,
+      "rate": 0.005,
+      "ci95": [
+       0.0006060978093221482,
+       0.017944144605585428
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "correct_verdict": {
+      "k": 398,
+      "n": 400,
+      "rate": 0.995,
+      "ci95": [
+       0.9820558553944145,
+       0.9993939021906778
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 1,
+      "not distinguishable from trend": 398
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 97,
+      "n": 400,
+      "rate": 0.2425,
+      "ci95": [
+       0.2012883468869908,
+       0.2875686118821853
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 61,
+      "n": 400,
+      "rate": 0.1525,
+      "ci95": [
+       0.11870223230902682,
+       0.19153913512115653
+      ]
+     },
+     "correct_verdict": {
+      "k": 18,
+      "n": 400,
+      "rate": 0.045,
+      "ci95": [
+       0.02688462561514178,
+       0.0701887954953422
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence, robust": 4,
+      "above trend, with additional divergence": 14,
+      "above trend; additional divergence sensitive to the companion": 12,
+      "above trend": 10,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 57,
+      "not distinguishable from trend": 303
+     }
+    }
+   },
+   "weak|rho0|m1|CRV1": {
+    "fam_false_label": {
+     "k": 5,
+     "n": 400,
+     "rate": 0.0125,
+     "ci95": [
+      0.004070835844599722,
+      0.028928343785286817
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 5,
+     "n": 400,
+     "rate": 0.0125,
+     "ci95": [
+      0.004070835844599722,
+      0.028928343785286817
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 5,
+      "n": 400,
+      "rate": 0.0125,
+      "ci95": [
+       0.004070835844599722,
+       0.028928343785286817
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": {
+      "k": 395,
+      "n": 400,
+      "rate": 0.9875,
+      "ci95": [
+       0.9710716562147131,
+       0.9959291641554002
+      ]
+     },
+     "verdicts": {
+      "above trend": 2,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 3,
+      "not distinguishable from trend": 395
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 136,
+      "n": 400,
+      "rate": 0.34,
+      "ci95": [
+       0.293662163320844,
+       0.38872604371556246
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 61,
+      "n": 400,
+      "rate": 0.1525,
+      "ci95": [
+       0.11870223230902682,
+       0.19153913512115653
+      ]
+     },
+     "correct_verdict": {
+      "k": 29,
+      "n": 400,
+      "rate": 0.0725,
+      "ci95": [
+       0.049089101428875424,
+       0.10246429058218623
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence, robust": 4,
+      "above trend, with additional divergence": 25,
+      "above trend; additional divergence sensitive to the companion": 18,
+      "above trend, robust": 3,
+      "above trend": 40,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 46,
+      "not distinguishable from trend": 264
+     }
+    }
+   },
+   "weak|rho0|m1|CRV3": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": {
+      "k": 400,
+      "n": 400,
+      "rate": 1.0,
+      "ci95": [
+       0.9908201954163347,
+       1.0
+      ]
+     },
+     "verdicts": {
+      "not distinguishable from trend": 400
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 136,
+      "n": 400,
+      "rate": 0.34,
+      "ci95": [
+       0.293662163320844,
+       0.38872604371556246
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 60,
+      "n": 400,
+      "rate": 0.15,
+      "ci95": [
+       0.11645847860739882,
+       0.18882213648190588
+      ]
+     },
+     "correct_verdict": {
+      "k": 13,
+      "n": 400,
+      "rate": 0.0325,
+      "ci95": [
+       0.017416146084212134,
+       0.05493481675069276
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence, robust": 2,
+      "above trend, with additional divergence": 11,
+      "above trend; additional divergence sensitive to the companion": 22,
+      "above trend, robust": 2,
+      "above trend": 27,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 72,
+      "not distinguishable from trend": 264
+     }
+    }
+   },
+   "weak|rho0|m2|CRV1": {
+    "fam_false_label": {
+     "k": 4,
+     "n": 400,
+     "rate": 0.01,
+     "ci95": [
+      0.002731195971242954,
+      0.02540480090733625
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 4,
+     "n": 400,
+     "rate": 0.01,
+     "ci95": [
+      0.002731195971242954,
+      0.02540480090733625
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 4,
+      "n": 400,
+      "rate": 0.01,
+      "ci95": [
+       0.002731195971242954,
+       0.02540480090733625
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": {
+      "k": 396,
+      "n": 400,
+      "rate": 0.99,
+      "ci95": [
+       0.9745951990926638,
+       0.9972688040287571
+      ]
+     },
+     "verdicts": {
+      "above trend": 2,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 2,
+      "not distinguishable from trend": 396
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 89,
+      "n": 400,
+      "rate": 0.2225,
+      "ci95": [
+       0.18267351438186946,
+       0.26648763251911106
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 26,
+      "n": 400,
+      "rate": 0.065,
+      "ci95": [
+       0.04289600138479843,
+       0.0937920198964955
+      ]
+     },
+     "correct_verdict": {
+      "k": 10,
+      "n": 400,
+      "rate": 0.025,
+      "ci95": [
+       0.01205212011318594,
+       0.045494279298780006
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 10,
+      "above trend; additional divergence sensitive to the companion": 6,
+      "above trend, robust": 2,
+      "above trend": 32,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 39,
+      "not distinguishable from trend": 311
+     }
+    }
+   },
+   "weak|rho0|m2|CRV3": {
+    "fam_false_label": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": {
+      "k": 397,
+      "n": 400,
+      "rate": 0.9925,
+      "ci95": [
+       0.9782393314855828,
+       0.9984506410500943
+      ]
+     },
+     "verdicts": {
+      "above trend": 1,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 2,
+      "not distinguishable from trend": 397
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 87,
+      "n": 400,
+      "rate": 0.2175,
+      "ci95": [
+       0.1780405486103258,
+       0.26119687569294925
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 19,
+      "n": 400,
+      "rate": 0.0475,
+      "ci95": [
+       0.028836930380423283,
+       0.07318536540137065
+      ]
+     },
+     "correct_verdict": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 3,
+      "above trend; additional divergence sensitive to the companion": 4,
+      "above trend": 23,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 57,
+      "not distinguishable from trend": 313
+     }
+    }
+   }
+  },
+  "opposite_signs": {
+   "archived|rho0.8|m1|CRV1": {
+    "fam_false_label": {
+     "k": 6,
+     "n": 400,
+     "rate": 0.015,
+     "ci95": [
+      0.005524109504580661,
+      0.032361294480775016
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "below trend": 5,
+      "not distinguishable from trend": 395
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 41,
+      "n": 400,
+      "rate": 0.1025,
+      "ci95": [
+       0.07456469504023838,
+       0.13647811958203515
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 6,
+      "n": 400,
+      "rate": 0.015,
+      "ci95": [
+       0.005524109504580661,
+       0.032361294480775016
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 3,
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 20,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 16,
+      "not distinguishable from trend": 359
+     }
+    }
+   },
+   "archived|rho0.8|m1|CRV3": {
+    "fam_false_label": {
+     "k": 5,
+     "n": 400,
+     "rate": 0.0125,
+     "ci95": [
+      0.004070835844599722,
+      0.028928343785286817
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "below trend": 4,
+      "not distinguishable from trend": 396
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 41,
+      "n": 400,
+      "rate": 0.1025,
+      "ci95": [
+       0.07456469504023838,
+       0.13647811958203515
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 5,
+      "n": 400,
+      "rate": 0.0125,
+      "ci95": [
+       0.004070835844599722,
+       0.028928343785286817
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend; additional divergence sensitive to the companion": 3,
+      "above trend": 10,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 27,
+      "not distinguishable from trend": 359
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV1": {
+    "fam_false_label": {
+     "k": 7,
+     "n": 400,
+     "rate": 0.0175,
+     "ci95": [
+      0.0070641282207539085,
+      0.035722873593619225
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 4,
+     "n": 400,
+     "rate": 0.01,
+     "ci95": [
+      0.002731195971242954,
+      0.02540480090733625
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend, not robust to hiring overshoot, telework or AI producers": 1,
+      "below trend": 3,
+      "not distinguishable from trend": 396
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 33,
+      "n": 400,
+      "rate": 0.0825,
+      "ci95": [
+       0.05746835736279323,
+       0.11391072846740881
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 6,
+      "n": 400,
+      "rate": 0.015,
+      "ci95": [
+       0.005524109504580661,
+       0.032361294480775016
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 3,
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 14,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 14,
+      "not distinguishable from trend": 367
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV3": {
+    "fam_false_label": {
+     "k": 6,
+     "n": 400,
+     "rate": 0.015,
+     "ci95": [
+      0.005524109504580661,
+      0.032361294480775016
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "below trend": 2,
+      "not distinguishable from trend": 398
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 28,
+      "n": 400,
+      "rate": 0.07,
+      "ci95": [
+       0.04701532840017894,
+       0.0995825157700608
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 5,
+      "n": 400,
+      "rate": 0.0125,
+      "ci95": [
+       0.004070835844599722,
+       0.028928343785286817
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 3,
+      "above trend": 8,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 17,
+      "below trend": 1,
+      "not distinguishable from trend": 371
+     }
+    }
+   },
+   "weak|rho0|m1|CRV1": {
+    "fam_false_label": {
+     "k": 4,
+     "n": 400,
+     "rate": 0.01,
+     "ci95": [
+      0.002731195971242954,
+      0.02540480090733625
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 2,
+      "n": 400,
+      "rate": 0.005,
+      "ci95": [
+       0.0006060978093221482,
+       0.017944144605585428
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend, not robust to hiring overshoot, telework or AI producers": 2,
+      "below trend": 8,
+      "not distinguishable from trend": 390
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 26,
+      "n": 400,
+      "rate": 0.065,
+      "ci95": [
+       0.04289600138479843,
+       0.0937920198964955
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 16,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 8,
+      "not distinguishable from trend": 374
+     }
+    }
+   },
+   "weak|rho0|m1|CRV3": {
+    "fam_false_label": {
+     "k": 4,
+     "n": 400,
+     "rate": 0.01,
+     "ci95": [
+      0.002731195971242954,
+      0.02540480090733625
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend, not robust to hiring overshoot, telework or AI producers": 1,
+      "below trend": 6,
+      "not distinguishable from trend": 393
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 24,
+      "n": 400,
+      "rate": 0.06,
+      "ci95": [
+       0.03881774910442581,
+       0.08796242340489667
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 9,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 14,
+      "not distinguishable from trend": 376
+     }
+    }
+   },
+   "weak|rho0|m2|CRV1": {
+    "fam_false_label": {
+     "k": 4,
+     "n": 400,
+     "rate": 0.01,
+     "ci95": [
+      0.002731195971242954,
+      0.02540480090733625
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 1,
+      "below trend": 4,
+      "not distinguishable from trend": 395
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 26,
+      "n": 400,
+      "rate": 0.065,
+      "ci95": [
+       0.04289600138479843,
+       0.0937920198964955
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 2,
+      "n": 400,
+      "rate": 0.005,
+      "ci95": [
+       0.0006060978093221482,
+       0.017944144605585428
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend, robust": 1,
+      "above trend": 8,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 16,
+      "below trend": 1,
+      "not distinguishable from trend": 373
+     }
+    }
+   },
+   "weak|rho0|m2|CRV3": {
+    "fam_false_label": {
+     "k": 5,
+     "n": 400,
+     "rate": 0.0125,
+     "ci95": [
+      0.004070835844599722,
+      0.028928343785286817
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 2,
+      "n": 400,
+      "rate": 0.005,
+      "ci95": [
+       0.0006060978093221482,
+       0.017944144605585428
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend": 1,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 1,
+      "below trend": 3,
+      "not distinguishable from trend": 395
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 23,
+      "n": 400,
+      "rate": 0.0575,
+      "ci95": [
+       0.0367955195092716,
+       0.0850315952978105
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 2,
+      "n": 400,
+      "rate": 0.005,
+      "ci95": [
+       0.0006060978093221482,
+       0.017944144605585428
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 8,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 14,
+      "below trend": 1,
+      "not distinguishable from trend": 376
+     }
+    }
+   }
+  },
+  "curvature_up": {
+   "archived|rho0.8|m1|CRV1": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 48,
+      "n": 400,
+      "rate": 0.12,
+      "ci95": [
+       0.08981820473352148,
+       0.1559393632449834
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 17,
+      "n": 400,
+      "rate": 0.0425,
+      "ci95": [
+       0.024949619202114758,
+       0.06717611443869687
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 13,
+      "above trend; additional divergence sensitive to the companion": 3,
+      "above trend": 23,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 9,
+      "below trend": 1,
+      "not distinguishable from trend": 351
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 18,
+      "n": 400,
+      "rate": 0.045,
+      "ci95": [
+       0.02688462561514178,
+       0.0701887954953422
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend": 4,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 13,
+      "below trend": 1,
+      "not distinguishable from trend": 381
+     }
+    }
+   },
+   "archived|rho0.8|m1|CRV3": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 37,
+      "n": 400,
+      "rate": 0.0925,
+      "ci95": [
+       0.0659659425906885,
+       0.1252433130966568
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 11,
+      "n": 400,
+      "rate": 0.0275,
+      "ci95": [
+       0.013806130234203188,
+       0.04867154890808907
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 8,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 20,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 8,
+      "not distinguishable from trend": 363
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 15,
+      "n": 400,
+      "rate": 0.0375,
+      "ci95": [
+       0.02113767478434893,
+       0.06109697662390072
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 1,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 13,
+      "below trend": 1,
+      "not distinguishable from trend": 384
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV1": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 28,
+      "n": 400,
+      "rate": 0.07,
+      "ci95": [
+       0.04701532840017894,
+       0.0995825157700608
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 4,
+      "n": 400,
+      "rate": 0.01,
+      "ci95": [
+       0.002731195971242954,
+       0.02540480090733625
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 16,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 10,
+      "not distinguishable from trend": 372
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 16,
+      "n": 400,
+      "rate": 0.04,
+      "ci95": [
+       0.02303339574054889,
+       0.06414601093905078
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 2,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 6,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 7,
+      "below trend": 2,
+      "not distinguishable from trend": 382
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV3": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 26,
+      "n": 400,
+      "rate": 0.065,
+      "ci95": [
+       0.04289600138479843,
+       0.0937920198964955
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 15,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 9,
+      "below trend": 1,
+      "not distinguishable from trend": 373
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 15,
+      "n": 400,
+      "rate": 0.0375,
+      "ci95": [
+       0.02113767478434893,
+       0.06109697662390072
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 4,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 10,
+      "below trend": 1,
+      "not distinguishable from trend": 384
+     }
+    }
+   },
+   "weak|rho0|m1|CRV1": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 24,
+      "n": 400,
+      "rate": 0.06,
+      "ci95": [
+       0.03881774910442581,
+       0.08796242340489667
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend": 16,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 7,
+      "not distinguishable from trend": 376
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 16,
+      "n": 400,
+      "rate": 0.04,
+      "ci95": [
+       0.02303339574054889,
+       0.06414601093905078
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 2,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 12,
+      "below trend": 1,
+      "not distinguishable from trend": 383
+     }
+    }
+   },
+   "weak|rho0|m1|CRV3": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 25,
+      "n": 400,
+      "rate": 0.0625,
+      "ci95": [
+       0.04085145700955506,
+       0.0908823695513088
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend": 14,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 10,
+      "not distinguishable from trend": 375
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 15,
+      "n": 400,
+      "rate": 0.0375,
+      "ci95": [
+       0.02113767478434893,
+       0.06109697662390072
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 2,
+      "n": 400,
+      "rate": 0.005,
+      "ci95": [
+       0.0006060978093221482,
+       0.017944144605585428
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend": 2,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 12,
+      "not distinguishable from trend": 385
+     }
+    }
+   },
+   "weak|rho0|m2|CRV1": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 17,
+      "n": 400,
+      "rate": 0.0425,
+      "ci95": [
+       0.024949619202114758,
+       0.06717611443869687
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 2,
+      "n": 400,
+      "rate": 0.005,
+      "ci95": [
+       0.0006060978093221482,
+       0.017944144605585428
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend": 10,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 6,
+      "not distinguishable from trend": 383
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 15,
+      "n": 400,
+      "rate": 0.0375,
+      "ci95": [
+       0.02113767478434893,
+       0.06109697662390072
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 5,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 8,
+      "below trend": 3,
+      "not distinguishable from trend": 382
+     }
+    }
+   },
+   "weak|rho0|m2|CRV3": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 13,
+      "n": 400,
+      "rate": 0.0325,
+      "ci95": [
+       0.017416146084212134,
+       0.05493481675069276
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 2,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 5,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 5,
+      "not distinguishable from trend": 387
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 16,
+      "n": 400,
+      "rate": 0.04,
+      "ci95": [
+       0.02303339574054889,
+       0.06414601093905078
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 2,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 12,
+      "below trend": 3,
+      "not distinguishable from trend": 381
+     }
+    }
+   }
+  },
+  "curvature_down": {
+   "archived|rho0.8|m1|CRV1": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 40,
+      "not distinguishable from trend": 360
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 13,
+      "not distinguishable from trend": 387
+     }
+    }
+   },
+   "archived|rho0.8|m1|CRV3": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 37,
+      "not distinguishable from trend": 363
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 12,
+      "not distinguishable from trend": 388
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV1": {
+    "fam_false_label": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 22,
+      "not distinguishable from trend": 378
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, not robust to hiring overshoot, telework or AI producers": 3,
+      "below trend": 13,
+      "not distinguishable from trend": 384
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV3": {
+    "fam_false_label": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 26,
+      "not distinguishable from trend": 374
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend": 2,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 1,
+      "below trend": 12,
+      "not distinguishable from trend": 385
+     }
+    }
+   },
+   "weak|rho0|m1|CRV1": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 36,
+      "not distinguishable from trend": 364
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 13,
+      "not distinguishable from trend": 387
+     }
+    }
+   },
+   "weak|rho0|m1|CRV3": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 25,
+      "not distinguishable from trend": 375
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 10,
+      "not distinguishable from trend": 390
+     }
+    }
+   },
+   "weak|rho0|m2|CRV1": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 26,
+      "not distinguishable from trend": 374
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend": 1,
+      "below trend": 9,
+      "not distinguishable from trend": 390
+     }
+    }
+   },
+   "weak|rho0|m2|CRV3": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 17,
+      "not distinguishable from trend": 383
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 9,
+      "not distinguishable from trend": 391
+     }
+    }
+   }
+  },
+  "pace": {
+   "archived|rho0.8|m1|CRV1": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 73,
+      "n": 400,
+      "rate": 0.1825,
+      "ci95": [
+       0.14586703379617733,
+       0.22390761249981148
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 16,
+      "n": 400,
+      "rate": 0.04,
+      "ci95": [
+       0.02303339574054889,
+       0.06414601093905078
+      ]
+     },
+     "correct_verdict": {
+      "k": 10,
+      "n": 400,
+      "rate": 0.025,
+      "ci95": [
+       0.01205212011318594,
+       0.045494279298780006
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 10,
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 48,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 13,
+      "not distinguishable from trend": 327
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 42,
+      "n": 400,
+      "rate": 0.105,
+      "ci95": [
+       0.07672858733080384,
+       0.1392730534318118
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 11,
+      "n": 400,
+      "rate": 0.0275,
+      "ci95": [
+       0.013806130234203188,
+       0.04867154890808907
+      ]
+     },
+     "correct_verdict": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 3,
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 8,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 29,
+      "not distinguishable from trend": 358
+     }
+    }
+   },
+   "archived|rho0.8|m1|CRV3": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 56,
+      "n": 400,
+      "rate": 0.14,
+      "ci95": [
+       0.10751778381839079,
+       0.17792049954676178
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 8,
+      "n": 400,
+      "rate": 0.02,
+      "ci95": [
+       0.00867317036911831,
+       0.03902627671162005
+      ]
+     },
+     "correct_verdict": {
+      "k": 5,
+      "n": 400,
+      "rate": 0.0125,
+      "ci95": [
+       0.004070835844599722,
+       0.028928343785286817
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 5,
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 38,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 11,
+      "not distinguishable from trend": 344
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 37,
+      "n": 400,
+      "rate": 0.0925,
+      "ci95": [
+       0.0659659425906885,
+       0.1252433130966568
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 9,
+      "n": 400,
+      "rate": 0.0225,
+      "ci95": [
+       0.010338850958683778,
+       0.04228103003667281
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 3,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 32,
+      "not distinguishable from trend": 363
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV1": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 42,
+      "n": 400,
+      "rate": 0.105,
+      "ci95": [
+       0.07672858733080384,
+       0.1392730534318118
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 5,
+      "n": 400,
+      "rate": 0.0125,
+      "ci95": [
+       0.004070835844599722,
+       0.028928343785286817
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 3,
+      "above trend": 26,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 13,
+      "not distinguishable from trend": 358
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 37,
+      "n": 400,
+      "rate": 0.0925,
+      "ci95": [
+       0.0659659425906885,
+       0.1252433130966568
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 6,
+      "n": 400,
+      "rate": 0.015,
+      "ci95": [
+       0.005524109504580661,
+       0.032361294480775016
+      ]
+     },
+     "correct_verdict": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 3,
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 10,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 22,
+      "not distinguishable from trend": 363
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV3": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 35,
+      "n": 400,
+      "rate": 0.0875,
+      "ci95": [
+       0.061703545763249754,
+       0.11959014333036548
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 5,
+      "n": 400,
+      "rate": 0.0125,
+      "ci95": [
+       0.004070835844599722,
+       0.028928343785286817
+      ]
+     },
+     "correct_verdict": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend; additional divergence sensitive to the companion": 3,
+      "above trend": 24,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 7,
+      "not distinguishable from trend": 365
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 33,
+      "n": 400,
+      "rate": 0.0825,
+      "ci95": [
+       0.05746835736279323,
+       0.11391072846740881
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 5,
+      "n": 400,
+      "rate": 0.0125,
+      "ci95": [
+       0.004070835844599722,
+       0.028928343785286817
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 8,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 24,
+      "not distinguishable from trend": 367
+     }
+    }
+   },
+   "weak|rho0|m1|CRV1": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 45,
+      "n": 400,
+      "rate": 0.1125,
+      "ci95": [
+       0.08325152768686331,
+       0.14762748609984228
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 5,
+      "n": 400,
+      "rate": 0.0125,
+      "ci95": [
+       0.004070835844599722,
+       0.028928343785286817
+      ]
+     },
+     "correct_verdict": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 3,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 28,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 13,
+      "not distinguishable from trend": 355
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 39,
+      "n": 400,
+      "rate": 0.0975,
+      "ci95": [
+       0.07025356901811508,
+       0.130872095432636
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 8,
+      "n": 400,
+      "rate": 0.02,
+      "ci95": [
+       0.00867317036911831,
+       0.03902627671162005
+      ]
+     },
+     "correct_verdict": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 3,
+      "above trend; additional divergence sensitive to the companion": 3,
+      "above trend": 5,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 28,
+      "not distinguishable from trend": 361
+     }
+    }
+   },
+   "weak|rho0|m1|CRV3": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 40,
+      "n": 400,
+      "rate": 0.1,
+      "ci95": [
+       0.07240629419404179,
+       0.13367785829068946
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": {
+      "k": 2,
+      "n": 400,
+      "rate": 0.005,
+      "ci95": [
+       0.0006060978093221482,
+       0.017944144605585428
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 2,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 29,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 8,
+      "not distinguishable from trend": 360
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 31,
+      "n": 400,
+      "rate": 0.0775,
+      "ci95": [
+       0.05326265843865119,
+       0.10820293468811418
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 4,
+      "n": 400,
+      "rate": 0.01,
+      "ci95": [
+       0.002731195971242954,
+       0.02540480090733625
+      ]
+     },
+     "correct_verdict": {
+      "k": 2,
+      "n": 400,
+      "rate": 0.005,
+      "ci95": [
+       0.0006060978093221482,
+       0.017944144605585428
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 2,
+      "above trend": 4,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 25,
+      "not distinguishable from trend": 369
+     }
+    }
+   },
+   "weak|rho0|m2|CRV1": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 22,
+      "n": 400,
+      "rate": 0.055,
+      "ci95": [
+       0.034785480203722234,
+       0.08208923736452575
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 12,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 8,
+      "not distinguishable from trend": 378
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 27,
+      "n": 400,
+      "rate": 0.0675,
+      "ci95": [
+       0.044950801192253254,
+       0.09669190685305208
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 4,
+      "n": 400,
+      "rate": 0.01,
+      "ci95": [
+       0.002731195971242954,
+       0.02540480090733625
+      ]
+     },
+     "correct_verdict": {
+      "k": 2,
+      "n": 400,
+      "rate": 0.005,
+      "ci95": [
+       0.0006060978093221482,
+       0.017944144605585428
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 2,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 8,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 16,
+      "not distinguishable from trend": 373
+     }
+    }
+   },
+   "weak|rho0|m2|CRV3": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 18,
+      "n": 400,
+      "rate": 0.045,
+      "ci95": [
+       0.02688462561514178,
+       0.0701887954953422
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 7,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 8,
+      "not distinguishable from trend": 382
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 27,
+      "n": 400,
+      "rate": 0.0675,
+      "ci95": [
+       0.044950801192253254,
+       0.09669190685305208
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 4,
+      "n": 400,
+      "rate": 0.01,
+      "ci95": [
+       0.002731195971242954,
+       0.02540480090733625
+      ]
+     },
+     "correct_verdict": {
+      "k": 1,
+      "n": 400,
+      "rate": 0.0025,
+      "ci95": [
+       6.32925169048572e-05,
+       0.013849769962013272
+      ]
+     },
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 4,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 21,
+      "not distinguishable from trend": 373
+     }
+    }
+   }
+  },
+  "attain_step1_pos": {
+   "archived|rho0.8|m1|CRV1": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 132,
+      "n": 400,
+      "rate": 0.33,
+      "ci95": [
+       0.2840775086910991,
+       0.3784605892298537
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 53,
+      "n": 400,
+      "rate": 0.1325,
+      "ci95": [
+       0.10085046466505711,
+       0.16970686757947748
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 48,
+      "above trend; additional divergence sensitive to the companion": 4,
+      "above trend": 76,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 4,
+      "not distinguishable from trend": 268
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 36,
+      "n": 400,
+      "rate": 0.09,
+      "ci95": [
+       0.06383147319268316,
+       0.12241988689032242
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 12,
+      "n": 400,
+      "rate": 0.03,
+      "ci95": [
+       0.015595552999894343,
+       0.05181721543058358
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend": 2,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 34,
+      "not distinguishable from trend": 364
+     }
+    }
+   },
+   "archived|rho0.8|m1|CRV3": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 111,
+      "n": 400,
+      "rate": 0.2775,
+      "ci95": [
+       0.23415761681548403,
+       0.324169881520622
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 41,
+      "n": 400,
+      "rate": 0.1025,
+      "ci95": [
+       0.07456469504023838,
+       0.13647811958203515
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 37,
+      "above trend; additional divergence sensitive to the companion": 4,
+      "above trend": 68,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 2,
+      "not distinguishable from trend": 289
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 27,
+      "n": 400,
+      "rate": 0.0675,
+      "ci95": [
+       0.044950801192253254,
+       0.09669190685305208
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 8,
+      "n": 400,
+      "rate": 0.02,
+      "ci95": [
+       0.00867317036911831,
+       0.03902627671162005
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend": 1,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 26,
+      "not distinguishable from trend": 373
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV1": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 67,
+      "n": 400,
+      "rate": 0.1675,
+      "ci95": [
+       0.13223168108557048,
+       0.20777542933255816
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 17,
+      "n": 400,
+      "rate": 0.0425,
+      "ci95": [
+       0.024949619202114758,
+       0.06717611443869687
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 10,
+      "above trend; additional divergence sensitive to the companion": 3,
+      "above trend": 45,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 9,
+      "not distinguishable from trend": 333
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 30,
+      "n": 400,
+      "rate": 0.075,
+      "ci95": [
+       0.0511716796046688,
+       0.1053376386138461
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 6,
+      "n": 400,
+      "rate": 0.015,
+      "ci95": [
+       0.005524109504580661,
+       0.032361294480775016
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 7,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 21,
+      "not distinguishable from trend": 370
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV3": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 54,
+      "n": 400,
+      "rate": 0.135,
+      "ci95": [
+       0.10306909915231496,
+       0.17244846733692332
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 11,
+      "n": 400,
+      "rate": 0.0275,
+      "ci95": [
+       0.013806130234203188,
+       0.04867154890808907
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 6,
+      "above trend; additional divergence sensitive to the companion": 3,
+      "above trend": 37,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 8,
+      "not distinguishable from trend": 346
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 27,
+      "n": 400,
+      "rate": 0.0675,
+      "ci95": [
+       0.044950801192253254,
+       0.09669190685305208
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 4,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 22,
+      "not distinguishable from trend": 373
+     }
+    }
+   },
+   "weak|rho0|m1|CRV1": {
+    "fam_false_label": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 87,
+      "n": 400,
+      "rate": 0.2175,
+      "ci95": [
+       0.1780405486103258,
+       0.26119687569294925
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 15,
+      "n": 400,
+      "rate": 0.0375,
+      "ci95": [
+       0.02113767478434893,
+       0.06109697662390072
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 10,
+      "above trend; additional divergence sensitive to the companion": 3,
+      "above trend, robust": 1,
+      "above trend": 65,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 8,
+      "not distinguishable from trend": 313
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 37,
+      "n": 400,
+      "rate": 0.0925,
+      "ci95": [
+       0.0659659425906885,
+       0.1252433130966568
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 11,
+      "n": 400,
+      "rate": 0.0275,
+      "ci95": [
+       0.013806130234203188,
+       0.04867154890808907
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 1,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 35,
+      "not distinguishable from trend": 363
+     }
+    }
+   },
+   "weak|rho0|m1|CRV3": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 63,
+      "n": 400,
+      "rate": 0.1575,
+      "ci95": [
+       0.12319954923576405,
+       0.1969635075671151
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 6,
+      "n": 400,
+      "rate": 0.015,
+      "ci95": [
+       0.005524109504580661,
+       0.032361294480775016
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 5,
+      "above trend": 52,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 6,
+      "not distinguishable from trend": 337
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 29,
+      "n": 400,
+      "rate": 0.0725,
+      "ci95": [
+       0.049089101428875424,
+       0.10246429058218623
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 7,
+      "n": 400,
+      "rate": 0.0175,
+      "ci95": [
+       0.0070641282207539085,
+       0.035722873593619225
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 28,
+      "not distinguishable from trend": 371
+     }
+    }
+   },
+   "weak|rho0|m2|CRV1": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 39,
+      "n": 400,
+      "rate": 0.0975,
+      "ci95": [
+       0.07025356901811508,
+       0.130872095432636
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 6,
+      "n": 400,
+      "rate": 0.015,
+      "ci95": [
+       0.005524109504580661,
+       0.032361294480775016
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 5,
+      "above trend": 26,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 8,
+      "not distinguishable from trend": 361
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 26,
+      "n": 400,
+      "rate": 0.065,
+      "ci95": [
+       0.04289600138479843,
+       0.0937920198964955
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 5,
+      "n": 400,
+      "rate": 0.0125,
+      "ci95": [
+       0.004070835844599722,
+       0.028928343785286817
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend; additional divergence sensitive to the companion": 3,
+      "above trend": 7,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 15,
+      "not distinguishable from trend": 374
+     }
+    }
+   },
+   "weak|rho0|m2|CRV3": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 36,
+      "n": 400,
+      "rate": 0.09,
+      "ci95": [
+       0.06383147319268316,
+       0.12241988689032242
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 4,
+      "n": 400,
+      "rate": 0.01,
+      "ci95": [
+       0.002731195971242954,
+       0.02540480090733625
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 4,
+      "above trend": 21,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 11,
+      "not distinguishable from trend": 364
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 24,
+      "n": 400,
+      "rate": 0.06,
+      "ci95": [
+       0.03881774910442581,
+       0.08796242340489667
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 6,
+      "n": 400,
+      "rate": 0.015,
+      "ci95": [
+       0.005524109504580661,
+       0.032361294480775016
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 2,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 20,
+      "not distinguishable from trend": 376
+     }
+    }
+   }
+  },
+  "attain_step1_neg": {
+   "archived|rho0.8|m1|CRV1": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 120,
+      "not distinguishable from trend": 280
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 34,
+      "not distinguishable from trend": 366
+     }
+    }
+   },
+   "archived|rho0.8|m1|CRV3": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 111,
+      "not distinguishable from trend": 289
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 28,
+      "not distinguishable from trend": 372
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV1": {
+    "fam_false_label": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 66,
+      "not distinguishable from trend": 334
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 38,
+      "not distinguishable from trend": 362
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV3": {
+    "fam_false_label": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 59,
+      "not distinguishable from trend": 341
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 34,
+      "not distinguishable from trend": 366
+     }
+    }
+   },
+   "weak|rho0|m1|CRV1": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 85,
+      "not distinguishable from trend": 315
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 35,
+      "not distinguishable from trend": 365
+     }
+    }
+   },
+   "weak|rho0|m1|CRV3": {
+    "fam_false_label": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 67,
+      "not distinguishable from trend": 333
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 26,
+      "not distinguishable from trend": 374
+     }
+    }
+   },
+   "weak|rho0|m2|CRV1": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 48,
+      "not distinguishable from trend": 352
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 24,
+      "not distinguishable from trend": 376
+     }
+    }
+   },
+   "weak|rho0|m2|CRV3": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 35,
+      "not distinguishable from trend": 365
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 22,
+      "not distinguishable from trend": 378
+     }
+    }
+   }
+  },
+  "attain_step2_pos": {
+   "archived|rho0.8|m1|CRV1": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 83,
+      "n": 400,
+      "rate": 0.2075,
+      "ci95": [
+       0.16880094667311826,
+       0.2505893482298692
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 27,
+      "n": 400,
+      "rate": 0.0675,
+      "ci95": [
+       0.044950801192253254,
+       0.09669190685305208
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 21,
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend": 46,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 14,
+      "not distinguishable from trend": 317
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 126,
+      "n": 400,
+      "rate": 0.315,
+      "ci95": [
+       0.2697447150566541,
+       0.3630184677765685
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 54,
+      "n": 400,
+      "rate": 0.135,
+      "ci95": [
+       0.10306909915231496,
+       0.17244846733692332
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 12,
+      "above trend; additional divergence sensitive to the companion": 11,
+      "above trend": 18,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 85,
+      "not distinguishable from trend": 274
+     }
+    }
+   },
+   "archived|rho0.8|m1|CRV3": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 59,
+      "n": 400,
+      "rate": 0.1475,
+      "ci95": [
+       0.1142180844889715,
+       0.18610184321336723
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 17,
+      "n": 400,
+      "rate": 0.0425,
+      "ci95": [
+       0.024949619202114758,
+       0.06717611443869687
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 13,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 36,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 9,
+      "not distinguishable from trend": 341
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 117,
+      "n": 400,
+      "rate": 0.2925,
+      "ci95": [
+       0.24834898931994961,
+       0.33975247352131777
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 48,
+      "n": 400,
+      "rate": 0.12,
+      "ci95": [
+       0.08981820473352148,
+       0.1559393632449834
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend; additional divergence sensitive to the companion": 14,
+      "above trend": 10,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 93,
+      "not distinguishable from trend": 283
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV1": {
+    "fam_false_label": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 50,
+      "n": 400,
+      "rate": 0.125,
+      "ci95": [
+       0.0942185146865861,
+       0.16145865943060567
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 8,
+      "n": 400,
+      "rate": 0.02,
+      "ci95": [
+       0.00867317036911831,
+       0.03902627671162005
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 3,
+      "above trend; additional divergence sensitive to the companion": 3,
+      "above trend": 30,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 14,
+      "not distinguishable from trend": 350
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 71,
+      "n": 400,
+      "rate": 0.1775,
+      "ci95": [
+       0.141310828524459,
+       0.2185411298668712
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 20,
+      "n": 400,
+      "rate": 0.05,
+      "ci95": [
+       0.03080524114326594,
+       0.07616697275514255
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 7,
+      "above trend; additional divergence sensitive to the companion": 4,
+      "above trend": 21,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 39,
+      "not distinguishable from trend": 329
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV3": {
+    "fam_false_label": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 42,
+      "n": 400,
+      "rate": 0.105,
+      "ci95": [
+       0.07672858733080384,
+       0.1392730534318118
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 8,
+      "n": 400,
+      "rate": 0.02,
+      "ci95": [
+       0.00867317036911831,
+       0.03902627671162005
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 2,
+      "above trend; additional divergence sensitive to the companion": 4,
+      "above trend": 27,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 9,
+      "not distinguishable from trend": 358
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 68,
+      "n": 400,
+      "rate": 0.17,
+      "ci95": [
+       0.13449719089488998,
+       0.210471061555629
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 18,
+      "n": 400,
+      "rate": 0.045,
+      "ci95": [
+       0.02688462561514178,
+       0.0701887954953422
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend; additional divergence sensitive to the companion": 6,
+      "above trend": 12,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 49,
+      "not distinguishable from trend": 332
+     }
+    }
+   },
+   "weak|rho0|m1|CRV1": {
+    "fam_false_label": {
+     "k": 5,
+     "n": 400,
+     "rate": 0.0125,
+     "ci95": [
+      0.004070835844599722,
+      0.028928343785286817
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 63,
+      "n": 400,
+      "rate": 0.1575,
+      "ci95": [
+       0.12319954923576405,
+       0.1969635075671151
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 7,
+      "n": 400,
+      "rate": 0.0175,
+      "ci95": [
+       0.0070641282207539085,
+       0.035722873593619225
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 4,
+      "above trend; additional divergence sensitive to the companion": 2,
+      "above trend, robust": 1,
+      "above trend": 41,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 15,
+      "not distinguishable from trend": 337
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 104,
+      "n": 400,
+      "rate": 0.26,
+      "ci95": [
+       0.21767862820655445,
+       0.30591320221569557
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 24,
+      "n": 400,
+      "rate": 0.06,
+      "ci95": [
+       0.03881774910442581,
+       0.08796242340489667
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 3,
+      "above trend; additional divergence sensitive to the companion": 8,
+      "above trend, robust": 1,
+      "above trend": 23,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 69,
+      "not distinguishable from trend": 296
+     }
+    }
+   },
+   "weak|rho0|m1|CRV3": {
+    "fam_false_label": {
+     "k": 3,
+     "n": 400,
+     "rate": 0.0075,
+     "ci95": [
+      0.0015493589499056574,
+      0.0217606685144171
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 39,
+      "n": 400,
+      "rate": 0.0975,
+      "ci95": [
+       0.07025356901811508,
+       0.130872095432636
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 5,
+      "n": 400,
+      "rate": 0.0125,
+      "ci95": [
+       0.004070835844599722,
+       0.028928343785286817
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 3,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 28,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 7,
+      "not distinguishable from trend": 361
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 85,
+      "n": 400,
+      "rate": 0.2125,
+      "ci95": [
+       0.17341628469143602,
+       0.2558975201852566
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 16,
+      "n": 400,
+      "rate": 0.04,
+      "ci95": [
+       0.02303339574054889,
+       0.06414601093905078
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 2,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 15,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 67,
+      "not distinguishable from trend": 315
+     }
+    }
+   },
+   "weak|rho0|m2|CRV1": {
+    "fam_false_label": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 31,
+      "n": 400,
+      "rate": 0.0775,
+      "ci95": [
+       0.05326265843865119,
+       0.10820293468811418
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 4,
+      "n": 400,
+      "rate": 0.01,
+      "ci95": [
+       0.002731195971242954,
+       0.02540480090733625
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 3,
+      "above trend": 17,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 11,
+      "not distinguishable from trend": 369
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 51,
+      "n": 400,
+      "rate": 0.1275,
+      "ci95": [
+       0.09642507330436255,
+       0.16421205843734557
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 7,
+      "n": 400,
+      "rate": 0.0175,
+      "ci95": [
+       0.0070641282207539085,
+       0.035722873593619225
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 2,
+      "above trend; additional divergence sensitive to the companion": 3,
+      "above trend": 17,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 29,
+      "not distinguishable from trend": 349
+     }
+    }
+   },
+   "weak|rho0|m2|CRV3": {
+    "fam_false_label": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 24,
+      "n": 400,
+      "rate": 0.06,
+      "ci95": [
+       0.03881774910442581,
+       0.08796242340489667
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 3,
+      "n": 400,
+      "rate": 0.0075,
+      "ci95": [
+       0.0015493589499056574,
+       0.0217606685144171
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 2,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 13,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 8,
+      "not distinguishable from trend": 376
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 47,
+      "n": 400,
+      "rate": 0.1175,
+      "ci95": [
+       0.08762468318514297,
+       0.15317324684908085
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 6,
+      "n": 400,
+      "rate": 0.015,
+      "ci95": [
+       0.005524109504580661,
+       0.032361294480775016
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "above trend, with additional divergence": 1,
+      "above trend; additional divergence sensitive to the companion": 1,
+      "above trend": 7,
+      "above trend, not robust to hiring overshoot, telework or AI producers": 38,
+      "not distinguishable from trend": 353
+     }
+    }
+   }
+  },
+  "attain_step2_neg": {
+   "archived|rho0.8|m1|CRV1": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 79,
+      "not distinguishable from trend": 321
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 136,
+      "not distinguishable from trend": 264
+     }
+    }
+   },
+   "archived|rho0.8|m1|CRV3": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 58,
+      "not distinguishable from trend": 342
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 119,
+      "not distinguishable from trend": 281
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV1": {
+    "fam_false_label": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 37,
+      "not distinguishable from trend": 363
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 79,
+      "not distinguishable from trend": 321
+     }
+    }
+   },
+   "archived|rho0.8|m2|CRV3": {
+    "fam_false_label": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 32,
+      "not distinguishable from trend": 368
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 65,
+      "not distinguishable from trend": 335
+     }
+    }
+   },
+   "weak|rho0|m1|CRV1": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 63,
+      "not distinguishable from trend": 337
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 93,
+      "not distinguishable from trend": 307
+     }
+    }
+   },
+   "weak|rho0|m1|CRV3": {
+    "fam_false_label": {
+     "k": 2,
+     "n": 400,
+     "rate": 0.005,
+     "ci95": [
+      0.0006060978093221482,
+      0.017944144605585428
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 40,
+      "not distinguishable from trend": 360
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 83,
+      "not distinguishable from trend": 317
+     }
+    }
+   },
+   "weak|rho0|m2|CRV1": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 36,
+      "not distinguishable from trend": 364
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 46,
+      "not distinguishable from trend": 354
+     }
+    }
+   },
+   "weak|rho0|m2|CRV3": {
+    "fam_false_label": {
+     "k": 1,
+     "n": 400,
+     "rate": 0.0025,
+     "ci95": [
+      6.32925169048572e-05,
+      0.013849769962013272
+     ]
+    },
+    "fam_false_verdict": {
+     "k": 0,
+     "n": 400,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.00917980458366526
+     ]
+    },
+    "rps": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 27,
+      "not distinguishable from trend": 373
+     }
+    },
+    "eloundou": {
+     "step2_opened": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "step2_positive_uncond": {
+      "k": 0,
+      "n": 400,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.00917980458366526
+      ]
+     },
+     "correct_verdict": null,
+     "verdicts": {
+      "below trend": 41,
+      "not distinguishable from trend": 359
+     }
+    }
+   }
+  }
+ },
+ "worst_prereg": {
+  "CRV1": {
+   "at": "persistence, archived|rho0.8|m1",
+   "k": 10,
+   "n": 400,
+   "rate": 0.025,
+   "ci95": [
+    0.01205212011318594,
+    0.045494279298780006
+   ]
+  },
+  "CRV3": {
+   "at": "persistence, archived|rho0.8|m1",
+   "k": 10,
+   "n": 400,
+   "rate": 0.025,
+   "ci95": [
+    0.01205212011318594,
+    0.045494279298780006
+   ]
+  }
+ },
+ "runtime_s": 1972.1508276462555
+}

@@ -1,0 +1,32 @@
+{
+ "label": "exploratory, not pre-registered (v2 inference additions after the look-1 reviews)",
+ "qcew_file": "/home/marek/ai-labor-wt-p18b/data/raw/p7_v9_qcew2019/2026-11-29/2019_annual_singlefile.zip",
+ "qcew_private_total_2019": 126358743.0,
+ "qcew_151_sum": 54703331.0,
+ "share_private_qcew": 0.4329208228986577,
+ "codes_missing_in_qcew_4digit": [],
+ "bls_151_employment_all_workers_2019": 57232000.000000015,
+ "oews_industry": {
+  "rows": 244,
+  "cut_top_tercile": 0.35168509586374014,
+  "share_all_emp_covered_upper": 0.39309900431023564,
+  "share_all_emp_covered_own_rows": 0.280550303712941,
+  "share_top_emp_covered_upper": 0.22890671649042718,
+  "share_top_emp_covered_own_rows": 0.15984683840048394,
+  "top_rows_not_covered_largest": [
+   "611300 Colleges, Universities, and Professional Schools",
+   "621100 Offices of Physicians",
+   "624100 Individual and Family Services",
+   "551100 Management of Companies and Enterprises",
+   "541500 Computer Systems Design and Related Services",
+   "5220A1 Credit Intermediation and Related Activities (5221 And 5223 only)",
+   "531000 Real Estate",
+   "541300 Architectural, Engineering, and Related Services"
+  ]
+ },
+ "oews_occupation": {
+  "cut_top_tercile": 0.3846153846153846,
+  "share_top_occ_emp_in_covered_upper": 0.2852676046305251,
+  "share_top_occ_emp_in_covered_own_rows": 0.1933637010527249
+ }
+}

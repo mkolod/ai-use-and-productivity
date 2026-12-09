@@ -1,0 +1,8 @@
+{
+ "sha256": "fcf1664b43375634b7b8cb039189efc6104b57293bc0134c42f8d1ad641a06e0",
+ "panel_max_abs_diff": 0.0,
+ "numbers_compared": 320,
+ "max_abs_diff_logpts": 0.0,
+ "tol": 1e-08,
+ "passed": true
+}

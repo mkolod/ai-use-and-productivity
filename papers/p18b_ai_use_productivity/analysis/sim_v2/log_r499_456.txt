@@ -1,0 +1,16 @@
+[combined] 0.4/SD rep 0/500 elapsed 0s
+[combined] 0.4/SD rep 100/500 elapsed 32s
+[combined] 0.4/SD rep 200/500 elapsed 60s
+[combined] 0.4/SD rep 300/500 elapsed 85s
+[combined] 0.4/SD rep 400/500 elapsed 109s
+[combined] 0.2/SD rho=0.5 rep 0/500 elapsed 132s
+[combined] 0.2/SD rho=0.5 rep 100/500 elapsed 155s
+[combined] 0.2/SD rho=0.5 rep 200/500 elapsed 178s
+[combined] 0.2/SD rho=0.5 rep 300/500 elapsed 201s
+[combined] 0.2/SD rho=0.5 rep 400/500 elapsed 224s
+[combined] 0.4/SD rho=0.5 rep 0/500 elapsed 246s
+[combined] 0.4/SD rho=0.5 rep 100/500 elapsed 269s
+[combined] 0.4/SD rho=0.5 rep 200/500 elapsed 292s
+[combined] 0.4/SD rho=0.5 rep 300/500 elapsed 316s
+[combined] 0.4/SD rho=0.5 rep 400/500 elapsed 339s
+{"seed": 20261207, "reps": 500, "boot": 499, "part": "combined", "inner": "sector", "panel": "v1", "cov": {"cells_possible": 2907, "cells_kept": 2508, "emp2019_kept": 119329213.0, "emp2019_universe": 120736511.0, "emp2019_share_lost": 0.011655943909129496, "lost_bea_suppressed": 2.070624685046596e-07, "lost_qcew_undisclosed": 0.011655943909129496}, "sd1": 0.44156227635314943, "sd2": 0.5165354938364644, "sdB": 5.8841201734974025, "n_cells": 2508, "n_users": 2306, "leverage_rps": {"top": "54", "share": 0.3355115584358953, "shares": {"11": 0.0032, "22": 0.0037, "23": 0.0022, "31-33": 0.0513, "42": 0.0031, "44-45": 0.0008, "48-49": 0.0546, "51": 0.043, "52": 0.0484, "53": 0.0001, "54": 0.3355, "55": 0.0794, "56": 0.0532, "61": 0.0757, "62": 0.0476, "71": 0.0141, "72": 0.1837, "81": 0.0003}}, "leverage_btos": {"top": "54", "share": 0.40170379880764495, "shares": {"11": 0.0008, "22": 0.0027, "23": 0.0438, "31-33": 0.0368, "42": 0.0108, "44-45": 0.0282, "48-49": 0.0376, "51": 0.0502, "52": 0.0479, "53": 0.01, "54": 0.4017, "55": 0.09, "56": 0.0023, "61": 0.0522, "62": 0.0292, "71": 0.0028, "72": 0.1298, "81": 0.0229}}, "seconds": 390.1754581928253}

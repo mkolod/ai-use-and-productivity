@@ -1,0 +1,8 @@
+hashes {'rr_v3_2026-12-08/look2_weights_v1.json': True, 'look2_allleads_weights_2026-12-08/look2_weights_allleads_v1.json': True}
+rps_wls 60 v3-path comparisons, 20 v4-code comparisons
+rps_equal 120 v3-path comparisons, 40 v4-code comparisons
+eloundou_wls 180 v3-path comparisons, 60 v4-code comparisons
+eloundou_equal 240 v3-path comparisons, 80 v4-code comparisons
+table9b {'cells_x_alphas': 240, 'max_abs_diff_logpts': {'est': 0.0, 'se': 0.0, 'crit': 0.0, 'half': 0.0, 'ci': 0.0}, 'tol': 1e-08, 'passed': True} {'cells': 80, 'max_diff': {'est': 7.969319648637452e-15, 'se_rel': 1.8918200339612667e-13, 'tstar': 1.2239098623467726e-12, 'ci': 1.7263968032921184e-14, 'cgain_endpoint_vs_exact': 0.00077555654013306}, 'tol': 1e-08, 'passed': True} printed True 146s
+fixture {'sha256': '5d2efe7879cc9f3a4414dd175a90533ba5f0578d89db1346eae36fa31f0bc690', 'panel_max_abs_diff': 0.0, 'numbers_compared': 288, 'max_abs_diff_logpts': 0.0, 'tol': 1e-08, 'passed': True} 188s
+all_passed True 188s

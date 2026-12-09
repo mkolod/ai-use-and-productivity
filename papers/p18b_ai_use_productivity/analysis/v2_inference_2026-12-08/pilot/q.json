@@ -1,0 +1,141 @@
+{
+ "label": "exploratory, not pre-registered (v2 inference additions after the look-1 reviews)",
+ "terms": {
+  "b0": 0.08405008364574879,
+  "b1": -0.02385635450957275,
+  "se_b0": 0.16730621138364263,
+  "se_b1": 0.11792164360237024,
+  "cov_b0_b1": 0.009028405748966753,
+  "corr_b0_b1": 0.4576205092173252,
+  "sum": 0.06019372913617603,
+  "se_sum": 0.24485443409374077,
+  "lo90_sum": -0.35015904739499043,
+  "hi90_sum": 0.4705465056673425,
+  "b1_lo90": -0.2214818295982768,
+  "b1_hi90": 0.17376912057913133,
+  "b0_lo90": -0.19633923675309722,
+  "b0_hi90": 0.36443940404459485,
+  "df": 50,
+  "units": "% of output per hour per point of BTOS share (CR1 by state)",
+  "n_obs": 284,
+  "n_states_in_D": 51,
+  "n_states_with_outcome": 51,
+  "reproduces_frozen": true
+ },
+ "lead_sd": {
+  "sd_used": 0.99,
+  "source": "plan v1.6 section 5: published within-period SD of the rise, 0.99 points (frozen)",
+  "descr_sd_rise_2023Q4_2025Q3_w": 0.9900176496601729,
+  "descr_sd_rise_unweighted": 1.2883161095724072,
+  "n_states_rise": 41,
+  "descr_sd_two_way_demeaned_D_w": 0.5286774764779771
+ },
+ "lead": {
+  "sd_used": 0.99,
+  "tolerance": 0.18,
+  "gate": {
+   "l1": -0.0023966680888356812,
+   "l2": 0.18990095852042843,
+   "lead_sum": 0.18750429043159275,
+   "lead_sum_se": 0.22017978387568338,
+   "lead_sum_lo90": -0.1814961158049896,
+   "lead_sum_hi90": 0.556504696668175,
+   "gate_value_pct_per_sd": 0.18562924752727683,
+   "tolerance": 0.18,
+   "sd_used": 0.99,
+   "pass": false,
+   "joint_wald_chi2_2": 2.51080191040175,
+   "joint_wald_p": 0.28496156849252163,
+   "n_obs": 188,
+   "quarters_used": [
+    "2024Q1",
+    "2024Q2",
+    "2024Q3",
+    "2024Q4",
+    "2025Q1"
+   ]
+  }
+ },
+ "coverage": {
+  "states_in_btos": 51,
+  "states_with_outcome": 51,
+  "quarters_with_lag": [
+   "2024Q1",
+   "2024Q2",
+   "2024Q3",
+   "2024Q4",
+   "2025Q1",
+   "2025Q2",
+   "2025Q3"
+  ],
+  "possible": 357,
+  "by_quarter": [
+   {
+    "quarter": "2024Q1",
+    "BTOS current missing": 11,
+    "BTOS lag missing": 1,
+    "used": 39
+   },
+   {
+    "quarter": "2024Q2",
+    "BTOS current missing": 13,
+    "BTOS lag missing": 1,
+    "used": 37
+   },
+   {
+    "quarter": "2024Q3",
+    "BTOS current missing": 8,
+    "BTOS lag missing": 5,
+    "used": 38
+   },
+   {
+    "quarter": "2024Q4",
+    "BTOS current missing": 11,
+    "BTOS lag missing": 1,
+    "used": 39
+   },
+   {
+    "quarter": "2025Q1",
+    "BTOS current missing": 4,
+    "BTOS lag missing": 7,
+    "used": 40
+   },
+   {
+    "quarter": "2025Q2",
+    "BTOS current missing": 5,
+    "BTOS lag missing": 1,
+    "used": 45
+   },
+   {
+    "quarter": "2025Q3",
+    "BTOS current missing": 2,
+    "BTOS lag missing": 3,
+    "used": 46
+   }
+  ],
+  "by_reason": {
+   "used": 284,
+   "BTOS current missing": 54,
+   "BTOS lag missing": 19
+  },
+  "states_missing_quarters": {
+   "AK": "2024Q1, 2024Q2, 2024Q3, 2024Q4, 2025Q1, 2025Q2, 2025Q3",
+   "DC": "2024Q1, 2024Q2",
+   "DE": "2024Q2, 2024Q3, 2024Q4, 2025Q1",
+   "HI": "2024Q1, 2024Q2, 2024Q3, 2024Q4, 2025Q1",
+   "ME": "2024Q1, 2024Q2, 2024Q3, 2024Q4, 2025Q1",
+   "MS": "2024Q1, 2024Q2, 2024Q3, 2024Q4, 2025Q1, 2025Q2, 2025Q3",
+   "MT": "2024Q2, 2024Q3",
+   "ND": "2024Q1, 2024Q2, 2024Q3, 2024Q4, 2025Q1, 2025Q2, 2025Q3",
+   "NE": "2024Q2, 2024Q3",
+   "NH": "2024Q4, 2025Q1",
+   "NM": "2024Q1",
+   "RI": "2024Q1, 2024Q2, 2024Q3, 2024Q4, 2025Q1, 2025Q2, 2025Q3",
+   "SD": "2024Q1, 2024Q2, 2024Q3, 2024Q4, 2025Q1, 2025Q2",
+   "VT": "2024Q1, 2024Q2, 2024Q3, 2024Q4",
+   "WV": "2024Q1, 2024Q2, 2024Q3, 2024Q4, 2025Q1, 2025Q2, 2025Q3",
+   "WY": "2024Q1, 2024Q2, 2024Q3, 2024Q4, 2025Q1"
+  },
+  "states_without_outcome": []
+ }
+}

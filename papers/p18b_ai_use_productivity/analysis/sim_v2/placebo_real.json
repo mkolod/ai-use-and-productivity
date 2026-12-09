@@ -1,0 +1,21 @@
+{
+ "placebo_D1": 0.34479517981206936,
+ "placebo_D1_per_sd": 0.15224854447341082,
+ "placebo_D2": 0.2780888520318667,
+ "placebo_D2_per_sd": 0.1436427625146957,
+ "placebo_B": 0.07033918359710914,
+ "placebo_B_per_sd": 0.4138842091910875,
+ "sd_D1": 0.44156227635314943,
+ "sd_D2": 0.5165354938364644,
+ "sd_B": 5.8841201734974025,
+ "gate_rps_l1": 0.263,
+ "gate_rps_l2": 0.198,
+ "gate_per_sd_l1": 0.1161308786808783,
+ "gate_per_sd_l2": 0.10227402777961994,
+ "gate_btos_l1": 0.019736320003106336,
+ "gate_btos_l2": 0.017381362848480086,
+ "pass_rps_l1": false,
+ "pass_rps_l2_2025dose_sameblocks": false,
+ "pass_btos_l1": false,
+ "pass_btos_l2": false
+}

@@ -1,0 +1,8 @@
+order,label,value,kind
+1,"Within industries, 2019 job weights",-0.22538427922055426,start
+2,Level premia: four AI producers,0.15462911788249467,step
+3,Level premia: other industries,0.36661029101664266,step
+4,Fixed 2019 output weights,0.2958551296785832,total
+5,Weight drift toward accelerating lines,0.19763193762761092,step
+6,Workers moving between lines,-0.04707736954892733,step
+7,Chained index per matched job,0.44641445891063136,total
