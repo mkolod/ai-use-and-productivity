@@ -1,0 +1,62 @@
+% Pandoc LaTeX template for P18b: the same layout as the P18 SSRN preprint
+% (papers/p18_productivity_since_chatgpt/submissions/ssrn/paper_ssrn.tex): article 11pt, 2.4 cm margins,
+% Latin Modern via fontspec, small bold-label captions, booktabs tables, natbib-style reference list.
+% Used by build.sh together with ssrn.lua (tables, captions, subscripts, references).
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\usepackage{xurl}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{newunicodechar}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.8}
+% Characters Latin Modern lacks: typeset from math or as text subscripts (same characters, no text change).
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{κ}{\ensuremath{\kappa}}
+\newunicodechar{ℓ}{\ensuremath{\ell}}
+\newunicodechar{₀}{\textsubscript{0}}
+\newunicodechar{₁}{\textsubscript{1}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\def\fps@figure{tbp}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% Reference list in the plainnat/natbib look of P18: small type, no gap between entries, hanging indent.
+\newenvironment{refslist}{\par\small\setlength{\parindent}{0pt}\setlength{\parskip}{0pt plus 1pt}%
+  \everypar{\hangindent=1em\hangafter=1}}{\par}
+\setlength{\parskip}{0pt}
+\setcounter{secnumdepth}{-\maxdimen}
+\hypersetup{pdftitle={$title-meta$},pdfauthor={$author-meta$}}
+
+\title{$title$}
+\author{$for(author)$$author$$sep$ \and $endfor$$if(thanks)$\thanks{$thanks$}$endif$}
+\date{$date$}
+
+\begin{document}
+\maketitle
+
+$if(abstract)$
+\begin{abstract}
+\noindent $abstract$
+\end{abstract}
+$endif$
+
+$body$
+
+\end{document}
