@@ -6,7 +6,7 @@ authors:
     given-names: Marek
 license: MIT
 repository-code: "https://github.com/mkolod/ai-use-and-productivity"
-# doi: to be added after the Zenodo release
+doi: 10.5281/zenodo.24992794
 preferred-citation:
   type: article
   title: "Does AI Use Explain the US Productivity Pickup? Early Evidence from States, Industries and the Industries That Supply AI"
@@ -15,4 +15,6 @@ preferred-citation:
       given-names: Marek
   year: 2026
   status: preprint
-  notes: "Working paper, draft v2.2. SSRN link to be added."
+  journal: "SSRN Working Paper"
+  doi: 10.2139/ssrn.7802820
+  url: "https://ssrn.com/abstract=7802820"

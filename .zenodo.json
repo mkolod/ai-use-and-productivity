@@ -1,0 +1,25 @@
+{
+  "title": "Does AI Use Explain the US Productivity Pickup? (replication package)",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Kolodziej, Marek",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "license": "MIT",
+  "related_identifiers": [
+    {
+      "identifier": "10.2139/ssrn.7802820",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.24992792",
+      "relation": "isRelatedTo",
+      "scheme": "doi"
+    }
+  ],
+  "description": "Replication package for Kolodziej (2026), 'Does AI Use Explain the US Productivity Pickup? Early Evidence from States, Industries and the Industries That Supply AI', SSRN working paper 7802820. Includes the frozen analysis plans and pre-registration. Code under MIT; paper text, figures and documentation under CC BY 4.0 (see LICENSE)."
+}

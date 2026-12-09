@@ -4,17 +4,17 @@ Code, frozen plans and paper sources for Marek Kolodziej, "Does AI Use Explain t
 
 **Findings in brief.** US labor productivity has grown about 1.4 percentage points a year faster since late 2022 than over 2005–22. Across 2,350 state-by-industry cells, the link between predicted generative-AI time savings and productivity acceleration is positive but too imprecise to tell zero from the gain that full conversion of saved time into output would imply. In an accounting exercise, four broad industries that supply AI (software, hosting, computer systems design, hardware) contributed about 0.30 points a year to a matched 57-industry acceleration of the same size, mostly because their employment growth slowed while output kept growing. Industries with more AI-exposed tasks pulled ahead after 2022, but they were already pulling ahead before 2020, and the excess over that trend is not distinguishable from zero once inference allows for broad-sector shocks.
 
-- Paper (SSRN): *link to be added*
-- Archived release (Zenodo DOI): *DOI to be added*
-- Companion paper and repository: "US Productivity since ChatGPT: Back to the Postwar Pace", [github.com/mkolod/productivity-since-chatgpt](https://github.com/mkolod/productivity-since-chatgpt)
+- Paper (SSRN): https://ssrn.com/abstract=7802820 (DOI 10.2139/ssrn.7802820)
+- Archived release (Zenodo): https://doi.org/10.5281/zenodo.24992795 (version 2.2; all versions: https://doi.org/10.5281/zenodo.24992794)
+- Companion paper and repository: "US Productivity since ChatGPT: Back to the Postwar Pace" (SSRN 7802720), [github.com/mkolod/productivity-since-chatgpt](https://github.com/mkolod/productivity-since-chatgpt)
 
 ## How to cite
 
 ```
 Kolodziej, Marek (2026). "Does AI Use Explain the US Productivity Pickup? Early Evidence from
 States, Industries and the Industries That Supply AI." Working paper, draft v2.2.
-SSRN: <to be added>. Code and data: https://github.com/mkolod/ai-use-and-productivity
-(Zenodo DOI <to be added>).
+SSRN working paper 7802820, doi:10.2139/ssrn.7802820. Code and data:
+https://doi.org/10.5281/zenodo.24992795
 ```
 
 Machine-readable metadata are in `CITATION.cff`.
