@@ -106,4 +106,4 @@ One file, `LICENSE`: MIT for code, CC BY 4.0 for the paper text, figures and doc
 
 ## AI assistance and conflict of interest
 
-The author used an AI assistant (Claude, Anthropic) for coding and drafting and reviewed all content, for which the author is responsible. One cited study (Massenkoff and McCrory 2026) is Anthropic research. Commit messages keep the `Co-Authored-By` lines that record the assistant's part.
+The author used an AI assistant (Claude, Anthropic) for coding and drafting and reviewed all content, for which the author is responsible. Commit messages keep the `Co-Authored-By` lines that record the assistant's part.
