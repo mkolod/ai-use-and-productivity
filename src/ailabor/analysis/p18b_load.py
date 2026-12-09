@@ -331,6 +331,9 @@ def bls_industry(measures=BLS_HOURS_MEASURES, path: Path | None = None) -> pd.Da
 
 def rps_occupation() -> pd.DataFrame:
     """Hours saved (% of work hours, all workers) by SOC major group and wave, with SEs."""
+    if not RPS_XLSX.exists():
+        raise FileNotFoundError(f"{RPS_XLSX} not found: the St. Louis Fed RPS tracker workbook is not redistributed; "
+                                "download it as described in README.md (Data) and WITHHELD.json")
     d = pd.read_excel(RPS_XLSX, "GenAI_TimeSavings_Occ", header=None)
     body = d.iloc[3:].set_index(0)
     rows = []

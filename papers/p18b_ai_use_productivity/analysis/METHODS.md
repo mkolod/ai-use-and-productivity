@@ -49,7 +49,7 @@ Plain-English description of every component behind the P18b paper (`../paper/p1
 | (b) BEA-line event study | 55 national BEA units (57 matched lines, 46/48/49 merged; 57-line companion), ln(real VA / QCEW jobs) 2015–25, ref. 2022; RPS and Eloundou (major-group) exposures through the look-1 state staffing; TWFE WLS, 2019 job weights; validated rule with own Σ_ind, own τ (ANOVA estimate 0 in every cell, so Σ_sec = 0) and own M̄; restricted 18-sector CRV3 bootstrap; per-hour variant with KLEMS hours to 2024; raw contrast without suppliers; pre-2020 lead slope on this panel and on the BLS panel | `p18b_v2paper_bea_es.py` | `v2paper_bea57_es_2026-12-08/` |
 | (c) Cross-section + hiring surge | Frozen equation plus Surge = 100·[(ln e22 − ln e19) − (ln e19 − ln e16)] (QCEW cell jobs); registered inference; users-only rule and counts; residualized dose variance shares (industry mean vs within) | `p18b_v2paper_cs_surge.py` | `v2paper_cs_surge_2026-12-08/` |
 
-All three run on spark-5856 core 4 (`nice 19 taskset -c 4`), pilots at B = 199 before the B = 9,999 runs. Data: held files only (symlinked from the p18b worktree's gitignored `data/raw` and `data/interim`).
+All three ran on one core, pilots at B = 199 before the B = 9,999 runs. Data: held files only (gitignored `data/raw` and `data/interim`).
 
 ## 3c. Benchmark provenance
 
@@ -67,7 +67,7 @@ The 0.79 conversion is Bick, Blandin and Deming's ratio of two rounded, wage-wei
 
 ## 5. Paper figures (presentation only)
 
-`../paper/fig_data.py` writes tidy CSVs from `rr_v3_2026-12-08/results.json` (event-study coefficients, pointwise 90/95% intervals, sup-t 90% bands), `explore_industry_contrib_2026-12-07/industry_contributions.csv` (contributions; asserts the 57-line total +0.296 and producers +0.298) and `v2_accounting_2026-12-08/results.json` (bridge; asserts the identities). `../paper/figures.R` draws them with the house theme (`R/figures/theme_ailabor.R`, `ail_save`): `p18b_f1_event_study`, `p18b_f2_contributions`, `p18b_f3_bridge` (PDF plus light and dark PNGs). No figure adds an analysis choice. v2 changes only Figure 2's subtitle and caption wording. Build: `../paper/build.sh` (pandoc + tectonic); run figures.R with the main repo's renv library (`R_LIBS=.../ai-labor-program/renv/library/...`).
+`../paper/fig_data.py` writes tidy CSVs from `rr_v3_2026-12-08/results.json` (event-study coefficients, pointwise 90/95% intervals, sup-t 90% bands), `explore_industry_contrib_2026-12-07/industry_contributions.csv` (contributions; asserts the 57-line total +0.296 and producers +0.298) and `v2_accounting_2026-12-08/results.json` (bridge; asserts the identities). `../paper/figures.R` draws them with the house theme (`R/figures/theme_ailabor.R`, `ail_save`): `p18b_f1_event_study`, `p18b_f2_contributions`, `p18b_f3_bridge` (PDF plus light and dark PNGs). No figure adds an analysis choice. v2 changes only Figure 2's subtitle and caption wording. Build: `../paper/build.sh` (pandoc + tectonic); run figures.R with the main repo's renv library (restored with `renv::restore()`).
 
 ## 6. Literature values
 

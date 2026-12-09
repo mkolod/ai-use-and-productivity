@@ -47,7 +47,7 @@ IO_COL = {5: ["113FF"], 10: ["22"], 11: ["23"], 14: ["321"], 15: ["327"], 16: ["
 
 
 def io_exposure() -> pd.Series:
-    z = zipfile.ZipFile(io.latest_pull("bea_io_import", Path.home() / "ai-labor-program/data/raw") / "AllTablesIO.zip")
+    z = zipfile.ZipFile(io.latest_pull("bea_io_import", io.paths()["raw"]) / "AllTablesIO.zip")
     d = pd.read_excel(_io.BytesIO(z.read("IOUse_Before_Redefinitions_PRO_1997-2023_Summary.xlsx")),
                       sheet_name="2019", header=None)
     cols = d.iloc[5].tolist()

@@ -111,7 +111,7 @@ def wcorr(a, b, wt):
 
 
 # ---------------- 7b. BTOS sector share vs SUSB 500+ employment share ----------------------
-susb = pd.read_csv(Path(L.RAW).parent.parent.parent / "ai-labor-program/data/raw/census_susb_p16/2026-11-26/us_state_naics_detailedsizes_2022.txt"
+susb = pd.read_csv(Path(L.RAW) / "census_susb_p16/2026-11-26/us_state_naics_detailedsizes_2022.txt"
                    if not (L.RAW / "census_susb_p16").exists() else
                    sorted((L.RAW / "census_susb_p16").glob("*/us_state_naics_detailedsizes_2022.txt"))[-1],
                    dtype=str, encoding="latin-1")

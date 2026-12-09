@@ -1,7 +1,7 @@
 """Triage diagnostics 2: review items 1,4,5,6,8 (not part of the pre-registered pipeline)."""
 import sys, json, time
 import numpy as np
-A='/home/marek/ai-labor-wt-p18b/papers/p18b_ai_use_productivity/analysis'
+A='./papers/p18b_ai_use_productivity/analysis'
 sys.path.insert(0,A)
 import p18b_look2_sim as L
 import p18b_followups as F

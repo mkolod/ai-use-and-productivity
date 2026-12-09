@@ -5,4 +5,4 @@ d3 (2000 panels, B = 999, core 4): step 1, M = 0, primary; WCU (pre-registered) 
     leverage shares and sector-shock persistence in the archived residuals.
 d4 (1000 panels, B = 999): review round-3 items: cross-section shortcut, noiseless truths, worst-case-bias paths,
     bias-aware cv over the full shift interval, full rule under AR(1) sector x year shocks (rho 0, 0.5, 0.8).
-Run: cd worktree; PYTHONPATH=src nice -n 19 taskset -c 4 python d3.py 2000 999 ; python d4.py 1000 999 50 OUT.npy
+Run: cd <repository root>; PYTHONPATH=src python d3.py 2000 999 ; python d4.py 1000 999 50 OUT.npy

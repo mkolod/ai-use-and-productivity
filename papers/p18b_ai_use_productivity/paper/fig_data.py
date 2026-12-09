@@ -59,18 +59,21 @@ SHORT = {
     "Other services (except government and government enterprises)": "Other services",
     "Chemical manufacturing": "Chemicals",
 }
-lines = [r for r in csv.DictReader(open(A / "explore_industry_contrib_2026-12-07" / "industry_contributions.csv"))
-         if r["group"] == "matched"]
-assert len(lines) == 57, len(lines)
-tot = sum(float(r["c_out"]) for r in lines)
-prod = sum(float(r["c_out"]) for r in lines if r["ai_producer"] == "True")
-assert abs(tot - 0.2959) < 1e-3 and abs(prod - 0.298) < 1e-3, (tot, prod)
-with open(OUT / "contributions.csv", "w", newline="") as f:
-    w = csv.writer(f)
-    w.writerow(["line", "industry", "short", "ai_producer", "acc", "out_share", "contribution"])
-    for r in lines:
-        nm = r["industry"]
-        w.writerow([r["line"], nm, SHORT.get(nm, nm), r["ai_producer"], r["acc"], r["out_share"], r["c_out"]])
+SRC2 = A / "explore_industry_contrib_2026-12-07" / "industry_contributions.csv"
+if not SRC2.exists():   # withheld (RPS tracker values, see WITHHELD.json): keep the committed contributions.csv
+    print("skip contributions.csv: input withheld (WITHHELD.json); committed figure data kept")
+lines = [r for r in csv.DictReader(open(SRC2)) if r["group"] == "matched"] if SRC2.exists() else None
+if lines is not None:
+    assert len(lines) == 57, len(lines)
+    tot = sum(float(r["c_out"]) for r in lines)
+    prod = sum(float(r["c_out"]) for r in lines if r["ai_producer"] == "True")
+    assert abs(tot - 0.2959) < 1e-3 and abs(prod - 0.298) < 1e-3, (tot, prod)
+    with open(OUT / "contributions.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["line", "industry", "short", "ai_producer", "acc", "out_share", "contribution"])
+        for r in lines:
+            nm = r["industry"]
+            w.writerow([r["line"], nm, SHORT.get(nm, nm), r["ai_producer"], r["acc"], r["out_share"], r["c_out"]])
 
 # 3. Decomposition bridge
 br = json.loads((A / "v2_accounting_2026-12-08" / "results.json").read_text())["bridges"]

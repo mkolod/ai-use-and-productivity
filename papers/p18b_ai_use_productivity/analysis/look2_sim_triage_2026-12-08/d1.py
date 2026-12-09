@@ -1,5 +1,5 @@
 import numpy as np
-a=np.load('/home/marek/ai-labor-wt-p18b/papers/p18b_ai_use_productivity/analysis/look2_sim_2026-12-08/stats.npz')['arr']
+a=np.load('./papers/p18b_ai_use_productivity/analysis/look2_sim_2026-12-08/stats.npz')['arr']
 # axes rep, mult(1,2,0), ex(rps,elo), spec(primary,companion), step, M, field(est,se1,se3,c1,c3,c1_90,c3_90)
 for im,m in enumerate([1,2,0]):
   for ie,ex in enumerate(['rps','elo']):

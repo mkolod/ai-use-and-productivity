@@ -1,5 +1,5 @@
 import numpy as np
-a=np.load('/home/marek/ai-labor-wt-p18b/papers/p18b_ai_use_productivity/analysis/look2_sim_2026-12-08/stats.npz')['arr']
+a=np.load('./papers/p18b_ai_use_productivity/analysis/look2_sim_2026-12-08/stats.npz')['arr']
 for im,m in [(2,0),(0,1)]:
   for ie,ex in enumerate(['rps','elo']):
     x=a[:,im,ie,0,0,0]; est,se1,se3,c1,c3=x[:,:5].T
