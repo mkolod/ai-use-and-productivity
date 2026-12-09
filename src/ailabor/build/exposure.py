@@ -1,4 +1,4 @@
-"""Occupation exposure measures on IPUMS OCC2010, for the treatment of the lost job (Paper 3).
+"""Occupation exposure measures on IPUMS OCC2010, for the treatment of the lost job (from an earlier companion project).
 
 Measures (raw files and terms in config/sources.yaml):
 - aioe: Felten, Raj & Seamans (2021) AI Occupational Exposure, SOC 2010. Built before 2022.

@@ -4,7 +4,7 @@
 # helpers. Use:
 #   source("R/figures/theme_ailabor.R")
 #   build <- function(mode) ggplot(...) + ail_bands(..., mode = mode) + theme_ailabor(mode)
-#   ail_save(build, "p1_fan", "papers/p1/figures")
+#   ail_save(build, "f1_fan", "paper/figures")
 # A figure is a *builder*, a function of mode ("light" or "dark"), because band shades, the
 # recession and margin greys and the categorical "black" are pre-mixed against the paper colour
 # of each mode (no alpha anywhere in the house layers).

@@ -3,7 +3,6 @@
 # redistribute: may derived data be published with the paper? (yes / attribution / ask / no)
 sources:
   eloundou_gpts:
-    paper: p3
     component: exposure
     description: Eloundou, Manning, Mishkin & Rock (2024, Science) GPTs are GPTs; occupation and task exposure (alpha, beta,
       gamma), human and GPT-4 ratings
@@ -16,7 +15,6 @@ sources:
     caveat: ratings made in 2023 by humans and an early GPT-4, after ChatGPT; whether it satisfies "fixed before 2022" is
       an open decision (see docs/data_sources.md)
   bea_io_import:
-    paper: p11
     component: import content mu, primary variant (section 4.1, E7)
     description: BEA input-output use tables before redefinitions at producer prices (summary 1997-2023, detail 2017 benchmark;
       in AllTablesIO.zip) and the import matrices before redefinitions (summary 1997-2023, detail 2017), the imported part
@@ -31,7 +29,6 @@ sources:
     licence: US government work (public domain); cite BEA
     redistribute: true
   btos_ai:
-    paper: p3b
     component: L2 (sector share of firms using AI; November 2025 wording change)
     description: Census Business Trends and Outlook Survey, national and sector estimates, current (National.xlsx, Sector.xlsx)
       and earlier-wording (_v1) files
@@ -46,7 +43,6 @@ sources:
     licence: US Census Bureau, public domain
     redistribute: 'yes'
   dingel_neiman:
-    paper: p3b
     component: teleworkability row beside each primary estimate (Q16)
     description: Dingel and Neiman (2020) teleworkable share by O*NET-SOC occupation
     urls:
@@ -55,8 +51,7 @@ sources:
     version: commit 3ebab4f646ed45b01162ecd7794f00a518932c53 (2025-10-15)
     licence: GPL-3.0 (repository)
     redistribute: attribution
-  p4_oews_2019_ind:
-    paper: p4
+  oews_2019_ind:
     component: industry exposure (staffing shares, section 3.2, Q6)
     description: BLS OEWS May 2019 national industry-specific estimates, NAICS 4-digit (oesm19in4.zip)
     urls:
@@ -66,30 +61,27 @@ sources:
     redistribute: 'yes'
     caveat: third-party (Internet Archive) copy because bls.gov refuses scripted downloads (HTTP 403); verify once against
       https://www.bls.gov/oes/special-requests/oesm19in4.zip by browser (sha256 in data/provenance.jsonl)
-  p2_qcew_us:
-    paper: p2
+  qcew_us_quarterly:
     component: S5 software industries (section 10.5)
     description: BLS QCEW national (US000) quarterly 2010Q1 to the latest published quarter, every industry and ownership;
-      urls built by ailabor.ingest.p2 (open-data API area files https://data.bls.gov/cew/data/api/{year}/{quarter}/area/US000.csv
+      urls built by an earlier companion project's download code (open-data API area files https://data.bls.gov/cew/data/api/{year}/{quarter}/area/US000.csv
       from 2014, the API's first year; annual quarterly single files https://data.bls.gov/cew/data/files/{year}/csv/{year}_qtrly_singlefile.zip
       for 2010-2013)
     landing: https://www.bls.gov/cew/additional-resources/open-data/
     version: quarters 2010Q1 to the latest on the pull date; pinned by sha256
     licence: US government work (public domain)
     redistribute: true
-  p7_qcew_annual:
-    paper: p5
-    component: H5 outcome and S5.2 (section 3.1), the years before Paper 2's quarterly pull
+  qcew_annual_2001_2009:
+    component: H5 outcome and S5.2 (section 3.1), the years before the quarterly pull (qcew_us_quarterly)
     description: BLS QCEW annual-average single files 2001-2009 (all areas, industries, ownerships); the national private
       rows are used
     urls_pattern: https://data.bls.gov/cew/data/files/{year}/csv/{year}_annual_singlefile.zip
     size: about 43 MB (2001) to 79 MB (2009) a file, about 0.6 GB in all (HEAD, 2026-11-10)
     version: files served on the pull date; pinned by sha256
-    licence: US government work (public domain), as p2_qcew_us; cite BLS
+    licence: US government work (public domain), as qcew_us_quarterly; cite BLS
     redistribute: 'yes'
-    status: pulled 2026-11-10 by ailabor.ingest.p7 (author decision P7-C4 (a)); sha256 in data/provenance.jsonl
-  p7_euklems:
-    paper: p5
+    status: pulled 2026-11-10 by an earlier companion project; sha256 in data/provenance.jsonl
+  euklems:
     component: instrument, other-country same-industry productivity growth (section 6.2, Q8)
     description: EUKLEMS & INTANProd (Luiss), Release 2025 (coverage to 2021), growth accounts and labour accounts, all countries,
       1995-2019 window used
@@ -103,11 +95,9 @@ sources:
       from the files); pinned by sha256
     licence: 'none stated (landing and download pages read 2026-11-10: no licence or terms; "Please cite this source whenever
       using this database", Bontadini et al. 2023 for methods)'
-    redistribute: no (no licence; cite only; author decision P7-C1; docs/permissions.md)
-    status: 'pulled 2026-11-10 by ailabor.ingest.p7 (author decision P7-C1 (a): no licence, cite only, nothing redistributed;
-      docs/permissions.md)'
-  p18b_bea_sagdp:
-    paper: p18b
+    redistribute: no (no licence; cite only)
+    status: 'pulled 2026-11-10 by an earlier companion project (no licence, cite only, nothing redistributed)'
+  bea_sagdp:
     component: combined state x industry panel (real value added, SAGDP9)
     description: BEA regional bulk file SAGDP.zip (annual GDP by state and industry, 1997-2025)
     urls:
@@ -115,9 +105,8 @@ sources:
     version: file served 2026-12-07 (pinned by sha256 in data/provenance.jsonl)
     licence: BEA, public domain (cite BEA)
     redistribute: 'yes'
-    caveat: 'BLIND RULE: years after 2022 are never parsed by ailabor.analysis.p18b_load'
-  p18b_bea_sqgdp:
-    paper: p18b
+    caveat: 'BLIND RULE: years after 2022 are never parsed by ailabor.analysis.ai_use_load'
+  bea_sqgdp:
     component: quarterly state panel (real private GDP, SQGDP9 line 2)
     description: BEA regional bulk file SQGDP.zip (quarterly GDP by state, 2005-2026)
     urls:
@@ -126,16 +115,14 @@ sources:
     licence: BEA, public domain (cite BEA)
     redistribute: 'yes'
     caveat: 'BLIND RULE: quarters after 2022Q4 are never parsed'
-  p18b_qcew_annual:
-    paper: p18b
+  qcew_annual_2010_2018:
     component: combined panel denominators and 2019 weights
-    description: BLS QCEW annual-average single files 2010-2018 (2009 and 2019 reuse p7_qcew_annual and p7_v9_qcew2019)
+    description: BLS QCEW annual-average single files 2010-2018 (2009 and 2019 reuse qcew_annual_2001_2009 and an earlier pull of the 2019 file)
     urls_pattern: https://data.bls.gov/cew/data/files/{year}/csv/{year}_annual_singlefile.zip
     version: files served 2026-12-07 (pinned by sha256)
     licence: BLS, public domain (cite BLS)
     redistribute: 'yes'
-  p18b_btos_state:
-    paper: p18b
+  btos_state:
     component: BTOS state and subsector files (current and earlier wording); the original-question AI series used is AI_Core_Questions.xlsx
       (btos_ai, in hand)
     urls:
@@ -146,20 +133,18 @@ sources:
     version: files served 2026-12-07 (pinned by sha256)
     licence: US Census Bureau, public domain
     redistribute: 'yes'
-  p18b_ces_state:
-    paper: p18b
+  ces_state:
     component: quarterly state panel hours (private employment SA, average weekly hours of all employees NSA)
     description: BLS CES state series SMS<ff>00000050000000 01 and SMU<ff>00000050000000 02, 2014-2019 only, public API v2
       (BLS_API_KEY; key not logged)
     version: API responses of 2026-12-07 (pinned by sha256)
     licence: BLS, public domain (cite BLS)
     redistribute: 'yes'
-  p18b_oews_2019_research:
-    paper: p18b
+  oews_2019_research:
     component: within-industry dose weights (OEWS May 2019 state-by-industry research estimates)
     urls:
       oes_research_2019_allsectors.xlsx: https://www.bls.gov/oes/special-requests/oes_research_2019_allsectors.xlsx
     status: 'NOT pulled: www.bls.gov returned 403 on 2026-12-07 even with the contact-email User-Agent; manual download by
-      the author into data/raw/manual/p18b/. Until then the dose uses national industry weights (plan section 3 fallback)'
+      the author into data/raw/manual/ai_use/. Until then the dose uses national industry weights (plan section 3 fallback)'
     licence: BLS, public domain (cite BLS)
     redistribute: 'yes'

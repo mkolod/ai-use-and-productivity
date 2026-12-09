@@ -3,11 +3,11 @@
 # Sources, versions and terms: config/sources.yaml. Set BLS_API_KEY for the CES series (free key from BLS).
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
-uv run python -m ailabor.ingest.p18b bea_sagdp bea_sqgdp qcew_annual qcew_annual_post btos_state ces_state ces_state_post
+uv run python -m ailabor.ingest.ai_use bea_sagdp bea_sqgdp qcew_annual qcew_annual_post btos_state ces_state ces_state_post
 cat <<'MSG'
-Manual downloads (place each under data/raw/<name>/<date>/; URLs and checksums in config/sources.yaml and data/provenance_p18b.jsonl):
-  - BLS labor productivity for detailed industries (xlsx)           -> data/raw/p18b/bls_hours/
-  - BLS OEWS May 2019 state-by-industry research file (xlsx)        -> data/raw/p18b/oews/
+Manual downloads (place each under data/raw/<name>/<date>/; URLs and checksums in config/sources.yaml and data/provenance.jsonl):
+  - BLS labor productivity for detailed industries (xlsx)           -> data/raw/ai_use/bls_hours/
+  - BLS OEWS May 2019 state-by-industry research file (xlsx)        -> data/raw/ai_use/oews/
   - BLS QCEW 2009 and 2019 annual single files, OEWS 2019 national industry staffing
   - Census BTOS AI core questions, Census SUSB, BEA input-output and fixed-asset tables
   - Eloundou et al. (2024) occupation exposure (occ_level.csv), Dingel and Neiman (2020)

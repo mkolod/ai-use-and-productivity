@@ -4,7 +4,7 @@ This repository holds three kinds of material under different terms.
 
 1. Code: everything under src/, tests/, R/ and scripts/, and every .py, .R, .sh and .lua file
    under papers/, is licensed under the MIT License (Section A below).
-2. Text, figures and documentation: the paper (papers/p18b_ai_use_productivity/paper/), the
+2. Text, figures and documentation: the paper (paper/), the
    analysis plans, pre-registrations, freeze records and results notes (papers/.../plan/),
    METHODS.md, specification notes, README.md and every figure are licensed under the Creative
    Commons Attribution 4.0 International License (Section B below).

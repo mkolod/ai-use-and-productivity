@@ -3,7 +3,7 @@
  "how_to_rebuild": "Download genai_tracker_All_Results.xlsx from the St. Louis Fed (config/sources.yaml) into data/raw/stlfed_rps_genai/<date>/ and rerun the script named in each directory's run.sh.",
  "files": [
   {
-   "path": "papers/p18b_ai_use_productivity/analysis/explore_industry_contrib_2026-12-07/checks/checks.json",
+   "path": "analysis/explore_industry_contrib_2026-12-07/checks/checks.json",
    "versions": [
     {
      "sha256": "6afef747fc18de7b5e69d5a409c00c0e3659d2dddd5ebab55d1c252edf909d69",
@@ -12,7 +12,7 @@
    ]
   },
   {
-   "path": "papers/p18b_ai_use_productivity/analysis/explore_industry_contrib_2026-12-07/checks_log.txt",
+   "path": "analysis/explore_industry_contrib_2026-12-07/checks_log.txt",
    "versions": [
     {
      "sha256": "a6902584f68125f2c2957f3b53dabf04e71c727980106db83456216719f2a11d",
@@ -21,7 +21,7 @@
    ]
   },
   {
-   "path": "papers/p18b_ai_use_productivity/analysis/explore_industry_contrib_2026-12-07/industry_contributions.csv",
+   "path": "analysis/explore_industry_contrib_2026-12-07/industry_contributions.csv",
    "versions": [
     {
      "sha256": "ddf29832b8edcebfd7b80bdce00ecd0e085b93ae95b82a960e89b0f7f6afa09a",
@@ -30,7 +30,7 @@
    ]
   },
   {
-   "path": "papers/p18b_ai_use_productivity/analysis/ict_check_2026-12-07/ict_check.csv",
+   "path": "analysis/ict_check_2026-12-07/ict_check.csv",
    "versions": [
     {
      "sha256": "9b6569826be5d13a5e5d714cdb1a616e5e38ad0f5d48ab887b566c3dabf3ad36",
@@ -39,7 +39,7 @@
    ]
   },
   {
-   "path": "papers/p18b_ai_use_productivity/analysis/look1_2026-12-07/dcdh_synthetic_check/sector_checks.csv",
+   "path": "analysis/look1_2026-12-07/dcdh_synthetic_check/sector_checks.csv",
    "versions": [
     {
      "sha256": "05802fb533340ddf40153da1cde0fe874539b1618fa7702d014b03e1f28fa544",
@@ -48,7 +48,7 @@
    ]
   },
   {
-   "path": "papers/p18b_ai_use_productivity/analysis/look1_2026-12-07_rerun/dcdh_synthetic_check/sector_checks.csv",
+   "path": "analysis/look1_2026-12-07_rerun/dcdh_synthetic_check/sector_checks.csv",
    "versions": [
     {
      "sha256": "05802fb533340ddf40153da1cde0fe874539b1618fa7702d014b03e1f28fa544",
@@ -57,7 +57,7 @@
    ]
   },
   {
-   "path": "papers/p18b_ai_use_productivity/analysis/look1_2026-12-07_rerun/quarterly/dcdh_synthetic_check/sector_checks.csv",
+   "path": "analysis/look1_2026-12-07_rerun/quarterly/dcdh_synthetic_check/sector_checks.csv",
    "versions": [
     {
      "sha256": "05802fb533340ddf40153da1cde0fe874539b1618fa7702d014b03e1f28fa544",
@@ -66,7 +66,7 @@
    ]
   },
   {
-   "path": "papers/p18b_ai_use_productivity/analysis/look1_2026-12-07_rerun/results.json",
+   "path": "analysis/look1_2026-12-07_rerun/results.json",
    "versions": [
     {
      "sha256": "07e6138647e3c61a2f95ed4df603b90765cf1ba1f638015df11630f459d7491f",
@@ -75,7 +75,7 @@
    ]
   },
   {
-   "path": "papers/p18b_ai_use_productivity/analysis/look1_2026-12-07/results.json",
+   "path": "analysis/look1_2026-12-07/results.json",
    "versions": [
     {
      "sha256": "f27a41bf7a4daa18ccb16240daee60cda229239a36d01098d6ee0ffd0ad85676",
@@ -84,7 +84,7 @@
    ]
   },
   {
-   "path": "papers/p18b_ai_use_productivity/analysis/prefreeze/sector_checks.csv",
+   "path": "analysis/prefreeze/sector_checks.csv",
    "versions": [
     {
      "sha256": "0b0d6702cb35b48ac98962201940010be7d8053bede991e352678be9187efb81",
@@ -93,7 +93,7 @@
    ]
   },
   {
-   "path": "papers/p18b_ai_use_productivity/analysis/v2paper_bea57_es_2026-12-08/results.json",
+   "path": "analysis/v2paper_bea57_es_2026-12-08/results.json",
    "versions": [
     {
      "sha256": "af57fdeb1e62bd2b14bea367e0b0dc8918f1246e2f906cc67032705742f560d3",
