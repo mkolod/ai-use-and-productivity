@@ -385,7 +385,7 @@ Humlum, A., and E. Vestergaard (2025). "Large Language Models, Small Labor Marke
 
 Jorgenson, D. W., M. S. Ho and K. J. Stiroh (2008). "A Retrospective Look at the U.S. Productivity Growth Resurgence." *Journal of Economic Perspectives* 22(1): 3–24.
 
-Kolodziej, M. (2026). "US Productivity since ChatGPT: Back to the Postwar Pace, Too Early to See AI." Working paper, version 8.4, 5 December.
+Kolodziej, M. (2026). "US Productivity since ChatGPT: Back to the Postwar Pace." Working paper, version 8.4, 5 December.
 
 Leukhina, O., and M. Bass (2025). "Industry-Level Growth, AI Use and the U.S. Postpandemic Recovery." Federal Reserve Bank of St. Louis, On the Economy, 13 May.
 
