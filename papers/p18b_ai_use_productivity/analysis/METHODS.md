@@ -72,3 +72,8 @@ The 0.79 conversion is Bick, Blandin and Deming's ratio of two rounded, wage-wei
 ## 6. Literature values
 
 The 0.79 conversion of saved hours to output (see §3c) and the RPS hours-saved series are from Bick, Blandin and Deming (2026) and the St. Louis Fed RPS workbook (2025 waves; checksum in the freeze record). Eloundou et al. (2024) human-rated beta, Dingel and Neiman (2020) telework shares and BEA–BLS KLEMS ICT shares are read from held files. The IT-boom comparison (~1.5 pp/yr) is from Oliner and Sichel (2000) and Jorgenson, Ho and Stiroh (2008), for scale only. No literature value is unverified in the code path; bibliographic status is listed in the paper's handoff log.
+
+## 7. Paper v2.2 additions (exploratory)
+
+- Leave-finance-out BEA event study (Table 6, rows "Ex-finance"): `p18b_v22_bea_nofinance.py` runs `p18b_v2paper_bea_es._analyse` on the 55-unit panel minus units 52 (credit intermediation) and 53 (securities); 53 units, 18 sectors, restricted CRV3, B = 9,999, seed [20261207, 0, 3]. Spec `v22_bea_nofinance_2026-12-08/SPEC.md` (committed before computation); outputs `results.json`, `tables.md` in the same directory (B = 199 pilot in `pilot_b199/`).
+- Width of the non-convex gap (Table 5 note): `p18b_v22_nonconvex_gap.py` re-evaluates spec (a) at its archived seed, wraps `p18b_look2_wcr.invert` and scans the hull of the RPS GLS-line 2023–25 interval on 4,001 points; hull reproduced exactly; output `v22_nonconvex_gap_2026-12-08/nonconvex_gap.json`.

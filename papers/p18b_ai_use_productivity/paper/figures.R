@@ -30,10 +30,8 @@ f1 <- function(mode) {
     scale_x_continuous(breaks = seq(2015, 2025, 2)) +
     labs(title = "Output per hour in more vs less AI-exposed industries, relative to 2022",
          x = NULL, y = "Gap, 75th vs 25th percentile industry (%)",
-         caption = paste0("151 BLS four-digit industries, 2019 employment weights. Points: coefficients; thick and thin bars: pointwise 90% and 95%\n",
-                          "intervals; shaded: simultaneous (sup-t) 90% band over all ten years. 12-sector wild cluster bootstrap-t (Webb weights,\n",
-                          "B = 9,999). Reference year 2022 (cross). Exploratory, not pre-registered.")) +
-    theme_ailabor(mode) + theme(panel.spacing = unit(12, "pt"))
+         caption = "Shaded: simultaneous (sup-t) 90% band. 12-sector wild cluster bootstrap-t, B = 9,999. Reference year 2022 (cross).") +
+    theme_ailabor(mode) + theme(panel.spacing = unit(12, "pt"), plot.margin = margin(4, 6, 10, 4))
 }
 
 # F2. Contributions to the fixed-weight acceleration --------------------------------------
@@ -63,7 +61,7 @@ f2 <- function(mode) {
     scale_fill_manual(values = cols, breaks = c("AI-producing industry", "Other industry")) +
     scale_x_continuous(limits = c(-0.25, 0.36), breaks = seq(-0.2, 0.3, 0.1)) +
     labs(title = "Which industries carried the 2023–25 productivity acceleration",
-         subtitle = sprintf("Fixed 2019 output weights, 57 industries: total %s pp/yr; four AI-supplying industries %s; gains and losses in the other 53 largely offset",
+         subtitle = sprintf("Fixed 2019 output weights, 57 industries: total %s pp/yr; four AI-supplying industries %s;\ngains and losses in the other 53 largely offset",
                             mlab(tot), mlab(prod)),
          x = "Contribution = 2019 output share × acceleration (pp per year)", y = NULL,
          caption = paste0("Acceleration: mean annual growth of real value added per job, 2023–25 minus 2014–19 (BEA, QCEW). AI producers: computer\n",
