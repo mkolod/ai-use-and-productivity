@@ -22,5 +22,5 @@
     }
   ],
   "description": "Replication package for Kolodziej (2026), 'Does AI Use Explain the US Productivity Pickup? Early Evidence from States, Industries and the Industries That Supply AI', SSRN working paper 7802820. Includes the frozen analysis plans and pre-registration. Code under MIT; paper text, figures and documentation under CC BY 4.0 (see LICENSE).",
-  "version": "2.2.1"
+  "version": "2.3"
 }
